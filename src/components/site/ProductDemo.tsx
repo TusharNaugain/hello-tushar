@@ -4,16 +4,22 @@ export function ProductDemo() {
       <figcaption className="flex flex-wrap items-center justify-between gap-3 border-b border-linen/10 px-5 py-3">
         <span className="text-xs text-linen/70">Auradeck · Practice workspace</span>
         <span className="rounded-full border border-butter/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-butter">
-          Screenshot preview · nothing is saved
+          Animated preview · nothing is saved
         </span>
       </figcaption>
-      <img
-        src="/images/practice-workspace-dashboard.png"
-        alt="Auradeck practice dashboard preview showing clients, sessions, invoices, and reminders."
-        loading="lazy"
-        decoding="async"
-        className="block h-auto w-full"
-      />
+      <picture>
+        {/* Still screenshot for visitors who prefer reduced motion. */}
+        <source media="(prefers-reduced-motion: reduce)" srcSet="/images/practice-workspace-dashboard.png" />
+        <img
+          src="/images/Animated%20SaaS%20Dashboard%20Loading%20Sequence.gif"
+          alt="Animated preview of a practice dashboard loading."
+          width={506}
+          height={335}
+          loading="lazy"
+          decoding="async"
+          className="block h-auto w-full"
+        />
+      </picture>
     </figure>
   );
 }
