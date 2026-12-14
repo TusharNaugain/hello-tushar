@@ -35,10 +35,10 @@ export function ThreeDoors() {
             <Doorway
               to="/practice-management"
               image={images.technology}
-              shape="slab"
+              shape="arch"
               label="Practice Management"
-              tone="color-mix(in oklab, var(--mulberry) 80%, var(--linen))"
-              leaf="linear-gradient(145deg, color-mix(in oklab, var(--mulberry) 36%, transparent), color-mix(in oklab, var(--mulberry-deep) 68%, transparent))"
+              tone="var(--sage)"
+              leaf="linear-gradient(145deg, color-mix(in oklab, var(--sage) 34%, transparent), color-mix(in oklab, var(--forest) 66%, transparent))"
             />
           </Reveal>
           <Reveal delay={120} className="h-full">
@@ -55,10 +55,10 @@ export function ThreeDoors() {
             <Doorway
               to="/clinical-supervision"
               image={images.growth}
-              shape="stepped"
+              shape="arch"
               label="Professional Development"
-              tone="var(--butter)"
-              leaf="linear-gradient(145deg, color-mix(in oklab, var(--butter) 34%, transparent), color-mix(in oklab, var(--clay) 62%, transparent))"
+              tone="var(--sage)"
+              leaf="linear-gradient(145deg, color-mix(in oklab, var(--sage) 34%, transparent), color-mix(in oklab, var(--forest) 66%, transparent))"
             />
           </Reveal>
         </div>
