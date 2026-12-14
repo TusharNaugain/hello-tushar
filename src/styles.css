@@ -133,6 +133,8 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  /* Laptop and desktop screens: scale the rem-based layout down so it does not feel zoomed in. */
+  @media (min-width: 64rem) { html { font-size: 85%; } }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 }
@@ -150,7 +152,7 @@
 .line-mask > span { display: block; transform: translateY(105%); transition: transform 1.2s var(--ease-cine); }
 .is-in .line-mask > span, .line-mask.is-in > span { transform: none; }
 
-@keyframes drift { 0%,100% { transform: translate3d(-4%, 0, 0) scale(1.1); } 50% { transform: translate3d(4%, -2%, 0) scale(1.15); } }
+@keyframes drift { 0%,100% { transform: translate3d(-1%, 0, 0) scale(1.02); } 50% { transform: translate3d(1%, -0.5%, 0) scale(1.04); } }
 @keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: .9; } }
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 .animate-drift { animation: drift 22s ease-in-out infinite; }
