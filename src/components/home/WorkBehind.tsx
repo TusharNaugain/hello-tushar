@@ -1,0 +1,50 @@
+import { useScrollProgress } from "@/lib/motion";
+import { images } from "@/lib/images";
+import { cn } from "@/lib/utils";
+
+const tasks = [
+  { t: "18:50", label: "Session notes, written while it's still fresh" },
+  { t: "19:05", label: "A reschedule request, three messages deep" },
+  { t: "19:20", label: "An invoice that should have gone out Friday" },
+  { t: "20:10", label: "A referral you can't place — who do you trust?" },
+  { t: "21:30", label: "A case you want to think through with someone" },
+  { t: "22:45", label: "The training you keep meaning to book" },
+];
+
+export function WorkBehind() {
+  const { ref, progress } = useScrollProgress<HTMLElement>();
+  const active = Math.min(tasks.length - 1, Math.floor(progress * (tasks.length + 0.6)));
+  const end = progress > 0.88;
+  return (
+    <section ref={ref} className="relative h-[340vh] bg-linen text-ink" aria-labelledby="wbw">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden px-5 sm:px-10">
+        <div className="absolute inset-0 transition-colors duration-1000" style={{ background: end ? "var(--mulberry)" : `color-mix(in oklab, var(--linen) ${100 - progress * 30}%, var(--clay))` }} />
+        <img src={images.workBehindTheWork} alt="" aria-hidden loading="lazy" className={cn("absolute inset-0 h-full w-full object-cover object-[center_60%] transition-opacity duration-1000", end ? "opacity-55" : "opacity-20")} />
+        <div className="relative mx-auto grid w-full max-w-[1600px] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
+          <div className={cn("transition-colors duration-1000", end && "text-linen")}>
+            <p className="eyebrow opacity-60">Scene 03 · The work behind the work</p>
+            <h2 id="wbw" className="mt-6 font-display text-[clamp(3rem,7.5vw,7.5rem)]">
+              The session ends.
+              <br />
+              <span className="italic">{end ? "Auradeck holds the rest." : "The work continues."}</span>
+            </h2>
+            <p className="mt-8 max-w-md text-lg opacity-75">
+              {end
+                ? "One workspace for the administration, one house for the people, one path for the growth — so the evening can belong to you again."
+                : "Behind every fifty minutes of presence sits an invisible second shift: administrative, emotional and professional."}
+            </p>
+          </div>
+          <ol className="relative">
+            <span aria-hidden className="absolute left-[4.2rem] top-0 h-full w-px bg-current/15" />
+            {tasks.map((x, i) => (
+              <li key={x.t} className={cn("relative grid grid-cols-[4.2rem_minmax(0,1fr)] items-baseline gap-6 py-3 transition-all duration-700", i <= active ? "opacity-100" : "opacity-15", end && "text-linen opacity-30 line-through decoration-butter")}>
+                <span className="text-sm tabular-nums">{x.t}</span>
+                <span className={cn("font-display text-2xl transition-transform duration-700 sm:text-3xl", i === active && !end && "translate-x-2")}>{x.label}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}

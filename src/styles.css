@@ -1,0 +1,207 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-mulberry: var(--mulberry);
+  --color-mulberry-deep: var(--mulberry-deep);
+  --color-sage: var(--sage);
+  --color-linen: var(--linen);
+  --color-ink: var(--ink);
+  --color-dusty: var(--dusty);
+  --color-butter: var(--butter);
+  --color-clay: var(--clay);
+  --color-forest: var(--forest);
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.25rem;
+  --mulberry: oklch(0.40 0.12 345);
+  --mulberry-deep: oklch(0.28 0.09 345);
+  --sage: oklch(0.74 0.07 125);
+  --linen: oklch(0.95 0.015 80);
+  --ink: oklch(0.25 0.02 320);
+  --dusty: oklch(0.71 0.05 245);
+  --butter: oklch(0.87 0.09 95);
+  --clay: oklch(0.62 0.11 40);
+  --forest: oklch(0.43 0.05 155);
+  --background: var(--linen);
+  --foreground: var(--ink);
+  --card: oklch(0.97 0.01 80);
+  --card-foreground: var(--ink);
+  --popover: var(--linen);
+  --popover-foreground: var(--ink);
+  --primary: var(--mulberry);
+  --primary-foreground: var(--linen);
+  --secondary: oklch(0.91 0.02 80);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.91 0.02 80);
+  --muted-foreground: oklch(0.45 0.02 320);
+  --accent: var(--butter);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: var(--linen);
+  --border: oklch(0.25 0.02 320 / 14%);
+  --input: oklch(0.25 0.02 320 / 22%);
+  --ring: var(--mulberry);
+  --chart-1: var(--mulberry); --chart-2: var(--sage); --chart-3: var(--dusty); --chart-4: var(--butter); --chart-5: var(--clay);
+  --sidebar: var(--linen); --sidebar-foreground: var(--ink); --sidebar-primary: var(--mulberry); --sidebar-primary-foreground: var(--linen);
+  --sidebar-accent: var(--secondary); --sidebar-accent-foreground: var(--ink); --sidebar-border: var(--border); --sidebar-ring: var(--ring);
+  --ease-cine: cubic-bezier(0.7, 0, 0.2, 1);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+}
+
+@utility font-display { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.02em; line-height: 0.92; }
+@utility eyebrow { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600; }
+@utility grain {
+  &::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--grain); opacity: 0.18; mix-blend-mode: overlay; }
+}
+@utility glass { background: color-mix(in oklab, var(--linen) 10%, transparent); backdrop-filter: blur(18px) saturate(140%); border: 1px solid color-mix(in oklab, var(--linen) 22%, transparent); }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.1s var(--ease-cine), transform 1.1s var(--ease-cine); }
+.reveal.is-in { opacity: 1; transform: none; }
+.line-mask { display: block; overflow: hidden; }
+.line-mask > span { display: block; transform: translateY(105%); transition: transform 1.2s var(--ease-cine); }
+.is-in .line-mask > span, .line-mask.is-in > span { transform: none; }
+
+@keyframes drift { 0%,100% { transform: translate3d(-4%, 0, 0) scale(1.1); } 50% { transform: translate3d(4%, -2%, 0) scale(1.15); } }
+@keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: .9; } }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animate-drift { animation: drift 22s ease-in-out infinite; }
+.animate-breathe { animation: breathe 7s ease-in-out infinite; }
+
+/* Luminous portal cards reveal their imagery as the glass leaves open. */
+.door-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--linen) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--linen) 5%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+.door { perspective: 1400px; }
+.door-portal {
+  transform-style: preserve-3d;
+  box-shadow: 0 28px 80px color-mix(in oklab, var(--ink) 72%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--linen) 35%, transparent);
+  transition: transform 800ms var(--ease-cine), box-shadow 800ms var(--ease-cine);
+}
+.door:hover .door-portal, .door:focus-visible .door-portal {
+  transform: translateY(-8px) rotateX(1deg);
+  box-shadow: 0 40px 100px color-mix(in oklab, var(--ink) 82%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--linen) 65%, transparent);
+}
+.door-leaf {
+  transition: transform 1.2s var(--ease-cine), backdrop-filter 1.2s var(--ease-cine);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  backdrop-filter: blur(4px) saturate(125%);
+}
+.door-leaf.right { transform-origin: right center; }
+.door:hover .door-leaf.left, .door:focus-visible .door-leaf.left { transform: rotateY(-62deg); }
+.door:hover .door-leaf.right, .door:focus-visible .door-leaf.right { transform: rotateY(62deg); }
+.door-world { transition: transform 1.6s var(--ease-cine), filter 1.2s; transform: scale(1.13); filter: saturate(.78) brightness(.72); }
+.door:hover .door-world, .door:focus-visible .door-world { transform: scale(1.03); filter: saturate(1.08) brightness(1); }
+.door-scan { animation: portal-scan 8s ease-in-out infinite; }
+.door-enter { transition: color 500ms var(--ease-cine), background-color 500ms var(--ease-cine), transform 500ms var(--ease-cine); }
+.door:hover .door-enter, .door:focus-visible .door-enter { transform: rotate(45deg); background-color: var(--linen); color: var(--ink); }
+@keyframes portal-scan {
+  0% { transform: translateY(-20vh); opacity: 0; }
+  18%, 82% { opacity: .5; }
+  100% { transform: translateY(60vh); opacity: 0; }
+}
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .7s; animation-timing-function: var(--ease-cine); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+  .line-mask > span { transform: none; }
+}
