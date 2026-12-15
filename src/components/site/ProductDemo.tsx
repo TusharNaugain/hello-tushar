@@ -9,12 +9,12 @@ export function ProductDemo() {
       </figcaption>
       <picture>
         {/* Still screenshot for visitors who prefer reduced motion. */}
-        <source media="(prefers-reduced-motion: reduce)" srcSet="/images/practice-workspace-dashboard.png" />
+        <source media="(prefers-reduced-motion: reduce)" srcSet="/images/animated-saas-still.png" />
         <img
-          src="/images/Animated%20SaaS%20Dashboard%20Loading%20Sequence.gif"
+          src="/images/animated-saas.gif"
           alt="Animated preview of a practice dashboard loading."
-          width={506}
-          height={335}
+          width={3840}
+          height={2160}
           loading="lazy"
           decoding="async"
           className="block h-auto w-full"
