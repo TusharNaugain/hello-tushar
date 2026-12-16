@@ -63,14 +63,6 @@ export function PracticePage() {
                 alt="A sunlit desk with a laptop, notebook and blossoms beside a rose arch open to the sea"
               />
             </div>
-            <p className="pm-chip pm-chip-a">
-              <strong>12:30</strong>
-              {" Client B · Confirmed"}
-            </p>
-            <p className="pm-chip pm-chip-b">
-              <strong>Invoice 0142</strong>
-              {" Paid by UPI"}
-            </p>
           </div>
         </div>
       </section>

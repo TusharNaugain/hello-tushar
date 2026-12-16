@@ -72,7 +72,6 @@ export function HomePage() {
                   alt=""
                 />
                 <div className="portal-shade" />
-                <span className="portal-number">01</span>
                 <div className="portal-label">
                   <p className="eyebrow">The technology</p>
                   <h3>Practice Management</h3>
@@ -98,7 +97,6 @@ export function HomePage() {
                   alt=""
                 />
                 <div className="portal-shade" />
-                <span className="portal-number">02</span>
                 <div className="portal-label">
                   <p className="eyebrow">The people</p>
                   <h3>House of Therapists</h3>
@@ -124,7 +122,6 @@ export function HomePage() {
                   alt=""
                 />
                 <div className="portal-shade" />
-                <span className="portal-number">03</span>
                 <div className="portal-label">
                   <p className="eyebrow">The possibilities</p>
                   <h3>Professional Development</h3>
