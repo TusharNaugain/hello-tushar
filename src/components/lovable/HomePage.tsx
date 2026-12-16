@@ -1,6 +1,9 @@
 // Markup ported from the Lovable preview of this project.
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { GrowthScene } from "@/components/home/GrowthScene";
+import { HouseScene } from "@/components/home/HouseScene";
+import { WorkBehind } from "@/components/home/WorkBehind";
 import { DoorLink } from "./DoorLink";
 import { HomeFeatures, HomeJoin, HomeRooms } from "./HomeExtras";
 
@@ -137,6 +140,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      <div className="home-scene">
+        <WorkBehind />
+      </div>
       <section className="technology-section" aria-labelledby="technology-title">
         <div className="page-width">
           <p className="eyebrow">01 · Space for your practice</p>
@@ -179,60 +185,14 @@ export function HomePage() {
         </div>
       </section>
       <HomeFeatures />
+      <div className="home-scene">
+        <HouseScene />
+      </div>
       <HomeRooms />
       <HomeJoin />
-      <section className="growth-section" aria-labelledby="growth-title">
-        <div className="page-width">
-          <p className="eyebrow">02 · Space for possibility</p>
-          <div className="growth-heading">
-            <h2 id="growth-title">
-              {"Room to "}
-              <em>grow.</em>
-            </h2>
-            <p className="body-copy">
-              For the practitioner you are.
-              <br />
-              And the one you’re becoming.
-            </p>
-          </div>
-          <div className="growth-grid">
-            <Link to="/clinical-supervision" className="growth-card">
-              <img
-                src="/images/lovable/supervision-light.webp"
-                width={736}
-                height={1104}
-                loading="lazy"
-                alt="An open architectural space in warm afternoon light"
-              />
-              <div>
-                <h3>Clinical supervision</h3>
-                <p>One-to-one or in small groups, with supervisors we work alongside.</p>
-                <span className="text-link">
-                  {"Meet the supervisors "}
-                  <ArrowRight aria-hidden="true" size={16} />
-                </span>
-              </div>
-            </Link>
-            <Link to="/clinical-supervision" hash="workshops" className="growth-card">
-              <img
-                src="/images/lovable/cross-cultural.webp"
-                width={736}
-                height={1104}
-                loading="lazy"
-                alt="A sunlit landscape seen from a window"
-              />
-              <div>
-                <h3>Cross-cultural learning</h3>
-                <p>Workshops and professional exchange across contexts, traditions and cultures.</p>
-                <span className="text-link">
-                  {"See upcoming workshops "}
-                  <ArrowRight aria-hidden="true" size={16} />
-                </span>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <div className="home-scene">
+        <GrowthScene />
+      </div>
       <section className="invitation" aria-labelledby="invitation-title">
         <img
           src="/images/lovable/closing-run.webp"

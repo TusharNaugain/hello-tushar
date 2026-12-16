@@ -56,3 +56,28 @@
 .home-join input:checked + span { background: var(--linen); border-color: var(--linen); color: var(--ink); }
 .home-join option { color: var(--ink); }
 @media (min-width: 900px) { .home-join-grid { grid-template-columns: 1fr 1fr; } }
+
+/* The three original home sections keep their own type sizes and colours. */
+.home-scene {
+  --sage: oklch(0.74 0.07 125);
+  --linen: oklch(0.95 0.015 80);
+  --clay: oklch(0.62 0.11 40);
+  --butter: oklch(0.87 0.09 95);
+  --forest: oklch(0.43 0.05 155);
+}
+.auradeck-page .home-scene h2 { font-size: clamp(3rem, 7.5vw, 7.5rem); line-height: 0.92; letter-spacing: -0.02em; }
+.auradeck-page .home-scene h2.font-display,
+.auradeck-page .home-scene h2[class*="10vw"] { font-size: clamp(3.4rem, 10vw, 10rem); }
+.auradeck-page .home-scene h2 em,
+.auradeck-page .home-scene h2 .italic { color: inherit; }
+.auradeck-page .home-scene p.mt-6 { margin-top: 1.5rem; }
+.auradeck-page .home-scene p.mt-8 { margin-top: 2rem; }
+.auradeck-page .home-scene p.mt-2 { margin-top: 0.5rem; }
+.auradeck-page .home-scene p.mb-6 { margin-bottom: 1.5rem; }
+/* Sticky scenes: screen-height units are scaled to 80% on desktop, so size them back up. */
+@media (min-width: 1024px) {
+  .home-scene .sticky { height: 125svh; }
+}
+
+/* Keep "The session ends." on one line, as in the original. */
+.auradeck-page .home-scene h2#wbw { font-size: clamp(3rem, 6vw, 6.5rem); }
