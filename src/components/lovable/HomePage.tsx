@@ -2,6 +2,7 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { DoorLink } from "./DoorLink";
+import { HomeFeatures, HomeJoin, HomeRooms } from "./HomeExtras";
 
 export function HomePage() {
   return (
@@ -177,6 +178,9 @@ export function HomePage() {
           </figure>
         </div>
       </section>
+      <HomeFeatures />
+      <HomeRooms />
+      <HomeJoin />
       <section className="growth-section" aria-labelledby="growth-title">
         <div className="page-width">
           <p className="eyebrow">02 · Space for possibility</p>
