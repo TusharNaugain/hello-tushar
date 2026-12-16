@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { GrowthScene } from "@/components/home/GrowthScene";
 import { HouseScene } from "@/components/home/HouseScene";
 import { WorkBehind } from "@/components/home/WorkBehind";
+import { Casement } from "./Casement";
 import { DoorLink } from "./DoorLink";
 import { HomeFeatures, HomeJoin, HomeRooms } from "./HomeExtras";
 
@@ -75,6 +76,7 @@ export function HomePage() {
                   loading="lazy"
                   alt=""
                 />
+                <Casement />
                 <div className="portal-shade" />
                 <div className="portal-label">
                   <p className="eyebrow">The technology</p>
@@ -100,6 +102,7 @@ export function HomePage() {
                   loading="lazy"
                   alt=""
                 />
+                <Casement />
                 <div className="portal-shade" />
                 <div className="portal-label">
                   <p className="eyebrow">The people</p>
@@ -125,6 +128,7 @@ export function HomePage() {
                   loading="lazy"
                   alt=""
                 />
+                <Casement />
                 <div className="portal-shade" />
                 <div className="portal-label">
                   <p className="eyebrow">The possibilities</p>
