@@ -81,3 +81,10 @@
 
 /* Keep "The session ends." on one line, as in the original. */
 .auradeck-page .home-scene h2#wbw { font-size: clamp(3rem, 6vw, 6.5rem); }
+
+/* Heading masks: leave room for letters that hang below the line, such as "g". */
+.home-scene .line-mask { padding-bottom: 0.2em; margin-bottom: -0.1em; }
+.home-scene :not(.is-in) > .line-mask > span { transform: translateY(135%); }
+@media (prefers-reduced-motion: reduce) {
+  .home-scene :not(.is-in) > .line-mask > span { transform: none; }
+}
