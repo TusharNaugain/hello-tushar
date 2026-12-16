@@ -1,5 +1,6 @@
 /** Site photography. Files live in public/images. */
 export const images = {
+  homeArches: "/images/home-arches.jpg",
   homepageHero: "/images/homepage-hero.jpg",
   technology: "/images/technology.jpg",
   connection: "/images/connection.jpg",

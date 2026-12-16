@@ -11,9 +11,10 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import lovableCss from "../lovable.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Nav } from "@/components/site/Nav";
-import { Footer } from "@/components/site/Footer";
+import { SiteFooter } from "@/components/lovable/SiteFooter";
 import { PortalProvider } from "@/components/site/Portal";
 
 function NotFoundComponent() {
@@ -98,6 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" },
       { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: lovableCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
@@ -132,7 +134,7 @@ function RootComponent() {
         <main id="main">
           <Outlet />
         </main>
-        <Footer />
+        <SiteFooter />
       </PortalProvider>
     </QueryClientProvider>
   );

@@ -1,11 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Threshold } from "@/components/home/Threshold";
-import { ThreeDoors } from "@/components/home/ThreeDoors";
-import { WorkBehind } from "@/components/home/WorkBehind";
-import { TechScene } from "@/components/home/TechScene";
-import { HouseScene } from "@/components/home/HouseScene";
-import { GrowthScene } from "@/components/home/GrowthScene";
-import { Invitation } from "@/components/home/Invitation";
+import { HomePage } from "@/components/lovable/HomePage";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,19 +12,5 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Index,
+  component: HomePage,
 });
-
-function Index() {
-  return (
-    <>
-      <Threshold />
-      <ThreeDoors />
-      <WorkBehind />
-      <TechScene />
-      <HouseScene />
-      <GrowthScene />
-      <Invitation />
-    </>
-  );
-}

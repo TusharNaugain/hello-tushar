@@ -72,6 +72,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-mulberry: var(--mulberry);
   --color-mulberry-deep: var(--mulberry-deep);
+  --color-wine: var(--wine);
   --color-sage: var(--sage);
   --color-linen: var(--linen);
   --color-ink: var(--ink);
@@ -85,8 +86,9 @@
 
 :root {
   --radius: 0.25rem;
-  --mulberry: oklch(0.40 0.12 345);
-  --mulberry-deep: oklch(0.28 0.09 345);
+  --mulberry: oklch(0.42 0.11 308);
+  --mulberry-deep: oklch(0.30 0.085 305);
+  --wine: oklch(0.40 0.087 309);
   --sage: oklch(0.74 0.07 125);
   --linen: oklch(0.95 0.015 80);
   --ink: oklch(0.25 0.02 320);
@@ -133,8 +135,6 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  /* Laptop and desktop screens: scale the rem-based layout down so it does not feel zoomed in. */
-  @media (min-width: 64rem) { html { font-size: 85%; } }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 }

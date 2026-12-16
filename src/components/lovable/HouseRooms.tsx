@@ -1,0 +1,116 @@
+import {
+  Armchair,
+  ArrowRight,
+  CalendarDays,
+  Handshake,
+  MessagesSquare,
+  Sprout,
+} from "lucide-react";
+import { useState } from "react";
+
+const rooms = [
+  {
+    name: "The Referral Circle",
+    short: "Thoughtful referrals, with the right fit.",
+    icon: Handshake,
+    offers:
+      "A trusted space to refer clients to colleagues whose approach, availability and specialisms fit.",
+    forWho: "Therapists who want the right client to reach the right practitioner.",
+    join: "Join House of Therapists, share your areas of practice and start receiving and making referrals.",
+  },
+  {
+    name: "The Roundtable",
+    short: "Cases, ethics and practice, held in confidence.",
+    icon: MessagesSquare,
+    offers: "Peer conversations on cases, ethics and practice, held with care and confidentiality.",
+    forWho: "Practitioners who value thinking alongside peers.",
+    join: "Members can join scheduled roundtables or propose a theme.",
+  },
+  {
+    name: "The Events Courtyard",
+    short: "Talks, gatherings and time together.",
+    icon: CalendarDays,
+    offers: "Gatherings, talks and community events, online and in person.",
+    forWho: "Anyone in the House who wants to meet, learn and connect.",
+    join: "Events are announced to members first; RSVP from your invitation.",
+  },
+  {
+    name: "The Early Career Studio",
+    short: "Support for the first years of practice.",
+    icon: Sprout,
+    offers: "Guidance, community and practical support for the first years of practice.",
+    forWho: "Trainees and newly qualified therapists.",
+    join: "Select ‘Early career’ when you join the House.",
+  },
+  {
+    name: "The Practitioners’ Lounge",
+    short: "Rest, reflection and exchange.",
+    icon: Armchair,
+    offers: "A quieter room for experienced practitioners to rest, reflect and exchange.",
+    forWho: "Established therapists and private practice owners.",
+    join: "Open to members with established practices.",
+  },
+];
+
+export function HouseRooms() {
+  const [active, setActive] = useState(0);
+  const room = rooms[active]!;
+  const Icon = room.icon;
+
+  return (
+    <div className="co-house-layout">
+      <div className="co-house" aria-label="Explore the five rooms of House of Therapists">
+        <div className="co-house-roof" aria-hidden="true">
+          <span></span>
+        </div>
+        <ol className="co-house-rooms">
+          {rooms.map((r, i) => (
+            <li className="co-house-room-wrap" key={r.name}>
+              <button
+                type="button"
+                className={i === active ? "co-house-room is-active" : "co-house-room"}
+                aria-pressed={i === active}
+                aria-controls="co-room-detail"
+                aria-label={`Explore ${r.name}`}
+                onClick={() => setActive(i)}
+              >
+                <span className="co-house-room-top">
+                  <span>Room 0{i + 1}</span>
+                  <r.icon aria-hidden="true" size={24} />
+                </span>
+                <span className="co-house-room-name">{r.name}</span>
+                <span className="co-house-room-short">{r.short}</span>
+                <span className="co-house-room-enter">
+                  {i === active ? "You’re here" : "Step inside"}
+                  <ArrowRight aria-hidden="true" size={16} />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="co-house-foundation" aria-hidden="true"></div>
+      </div>
+      <aside id="co-room-detail" className="co-room-detail" aria-live="polite" aria-atomic="true">
+        <p className="eyebrow">Now entering · Room 0{active + 1}</p>
+        <span className="co-room-detail-icon" aria-hidden="true">
+          <Icon size={24} />
+        </span>
+        <h3>{room.name}</h3>
+        <p className="co-room-offers">{room.offers}</p>
+        <dl>
+          <div>
+            <dt>Who it’s for</dt>
+            <dd>{room.forWho}</dd>
+          </div>
+          <div>
+            <dt>How to take part</dt>
+            <dd>{room.join}</dd>
+          </div>
+        </dl>
+        <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
+          Join the House <ArrowRight aria-hidden="true" size={18} />
+        </a>
+      </aside>
+    </div>
+  );
+}
