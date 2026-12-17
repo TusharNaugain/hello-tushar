@@ -6,7 +6,7 @@ import {
   MessagesSquare,
   Sprout,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const rooms = [
   {
@@ -55,10 +55,18 @@ const rooms = [
 export function HouseRooms() {
   const [active, setActive] = useState(0);
   const room = rooms[active]!;
+
+  // Arriving from the home page: /house-of-therapists#room-3 opens that room.
+  useEffect(() => {
+    const m = /^#room-([1-5])$/.exec(window.location.hash);
+    if (!m) return;
+    setActive(Number(m[1]) - 1);
+    document.getElementById("co-house")?.scrollIntoView({ block: "center" });
+  }, []);
   const Icon = room.icon;
 
   return (
-    <div className="co-house-layout">
+    <div className="co-house-layout" id="co-house">
       <div className="co-house" aria-label="Explore the five rooms of House of Therapists">
         <div className="co-house-roof" aria-hidden="true">
           <span></span>

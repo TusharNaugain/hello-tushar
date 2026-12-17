@@ -1,30 +1,43 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { MaskedLines, Reveal } from "@/components/site/Reveal";
 
 export function HouseScene() {
   return (
-    <section className="relative overflow-hidden bg-linen text-ink" aria-labelledby="house">
-      <div className="page-width py-28 sm:py-40">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end">
+    <section className="house-scene relative overflow-hidden bg-linen text-ink" aria-labelledby="house">
+      <div className="page-width pt-24 pb-10 sm:pt-32">
+        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
           <div>
             <p className="eyebrow mb-6 text-forest">Door 02 · Connection · House of Therapists</p>
             <MaskedLines
               lines={["A place", "to belong."]}
               className="font-display text-[clamp(3.2rem,9vw,9rem)]"
             />
-          </div>
-          <Reveal className="relative">
-            <img
-              src="/images/house-courtyard.webp"
-              alt="A sunlit courtyard with a long communal table"
-              loading="lazy"
-              className="aspect-[4/5] w-full max-w-sm object-cover object-center lg:ml-auto"
-              style={{ clipPath: "inset(0 round 999px 999px 0 0)" }}
-            />
-            <p className="mt-6 max-w-sm text-lg text-ink/75 lg:ml-auto">
+            <p className="house-lede">
               Practice can be solitary. The House is a professional community built around
               referrals, peer learning and the simple relief of being among people who understand
-              the work. Choose a room to enter.
+              the work.
             </p>
+            <div className="house-actions">
+              <Link to="/house-of-therapists" className="pill pill-dark">
+                Enter the House <ArrowRight aria-hidden="true" size={18} />
+              </Link>
+              <a href="#five-rooms" className="house-rooms-link">
+                Or choose a room below <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+          <Reveal className="relative">
+            <Link to="/house-of-therapists" className="house-photo" aria-label="Visit House of Therapists">
+              <img
+                src="/images/house-courtyard.webp"
+                alt="A sunlit courtyard with a long communal table"
+                loading="lazy"
+              />
+              <span className="house-photo-badge">
+                Visit the House <ArrowUpRight aria-hidden="true" size={16} />
+              </span>
+            </Link>
           </Reveal>
         </div>
       </div>

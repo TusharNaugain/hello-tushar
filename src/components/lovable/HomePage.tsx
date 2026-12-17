@@ -10,7 +10,7 @@ import { HomeRooms } from "./HomeExtras";
 
 export function HomePage() {
   return (
-    <div className="auradeck-page">
+    <div className="auradeck-page theme-home">
       <section className="opening" aria-labelledby="hero-title">
         <div className="opening-scene">
           <img

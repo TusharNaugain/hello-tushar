@@ -13,7 +13,7 @@ import {
 
 export function PracticePage() {
   return (
-    <div className="auradeck-page ">
+    <div className="auradeck-page theme-practice">
       <section className="pm-hero" aria-labelledby="pm-title">
         <div className="page-width pm-hero-grid">
           <div>

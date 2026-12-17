@@ -14,6 +14,9 @@ export const navLinks = [
 const requestAccess = "https://app.getauradeck.com/request-access";
 const signIn = "https://app.getauradeck.com/sign-in";
 
+const themeFor = (p: string) =>
+  p.startsWith("/practice") ? "theme-practice" : p.startsWith("/house") ? "theme-community" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
+
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -27,7 +30,7 @@ export function Nav() {
   }, []);
 
   return (
-    <div className="auradeck-scope">
+    <div className={cn("auradeck-scope", themeFor(path))}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-linen focus:px-4 focus:py-2 focus:text-ink"

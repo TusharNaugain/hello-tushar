@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 
 export function LearningPage() {
   return (
-    <div className="auradeck-page ">
+    <div className="auradeck-page theme-learning">
       <section className="le-hero chapter-hero" aria-labelledby="learning-title">
         <div className="page-width le-hero-grid chapter-hero-grid">
           <div className="chapter-hero-copy">

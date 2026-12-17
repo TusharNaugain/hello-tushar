@@ -15,13 +15,16 @@ export function WorkBehind() {
   const { ref, progress } = useScrollProgress<HTMLElement>();
   const active = Math.min(tasks.length - 1, Math.floor(progress * (tasks.length + 0.6)));
   const end = progress > 0.88;
+  // The scene gets a little darker after every line, from cream towards wine.
+  const dark = Math.min(1, (active + 1) / tasks.length);
+  const light = end || dark > 0.6;
   return (
     <section ref={ref} className="relative h-[340vh] bg-linen text-ink" aria-labelledby="wbw">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden px-5 sm:px-10">
-        <div className="absolute inset-0 transition-colors duration-1000" style={{ background: end ? "var(--mulberry)" : `color-mix(in oklab, var(--linen) ${100 - progress * 30}%, var(--clay))` }} />
+        <div className="absolute inset-0 transition-colors duration-1000" style={{ background: end ? "var(--mulberry)" : `color-mix(in oklab, var(--linen) ${Math.round(100 - dark * 90)}%, var(--mulberry))` }} />
         <img src={images.workBehindTheWork} alt="" aria-hidden loading="lazy" className={cn("absolute inset-0 h-full w-full object-cover object-[center_60%] transition-opacity duration-1000", end ? "opacity-55" : "opacity-20")} />
-        <div className="relative mx-auto grid w-full max-w-[1600px] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
-          <div className={cn("transition-colors duration-1000", end && "text-linen")}>
+        <div className={cn("relative mx-auto grid w-full max-w-[1600px] gap-12 transition-colors duration-1000 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center", light && "text-linen")}>
+          <div className="transition-colors duration-1000">
             <p className="eyebrow opacity-60">Scene 03 · The work behind the work</p>
             <h2 id="wbw" className="mt-6 font-display text-[clamp(3rem,7.5vw,7.5rem)]">
               The session ends.

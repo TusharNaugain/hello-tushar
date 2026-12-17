@@ -154,3 +154,85 @@
 .pm-practices > .page-width { max-width: none; padding-inline: 0; }
 .pm-practices .eyebrow { padding-inline: var(--gutter); }
 .pm-practice-row { -webkit-mask-image: none; mask-image: none; }
+
+/* ---- Per-page colour themes (built around the logo's mulberry) ---- */
+.auradeck-page, .auradeck-scope { --landscape: oklch(24% .075 335); }
+.theme-home {
+  --rosewall: var(--brand-wine);
+  --rosewall-deep: color-mix(in oklab, var(--brand-wine) 72%, var(--brand-night));
+  --rosewall-glow: color-mix(in oklab, var(--brand-wine) 82%, var(--brand-lilac));
+  --mulberry: color-mix(in oklab, var(--brand-wine) 80%, var(--brand-night));
+  --landscape: color-mix(in oklab, var(--brand-wine) 38%, var(--brand-night));
+  --butter: var(--brand-butter);
+  --sage: var(--brand-sage);
+}
+.theme-home .home-scene,
+.theme-home .home-rooms,
+.theme-home .house-scene {
+  --linen: var(--brand-cream);
+  --clay: var(--brand-oat);
+  --butter: var(--brand-butter);
+  --sage: var(--brand-sage);
+  --dusty: var(--brand-dusty-blue);
+  --forest: var(--brand-wine);
+  --lilac: var(--brand-lilac);
+  --ink: var(--brand-ink);
+  --mulberry: var(--brand-wine);
+}
+.theme-home .home-rooms { background: var(--brand-cream); }
+
+/* ---- Home: "A place to belong" + five clickable rooms ---- */
+.house-scene .house-lede { margin-top: 2rem; max-width: 34em; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.65; opacity: .8; }
+.house-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 2rem; }
+.house-rooms-link { font-weight: 600; font-size: 15px; color: var(--ink); border-bottom: 1px solid color-mix(in oklab, var(--ink) 35%, transparent); padding-bottom: 2px; }
+.house-rooms-link:hover { border-color: var(--mulberry); color: var(--mulberry); }
+.house-photo { position: relative; display: block; max-width: 460px; margin-left: auto; border-radius: 999px 999px 0 0; overflow: hidden; aspect-ratio: 4/5; box-shadow: 0 30px 70px color-mix(in oklab, var(--mulberry) 28%, transparent); }
+.house-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.house-photo:hover img, .house-photo:focus-visible img { transform: scale(1.06); }
+.house-photo-badge { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 100px; background: var(--linen); color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 10px 30px rgb(0 0 0 / .18); transition: background .3s, color .3s, transform .4s var(--ease); }
+.house-photo:hover .house-photo-badge { background: var(--mulberry); color: var(--linen); transform: translateX(-50%) translateY(-4px); }
+
+.home-rooms { padding: 40px 0 120px; border-top: 0; }
+.hr-hint { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 28px; padding: 10px 18px; border-radius: 100px; background: color-mix(in oklab, var(--mulberry) 12%, transparent); color: var(--mulberry); font-size: 14px; font-weight: 600; }
+.hr-hint svg { animation: hr-nudge 2.2s ease-in-out infinite; }
+@keyframes hr-nudge { 0%,100% { transform: translate(0,0); } 50% { transform: translate(3px,3px); } }
+.home-rooms .home-rooms-intro { font-size: 18px; }
+.hr-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.hr-card { display: flex; flex-direction: column; gap: 10px; color: var(--ink); cursor: pointer; padding: 14px 14px 18px; border-radius: 22px; transition: background .4s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease); }
+.hr-card:hover, .hr-card:focus-visible { background: color-mix(in oklab, var(--linen) 55%, white); transform: translateY(-8px); box-shadow: 0 26px 50px color-mix(in oklab, var(--mulberry) 22%, transparent); }
+.hr-shape { position: relative; display: block; width: 100%; aspect-ratio: 4/5; perspective: 700px; overflow: hidden; }
+.hr-glow { position: absolute; inset: 24% 22% 0; background: radial-gradient(circle at 50% 70%, var(--butter), transparent 72%); opacity: 0; transition: opacity .6s var(--ease); }
+.hr-door { position: absolute; inset: 28% 22% 0; background: color-mix(in oklab, var(--ink) 34%, transparent); border-radius: 999px 999px 0 0; transform-origin: left center; transition: transform .8s var(--ease); }
+.hr-knob { position: absolute; right: 14%; top: 56%; width: 9px; height: 9px; border-radius: 50%; background: var(--butter); box-shadow: 0 0 0 0 color-mix(in oklab, var(--butter) 70%, transparent); animation: hr-knob 2.6s ease-out infinite; }
+@keyframes hr-knob { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--butter) 70%, transparent); } 70%,100% { box-shadow: 0 0 0 12px transparent; } }
+.hr-num { position: absolute; left: 0; right: 0; top: 9%; text-align: center; font-size: 12px; letter-spacing: .18em; font-weight: 700; opacity: .65; }
+.hr-card:hover .hr-glow, .hr-card:focus-visible .hr-glow { opacity: 1; }
+.hr-card:hover .hr-door, .hr-card:focus-visible .hr-door { transform: rotateY(-68deg); }
+.hr-card:hover .hr-knob { animation: none; }
+.hr-name { font-family: var(--font-display); font-size: 25px; line-height: 1.08; margin-top: 6px; min-height: 2.2em; }
+.hr-short { font-size: 14.5px; line-height: 1.45; opacity: .72; min-height: 3em; }
+.hr-enter { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--mulberry); }
+.hr-arrow { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mulberry); color: var(--linen); transition: transform .45s var(--ease), background .3s; }
+.hr-card:hover .hr-arrow, .hr-card:focus-visible .hr-arrow { transform: translateX(6px); background: var(--ink); }
+.hr-card:focus-visible { outline: 2px solid var(--mulberry); outline-offset: 3px; }
+@media (max-width: 980px) { .hr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hr-name { font-size: 22px; } }
+@media (hover: none) { .hr-door { transform: rotateY(-40deg); } .hr-glow { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .hr-hint svg, .hr-knob { animation: none; } .hr-door, .hr-card, .house-photo img { transition: none; } .hr-card:hover { transform: none; } }
+
+/* Every page shares the brand palette; each gets its own accent. */
+.theme-practice, .theme-community, .theme-learning, .theme-about {
+  --rosewall: var(--brand-wine);
+  --rosewall-deep: color-mix(in oklab, var(--brand-wine) 72%, var(--brand-night));
+  --rosewall-glow: color-mix(in oklab, var(--brand-wine) 82%, var(--brand-lilac));
+  --mulberry: color-mix(in oklab, var(--brand-wine) 80%, var(--brand-night));
+  --landscape: color-mix(in oklab, var(--brand-wine) 38%, var(--brand-night));
+  --linen: var(--brand-cream);
+  --butter: var(--brand-butter);
+  --sage: var(--brand-sage);
+  --soft-sky: var(--brand-dusty-blue);
+  --clay: var(--brand-oat);
+}
+.theme-community { --landscape: color-mix(in oklab, var(--brand-wine) 24%, var(--brand-night)); --butter: var(--brand-marigold); --clay: var(--brand-terracotta); }
+.theme-learning { --clay: var(--brand-dusty-blue); --butter: var(--brand-lilac); }
+.theme-practice { --clay: var(--brand-sand); }
+.theme-about { --clay: var(--brand-oat); }

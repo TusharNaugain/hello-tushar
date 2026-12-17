@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 
 export function AboutPage() {
   return (
-    <div className="auradeck-page ">
+    <div className="auradeck-page theme-about">
       <section className="ab-hero" aria-labelledby="about-title">
         <div className="page-width">
           <p className="eyebrow">About Auradeck</p>

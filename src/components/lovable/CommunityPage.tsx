@@ -4,7 +4,7 @@ import { HouseRooms } from "./HouseRooms";
 
 export function CommunityPage() {
   return (
-    <div className="auradeck-page ">
+    <div className="auradeck-page theme-community">
       <section className="co-hero chapter-hero" aria-labelledby="community-title">
         <div className="page-width co-hero-grid chapter-hero-grid">
           <div className="chapter-hero-copy">

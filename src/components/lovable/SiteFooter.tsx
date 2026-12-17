@@ -1,9 +1,13 @@
 // Markup ported from the Lovable preview of this project.
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
+const themeFor = (p: string) =>
+  p.startsWith("/practice") ? "theme-practice" : p.startsWith("/house") ? "theme-community" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
+
 
 export function SiteFooter() {
+  const path = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <div className="auradeck-scope">
+    <div className={`auradeck-scope ${themeFor(path)}`}>
       <footer className="site-footer">
         <div className="page-width site-footer-grid">
           <div className="footer-brand">
