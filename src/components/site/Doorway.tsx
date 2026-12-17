@@ -40,7 +40,7 @@ export function Doorway({
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         const r = ref.current?.querySelector("[data-aperture]")?.getBoundingClientRect();
-        if (r) enter({ to, image, tone, rect: r });
+        if (r) enter({ to, tone, rect: r });
       }}
       className={cn(
         "door group relative mx-auto block h-full w-full max-w-[25rem] outline-hidden",

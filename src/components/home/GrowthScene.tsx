@@ -57,35 +57,35 @@ export function GrowthScene() {
             transform: `translate(-50%, ${(1 - progress) * 20}vh)`,
           }}
         />
-        <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-12 pt-28 sm:px-10">
+        <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-6 pt-24 sm:px-10 sm:pb-12 sm:pt-28">
           <div>
-            <p className="eyebrow mb-6">Door 03 · Growth · Professional Development</p>
+            <p className="eyebrow mb-3 sm:mb-6">Door 03 · Growth · Professional Development</p>
             <MaskedLines
               lines={["Room to grow."]}
-              className="font-display text-[clamp(3.4rem,10vw,10rem)]"
+              className="font-display text-[clamp(2.8rem,10vw,10rem)]"
             />
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-2 sm:gap-4 md:grid-cols-3">
             {items.map((it, i) => (
               <Link
                 key={it.n}
                 to="/clinical-supervision"
                 {...(it.hash ? { hash: it.hash } : {})}
-                className="group border-t border-ink/30 bg-linen/30 p-5 backdrop-blur-md transition hover:bg-linen/60"
+                className="group border-t border-ink/30 bg-linen/30 p-3 backdrop-blur-md sm:p-5 transition hover:bg-linen/60"
                 style={{
                   transform: `translateY(${Math.max(0, 60 - progress * 140 + i * 20)}px)`,
                   opacity: Math.min(1, progress * 2.4 - i * 0.2),
                 }}
               >
-                <p className="font-display text-3xl">{it.n}</p>
-                <p className="mt-2 text-sm text-ink/70">{it.d}</p>
-                <span className="mt-4 inline-block text-xs transition group-hover:translate-x-1">
+                <p className="font-display text-2xl sm:text-3xl">{it.n}</p>
+                <p className="mt-1 text-sm leading-snug text-ink/70 sm:mt-2">{it.d}</p>
+                <span className="mt-2 inline-block text-xs sm:mt-4 transition group-hover:translate-x-1">
                   Learn more →
                 </span>
               </Link>
             ))}
           </div>
-          <p className="text-xs tracking-wide text-ink/60">
+          <p className="text-[11px] tracking-wide text-ink/60 sm:text-xs">
             On the horizon: <span className="italic">Auradeck Campus</span> — something we're
             quietly considering for the future.
           </p>
