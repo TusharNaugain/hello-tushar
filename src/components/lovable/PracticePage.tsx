@@ -351,10 +351,9 @@ export function PracticePage() {
               <span className="pm-feature-icon" aria-hidden="true">
                 <MessageCircle aria-hidden="true" size={19} />
               </span>
-              <h3>WhatsApp, sent by you</h3>
+              <h3>WhatsApp reminders, ready in your hand.</h3>
               <p>
-                Reminders open in WhatsApp ready to go. Nothing is sent without you, and Auradeck
-                keeps the record.
+                Auradeck prepares each message. You decide when it goes, and it keeps the record.
               </p>
             </li>
           </ul>

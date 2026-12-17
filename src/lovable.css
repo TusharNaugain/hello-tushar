@@ -8,11 +8,11 @@
 @media (min-width: 1024px) {
   #main,
   .auradeck-scope {
-    zoom: 0.8;
+    zoom: 0.88;
   }
   /* Screen-height units are scaled too, so the hero is sized up to still fill the screen. */
   .auradeck-page .opening {
-    min-height: clamp(720px, 125svh, 1300px);
+    min-height: clamp(660px, 114svh, 1200px);
   }
 }
 
@@ -55,7 +55,7 @@
 .auradeck-page .home-scene p.mb-6 { margin-bottom: 1.5rem; }
 /* Sticky scenes: screen-height units are scaled to 80% on desktop, so size them back up. */
 @media (min-width: 1024px) {
-  .home-scene .sticky { height: 125svh; }
+  .home-scene .sticky { height: 114svh; }
 }
 
 /* Keep "The session ends." on one line, as in the original. */
