@@ -23,22 +23,7 @@
 }
 
 /* Home page: feature list, five rooms and the join form. */
-.home-features { background: var(--landscape); padding: 90px 0; }
-.home-features-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 18px; list-style: none; margin-block: 0;
-}
-.home-features-grid li {
-  background: linear-gradient(160deg, color-mix(in oklab, var(--rosewall) 55%, var(--landscape)), color-mix(in oklab, var(--rosewall-deep) 30%, var(--landscape)));
-  border: 1px solid color-mix(in oklab, var(--linen) 14%, transparent);
-  border-radius: 90px 16px 16px 16px;
-  padding: 34px 26px 30px;
-}
-.home-features-number { color: var(--butter); font-size: 13px; font-weight: 700; letter-spacing: .14em; }
-.home-features-grid h3 { margin-top: 22px; font-size: 28px; line-height: 1.15; }
-.home-features-grid p { margin-top: 12px; font-size: 14.5px; line-height: 1.65; opacity: .82; }
-
-.home-rooms, .home-join {
+.home-rooms {
   --sage: oklch(0.74 0.07 125);
   --clay: oklch(0.68 0.11 40);
   --butter: oklch(0.89 0.09 95);
@@ -50,12 +35,6 @@
 .home-rooms .home-rooms-intro { max-width: 34em; margin: 14px 0 56px; font-size: 17px; line-height: 1.6; opacity: .75; }
 .home-rooms h3 { margin-top: 1rem; }
 
-.home-join { background: linear-gradient(150deg, var(--rosewall-deep), var(--rosewall) 55%, var(--rosewall-glow)); color: var(--linen); }
-.home-join-grid { display: grid; gap: 48px; }
-.home-join form button:not([type="button"]) { background: var(--butter); color: var(--ink); }
-.home-join input:checked + span { background: var(--linen); border-color: var(--linen); color: var(--ink); }
-.home-join option { color: var(--ink); }
-@media (min-width: 900px) { .home-join-grid { grid-template-columns: 1fr 1fr; } }
 
 /* The three original home sections keep their own type sizes and colours. */
 .home-scene {
@@ -170,3 +149,8 @@
 @media (prefers-reduced-motion: reduce) {
   .casement *, .portal:has(.casement) > img { transition: none !important; animation: none !important; }
 }
+
+/* Practice types: the moving chips run from one edge of the screen to the other. */
+.pm-practices > .page-width { max-width: none; padding-inline: 0; }
+.pm-practices .eyebrow { padding-inline: var(--gutter); }
+.pm-practice-row { -webkit-mask-image: none; mask-image: none; }

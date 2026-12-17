@@ -6,7 +6,7 @@ import { HouseScene } from "@/components/home/HouseScene";
 import { WorkBehind } from "@/components/home/WorkBehind";
 import { Casement } from "./Casement";
 import { DoorLink } from "./DoorLink";
-import { HomeFeatures, HomeJoin, HomeRooms } from "./HomeExtras";
+import { HomeRooms } from "./HomeExtras";
 
 export function HomePage() {
   return (
@@ -188,12 +188,10 @@ export function HomePage() {
           </figure>
         </div>
       </section>
-      <HomeFeatures />
       <div className="home-scene">
         <HouseScene />
       </div>
       <HomeRooms />
-      <HomeJoin />
       <div className="home-scene">
         <GrowthScene />
       </div>
