@@ -2,6 +2,10 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { HouseRooms } from "./HouseRooms";
 
+// Google Form for "Join House of Therapists" (Form Pack, form 01).
+const JOIN_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeOeR-3nbjgkiH6PUAYZkOiMBWqI_W07J5GbPKWZhQccWmZ9w/viewform";
+
 export function CommunityPage() {
   return (
     <div className="auradeck-page theme-community">
@@ -19,7 +23,7 @@ export function CommunityPage() {
               learning and belonging.
             </p>
             <div className="button-row hero-actions">
-              <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
+              <a className="pill pill-light" href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer">
                 {"Join House of Therapists "}
                 <ArrowRight aria-hidden="true" size={16} />
               </a>
@@ -75,7 +79,7 @@ export function CommunityPage() {
             <em>with your name on it.</em>
           </h2>
           <div className="button-row">
-            <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
+            <a className="pill pill-light" href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer">
               {"Join House of Therapists "}
               <ArrowRight aria-hidden="true" size={16} />
             </a>

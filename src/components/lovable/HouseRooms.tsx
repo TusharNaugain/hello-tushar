@@ -8,6 +8,10 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
+// Google Form for "Join House of Therapists" (Form Pack, form 01).
+const JOIN_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeOeR-3nbjgkiH6PUAYZkOiMBWqI_W07J5GbPKWZhQccWmZ9w/viewform";
+
 const rooms = [
   {
     name: "The Referral Circle",
@@ -115,7 +119,7 @@ export function HouseRooms() {
             <dd>{room.join}</dd>
           </div>
         </dl>
-        <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
+        <a className="pill pill-light" href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer">
           Join the House <ArrowRight aria-hidden="true" size={18} />
         </a>
       </aside>
