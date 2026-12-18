@@ -15,7 +15,7 @@ export function HomePage() {
         <div className="opening-scene">
           <img
             className="opening-image"
-            src="/images/lovable/hero-purple.jpg"
+            src="/images/lovable/hero-red.jpg"
             width={701}
             height={549}
             fetchPriority="high"
