@@ -91,7 +91,8 @@
   --wine: oklch(0.40 0.087 309);
   /* Auradeck brand palette (60 cream/oat · 20 wine · 12 sage · 8 one bright accent) */
   --brand-wine: #743C69; --brand-sage: #BFD6A6; --brand-cream: #F7F1E8; --brand-oat: #EADFCF; --brand-ink: #231F1C;
-  --brand-butter: #EAD88C; --brand-lilac: #C9B3F4; --brand-dusty-blue: #8DA9C4; --brand-sage-dark: #5E6E48;
+  --brand-butter: #EAD88C; --brand-lilac: #C9B3F4; --brand-dusty-blue: #8DA9C4; --brand-sage-dark: #5E6E48; --brand-ink-blue: #274A63; --brand-apricot: #F6B87A;
+  --brand-wine-red: oklch(0.40 0.125 8); --brand-rose: oklch(0.87 0.055 12);
   --brand-terracotta: #C4552D; --brand-marigold: #F2A93B; --brand-sand: #EFE3D3; --brand-night: #190C23;
   --sage: oklch(0.74 0.07 125);
   --linen: oklch(0.95 0.015 80);

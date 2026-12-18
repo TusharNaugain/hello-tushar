@@ -27,7 +27,7 @@ export function GrowthScene() {
       <div
         className="sticky top-0 h-[100svh] overflow-hidden grain"
         style={{
-          background: `linear-gradient(180deg, var(--linen) 0%, color-mix(in oklab, var(--sage) ${35 + progress * 45}%, var(--linen)) 70%, var(--sage) 100%)`,
+          background: `linear-gradient(180deg, var(--linen) 0%, color-mix(in oklab, var(--grow, var(--sage)) ${35 + progress * 45}%, var(--linen)) 70%, var(--grow, var(--sage)) 100%)`,
         }}
       >
         <div

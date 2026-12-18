@@ -1,3 +1,4 @@
+import type React from "react";
 // Markup ported from the Lovable preview of this project.
 import { ArrowDown, ArrowRight, CalendarDays, MapPin, User, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -116,7 +117,7 @@ export function LearningPage() {
           <ul className="le-supervisor-list">
             <li className="le-supervisor">
               <div className="le-portrait" aria-hidden="true">
-                <User aria-hidden="true" size={54} />
+                <img src="/images/scenes/supervision-one-to-one.svg" alt="" loading="lazy" decoding="async" />
               </div>
               <p className="eyebrow">Profile coming soon</p>
               <h3>To be announced</h3>
@@ -129,7 +130,7 @@ export function LearningPage() {
             </li>
             <li className="le-supervisor">
               <div className="le-portrait" aria-hidden="true">
-                <User aria-hidden="true" size={54} />
+                <img src="/images/scenes/supervision-reflection.svg" alt="" loading="lazy" decoding="async" />
               </div>
               <p className="eyebrow">Profile coming soon</p>
               <h3>To be announced</h3>
@@ -141,7 +142,7 @@ export function LearningPage() {
             </li>
             <li className="le-supervisor">
               <div className="le-portrait" aria-hidden="true">
-                <User aria-hidden="true" size={54} />
+                <img src="/images/scenes/supervision-circle.svg" alt="" loading="lazy" decoding="async" />
               </div>
               <p className="eyebrow">Profile coming soon</p>
               <h3>To be announced</h3>
@@ -194,7 +195,7 @@ export function LearningPage() {
           <p className="eyebrow le-calendar-label">Upcoming workshops</p>
           <ul className="le-workshop-list">
             <li className="le-workshop">
-              <p className="le-date">
+              <p className="le-date" style={{ "--le-img": "url(/images/scenes/workshop-online.svg)" } as React.CSSProperties}>
                 <strong>TBA</strong>
                 <span>Date</span>
               </p>
@@ -220,7 +221,7 @@ export function LearningPage() {
               </a>
             </li>
             <li className="le-workshop">
-              <p className="le-date">
+              <p className="le-date" style={{ "--le-img": "url(/images/scenes/workshop-in-person.svg)" } as React.CSSProperties}>
                 <strong>TBA</strong>
                 <span>Date</span>
               </p>
@@ -246,7 +247,7 @@ export function LearningPage() {
               </a>
             </li>
             <li className="le-workshop">
-              <p className="le-date">
+              <p className="le-date" style={{ "--le-img": "url(/images/scenes/workshop-series.svg)" } as React.CSSProperties}>
                 <strong>TBA</strong>
                 <span>Date</span>
               </p>

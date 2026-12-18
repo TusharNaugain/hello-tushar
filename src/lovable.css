@@ -158,28 +158,30 @@
 /* ---- Per-page colour themes (built around the logo's mulberry) ---- */
 .auradeck-page, .auradeck-scope { --landscape: oklch(24% .075 335); }
 .theme-home {
-  --rosewall: var(--brand-wine);
-  --rosewall-deep: color-mix(in oklab, var(--brand-wine) 72%, var(--brand-night));
-  --rosewall-glow: color-mix(in oklab, var(--brand-wine) 82%, var(--brand-lilac));
-  --mulberry: color-mix(in oklab, var(--brand-wine) 80%, var(--brand-night));
-  --landscape: color-mix(in oklab, var(--brand-wine) 38%, var(--brand-night));
+  --home-wine: color-mix(in oklab, var(--brand-wine) 35%, var(--brand-wine-red));
+  --rosewall: var(--home-wine);
+  --rosewall-deep: color-mix(in oklab, var(--home-wine) 72%, var(--brand-night));
+  --rosewall-glow: color-mix(in oklab, var(--home-wine) 80%, var(--brand-rose));
+  --mulberry: color-mix(in oklab, var(--home-wine) 80%, var(--brand-night));
+  --landscape: color-mix(in oklab, var(--home-wine) 38%, var(--brand-night));
   --butter: var(--brand-butter);
   --sage: var(--brand-sage);
 }
 .theme-home .home-scene,
 .theme-home .home-rooms,
 .theme-home .house-scene {
-  --linen: var(--brand-cream);
-  --clay: var(--brand-oat);
+  --linen: color-mix(in oklab, var(--brand-cream) 62%, var(--brand-rose));
+  --clay: color-mix(in oklab, var(--brand-rose) 80%, var(--brand-wine-red));
+  --grow: color-mix(in oklab, var(--brand-rose) 85%, var(--brand-wine-red));
   --butter: var(--brand-butter);
   --sage: var(--brand-sage);
   --dusty: var(--brand-dusty-blue);
   --forest: var(--brand-wine);
   --lilac: var(--brand-lilac);
   --ink: var(--brand-ink);
-  --mulberry: var(--brand-wine);
+  --mulberry: var(--home-wine);
 }
-.theme-home .home-rooms { background: var(--brand-cream); }
+.theme-home .home-rooms { background: var(--linen); }
 
 /* ---- Home: "A place to belong" + five clickable rooms ---- */
 .house-scene .house-lede { margin-top: 2rem; max-width: 34em; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.65; opacity: .8; }
@@ -236,3 +238,70 @@
 .theme-learning { --clay: var(--brand-dusty-blue); --butter: var(--brand-lilac); }
 .theme-practice { --clay: var(--brand-sand); }
 .theme-about { --clay: var(--brand-oat); }
+
+/* Workshops: the TBA date tile is now a photo. */
+.le-workshops .le-date {
+  width: 124px; height: 148px; color: var(--linen); border-radius: 62px 62px 16px 16px;
+  background:
+    linear-gradient(color-mix(in oklab, var(--brand-night) 30%, transparent), color-mix(in oklab, var(--brand-night) 72%, transparent)),
+    var(--le-img) center / cover no-repeat;
+}
+.le-workshops .le-date span { opacity: .85; }
+.le-workshops .le-workshop { grid-template-columns: 124px minmax(0, 1.2fr) minmax(0, 1fr) auto; }
+@media (width <= 1100px) { .le-workshops .le-workshop { grid-template-columns: 124px minmax(0, 1fr) auto; } }
+@media (width <= 540px) {
+  .le-workshops .le-date { width: 92px; height: 112px; border-radius: 46px 46px 14px 14px; }
+  .le-workshops .le-workshop { grid-template-columns: 92px minmax(0, 1fr); }
+}
+
+/* Pillar palettes from the brand guidelines. */
+/* House of Therapists: Night, Terracotta, Marigold, Sand */
+.theme-community {
+  --rosewall: color-mix(in oklab, var(--brand-terracotta) 34%, var(--brand-night));
+  --rosewall-deep: color-mix(in oklab, var(--brand-terracotta) 20%, var(--brand-night));
+  --rosewall-glow: color-mix(in oklab, var(--brand-terracotta) 50%, var(--brand-night));
+  --mulberry: color-mix(in oklab, var(--brand-terracotta) 22%, var(--brand-night));
+  --landscape: color-mix(in oklab, var(--brand-terracotta) 12%, var(--brand-night));
+  --linen: var(--brand-sand);
+  --butter: var(--brand-marigold);
+  --clay: var(--brand-terracotta);
+}
+/* Clinical Supervision and Workshops: Ink Blue, Dusty Blue, Sand, Sage Dark */
+.theme-learning {
+  --rosewall: var(--brand-ink-blue);
+  --rosewall-deep: color-mix(in oklab, var(--brand-ink-blue) 70%, var(--brand-night));
+  --rosewall-glow: color-mix(in oklab, var(--brand-ink-blue) 75%, var(--brand-dusty-blue));
+  --mulberry: color-mix(in oklab, var(--brand-ink-blue) 80%, var(--brand-night));
+  --landscape: color-mix(in oklab, var(--brand-ink-blue) 45%, var(--brand-night));
+  --linen: var(--brand-sand);
+  --butter: var(--brand-dusty-blue);
+  --sage: var(--brand-sage-dark);
+  --clay: var(--brand-dusty-blue);
+}
+
+/* Signature gradients (from the brand guidelines) on each pillar's hero. */
+.theme-practice .pm-hero {
+  background:
+    radial-gradient(ellipse 60% 50% at 88% 96%, color-mix(in oklab, var(--brand-butter) 48%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 80% 40%, color-mix(in oklab, var(--brand-sage) 30%, transparent), transparent 72%),
+    linear-gradient(var(--brand-wine), color-mix(in oklab, var(--brand-wine) 78%, var(--brand-night)));
+}
+.theme-learning .le-hero {
+  background:
+    radial-gradient(ellipse 65% 55% at 85% 98%, color-mix(in oklab, var(--brand-sand) 42%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 80% 45%, color-mix(in oklab, var(--brand-dusty-blue) 45%, transparent), transparent 72%),
+    linear-gradient(var(--brand-ink-blue), color-mix(in oklab, var(--brand-ink-blue) 70%, var(--brand-night)));
+}
+.theme-community .co-hero {
+  background:
+    radial-gradient(ellipse 60% 50% at 88% 98%, color-mix(in oklab, var(--brand-marigold) 40%, transparent), transparent 70%),
+    radial-gradient(ellipse 65% 55% at 78% 35%, color-mix(in oklab, var(--brand-terracotta) 45%, transparent), transparent 72%),
+    linear-gradient(color-mix(in oklab, var(--brand-terracotta) 18%, var(--brand-night)), var(--brand-night));
+}
+
+/* Supervisor cards: a calm room photo until real profiles arrive. */
+.le-supervisor .le-portrait { position: relative; overflow: hidden; }
+.le-supervisor .le-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.le-supervisor .le-portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, color-mix(in oklab, var(--brand-night) 45%, transparent)); pointer-events: none; }
+.le-supervisor:hover .le-portrait img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .le-supervisor .le-portrait img { transition: none; } .le-supervisor:hover .le-portrait img { transform: none; } }
