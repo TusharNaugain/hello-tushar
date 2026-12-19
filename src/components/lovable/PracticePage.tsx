@@ -36,6 +36,9 @@ export function PracticePage() {
                 {"Request beta access "}
                 <ArrowRight aria-hidden="true" size={16} />
               </a>
+              <a className="pill pill-glass" href="https://calendar.app.google/ix3z2TYuZ5TxF18c6" target="_blank" rel="noopener noreferrer">
+                Book a demo
+              </a>
               <a className="text-link" href="#how-it-works">
                 {"See how it works "}
                 <ArrowDown aria-hidden="true" size={16} />
@@ -274,10 +277,15 @@ export function PracticePage() {
               </p>
             </li>
           </ol>
-          <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
-            {"Request beta access "}
-            <ArrowRight aria-hidden="true" size={16} />
-          </a>
+          <div className="button-row">
+            <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
+              {"Request beta access "}
+              <ArrowRight aria-hidden="true" size={16} />
+            </a>
+            <a className="pill pill-glass" href="https://calendar.app.google/ix3z2TYuZ5TxF18c6" target="_blank" rel="noopener noreferrer">
+              Book a demo
+            </a>
+          </div>
         </div>
       </section>
       <section className="pm-india" aria-labelledby="pm-india-title">
@@ -498,6 +506,9 @@ export function PracticePage() {
             </a>
             <a className="pill pill-glass" href="https://app.getauradeck.com/request-access">
               Request beta access
+            </a>
+            <a className="pill pill-glass" href="https://calendar.app.google/ix3z2TYuZ5TxF18c6" target="_blank" rel="noopener noreferrer">
+              Book a demo
             </a>
           </div>
         </div>

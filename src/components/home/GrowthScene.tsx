@@ -39,7 +39,7 @@ export function GrowthScene() {
             return (
               <span
                 key={i}
-                className="block flex-1 bg-linen/40 backdrop-blur-sm transition-[height] duration-300"
+                className="block flex-1 bg-[color:var(--brand-cream)]/10 backdrop-blur-sm transition-[height] duration-300"
                 style={{
                   height: `${h}%`,
                   borderTop: "1px solid color-mix(in oklab, var(--linen) 80%, transparent)",
@@ -71,7 +71,7 @@ export function GrowthScene() {
                 key={it.n}
                 to="/clinical-supervision"
                 {...(it.hash ? { hash: it.hash } : {})}
-                className="group border-t border-ink/30 bg-linen/30 p-3 backdrop-blur-md sm:p-5 transition hover:bg-linen/60"
+                className="group border-t border-ink/25 bg-[color:var(--brand-cream)]/[.07] p-3 backdrop-blur-md sm:p-5 transition hover:bg-[color:var(--brand-cream)]/[.14]"
                 style={{
                   transform: `translateY(${Math.max(0, 60 - progress * 140 + i * 20)}px)`,
                   opacity: Math.min(1, progress * 2.4 - i * 0.2),

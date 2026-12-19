@@ -19,10 +19,10 @@ export function SiteFooter() {
           </div>
           <nav aria-label="Footer" className="footer-col">
             <p className="eyebrow">Explore</p>
-            <Link to="/">Homepage</Link>
-            <Link to="/practice-management">Practice</Link>
-            <Link to="/house-of-therapists">Community</Link>
-            <Link to="/clinical-supervision">Learning</Link>
+            <Link to="/">Home page</Link>
+            <Link to="/practice-management">Practice Management</Link>
+            <Link to="/house-of-therapists">House of Therapists</Link>
+            <Link to="/clinical-supervision">Professional Development</Link>
             <Link to="/about">About</Link>
           </nav>
           <div className="footer-col">

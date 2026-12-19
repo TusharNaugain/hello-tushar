@@ -8,7 +8,7 @@ export function HouseScene() {
       <div className="page-width pt-24 pb-10 sm:pt-32">
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
           <div>
-            <p className="eyebrow mb-6 text-forest">Door 02 · Connection · House of Therapists</p>
+            <p className="eyebrow mb-6 text-butter">Door 02 · Connection · House of Therapists</p>
             <MaskedLines
               lines={["A place", "to belong."]}
               className="font-display text-[clamp(3.2rem,9vw,9rem)]"
@@ -19,7 +19,7 @@ export function HouseScene() {
               the work.
             </p>
             <div className="house-actions">
-              <Link to="/house-of-therapists" className="pill pill-dark">
+              <Link to="/house-of-therapists" className="pill pill-light">
                 Enter the House <ArrowRight aria-hidden="true" size={18} />
               </Link>
               <a href="#five-rooms" className="house-rooms-link">

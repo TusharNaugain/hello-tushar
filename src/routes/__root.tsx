@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -15,6 +16,8 @@ import lovableCss from "../lovable.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Nav } from "@/components/site/Nav";
 import { SiteFooter } from "@/components/lovable/SiteFooter";
+import { NewsletterPopup } from "@/components/site/NewsletterPopup";
+import { useSiteMotion } from "@/lib/motion";
 import { PortalProvider } from "@/components/site/Portal";
 
 function NotFoundComponent() {
@@ -95,9 +98,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
           ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" },
       { rel: "stylesheet", href: appCss },
       { rel: "stylesheet", href: lovableCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
@@ -125,6 +125,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const path = useRouterState({ select: (st) => st.location.pathname });
+  useSiteMotion(path);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -135,6 +137,8 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
+        <NewsletterPopup />
+        <div className="scroll-progress" aria-hidden="true" />
       </PortalProvider>
     </QueryClientProvider>
   );

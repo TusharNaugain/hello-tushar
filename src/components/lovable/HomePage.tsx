@@ -1,3 +1,4 @@
+import type React from "react";
 // Markup ported from the Lovable preview of this project.
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -15,11 +16,13 @@ export function HomePage() {
         <div className="opening-scene">
           <img
             className="opening-image"
-            src="/images/lovable/hero-red.jpg"
-            width={701}
-            height={549}
+            src="/images/lovable/hero-crimson.webp"
+            srcSet="/images/lovable/hero-crimson-800.webp 800w, /images/lovable/hero-crimson.webp 1410w"
+            sizes="(max-width: 800px) 100vw, 58vw"
+            width={1410}
+            height={1115}
             fetchPriority="high"
-            alt="A warm sunlit room with royal purple arches, a full-length sheer curtain falling softly to the floor and a chair overlooking the ocean"
+            alt="A warm sunlit room with rose-coloured arches, a full-length sheer curtain falling softly to the floor and a chair overlooking the ocean"
           />
         </div>
         <div className="opening-content page-width">
@@ -35,9 +38,12 @@ export function HomePage() {
               on and room to keep learning.
             </p>
             <div className="button-row">
-              <Link to="/practice-management" className="pill pill-light">
-                {"Explore Practice Management "}
+              <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
+                {"Request beta access "}
                 <ArrowRight aria-hidden="true" size={16} />
+              </a>
+              <Link to="/practice-management" className="pill pill-glass">
+                Explore Practice Management
               </Link>
               <a className="text-link" href="#three-doors">
                 {"Take a look around "}
@@ -70,9 +76,9 @@ export function HomePage() {
             >
               <div className="portal">
                 <img
-                  src="/images/lovable/door-practice.webp"
-                  width={736}
-                  height={1104}
+                  src="/images/lovable/practice-desk.webp"
+                  width={960}
+                  height={1200}
                   loading="lazy"
                   alt=""
                 />
@@ -96,9 +102,9 @@ export function HomePage() {
             >
               <div className="portal">
                 <img
-                  src="/images/lovable/door-community.webp"
-                  width={640}
-                  height={1136}
+                  src="/images/lovable/community-circle-900.webp"
+                  width={900}
+                  height={506}
                   loading="lazy"
                   alt=""
                 />
@@ -122,9 +128,9 @@ export function HomePage() {
             >
               <div className="portal">
                 <img
-                  src="/images/lovable/door-learning.webp"
-                  width={736}
-                  height={1307}
+                  src="/images/lovable/supervision-chairs.webp"
+                  width={960}
+                  height={1200}
                   loading="lazy"
                   alt=""
                 />
@@ -160,10 +166,16 @@ export function HomePage() {
               Clients, scheduling, private notes, intake, invoicing and reminders, in one workspace
               shaped around the rhythm of a therapy practice.
             </p>
-            <Link to="/practice-management" className="text-link">
-              {"Explore Practice Management "}
-              <ArrowRight aria-hidden="true" size={16} />
-            </Link>
+            <div className="technology-actions">
+              <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
+                {"Request beta access "}
+                <ArrowRight aria-hidden="true" size={16} />
+              </a>
+              <Link to="/practice-management" className="text-link">
+                {"Explore Practice Management "}
+                <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+            </div>
           </div>
           <figure className="workspace-preview">
             <figcaption>
