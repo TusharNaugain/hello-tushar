@@ -18,6 +18,8 @@ import { Nav } from "@/components/site/Nav";
 import { SiteFooter } from "@/components/lovable/SiteFooter";
 import { NewsletterPopup } from "@/components/site/NewsletterPopup";
 import { useSiteMotion } from "@/lib/motion";
+import { CursorLight } from "@/components/site/CursorLight";
+import { QuietHourBanner } from "@/components/site/QuietHour";
 import { PortalProvider } from "@/components/site/Portal";
 
 function NotFoundComponent() {
@@ -132,13 +134,14 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <PortalProvider>
+        <QuietHourBanner />
         <Nav />
         <main id="main">
           <Outlet />
         </main>
         <SiteFooter />
         <NewsletterPopup />
-        <div className="scroll-progress" aria-hidden="true" />
+        <CursorLight />
       </PortalProvider>
     </QueryClientProvider>
   );

@@ -1,8 +1,15 @@
 // Markup ported from the Lovable preview of this project.
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { NewsletterBlock } from "@/components/site/NewsletterBlock";
+import { track } from "@/lib/newsletter";
+import { useEffect } from "react";
 
 export function AboutPage() {
+  useEffect(() => {
+    // The double opt-in email links back with ?confirmed=1.
+    if (new URLSearchParams(window.location.search).get("confirmed") === "1") track("newsletter_confirmed");
+  }, []);
   return (
     <div className="auradeck-page theme-about">
       <section className="ab-hero" aria-labelledby="about-title">
@@ -138,6 +145,7 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+      <NewsletterBlock />
       <section
         className="invitation invitation-dusk invitation-flowers"
         aria-labelledby="about-closing-title"

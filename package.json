@@ -19,7 +19,7 @@
     "cross-spawn": "7.1.2"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",

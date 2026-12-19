@@ -1,58 +1,22 @@
 import type React from "react";
 // Markup ported from the Lovable preview of this project.
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { GrowthScene } from "@/components/home/GrowthScene";
 import { HouseScene } from "@/components/home/HouseScene";
-import { WorkBehind } from "@/components/home/WorkBehind";
+import { Session } from "@/components/home/Session";
 import { Casement } from "./Casement";
 import { DoorLink } from "./DoorLink";
 import { HomeRooms } from "./HomeExtras";
+import { DEMO_URL } from "@/lib/links";
+import { NewsletterBlock } from "@/components/site/NewsletterBlock";
+import { SessionRing } from "@/components/site/SessionRing";
 
 export function HomePage() {
   return (
     <div className="auradeck-page theme-home">
-      <section className="opening" aria-labelledby="hero-title">
-        <div className="opening-scene">
-          <img
-            className="opening-image"
-            src="/images/lovable/hero-crimson.webp"
-            srcSet="/images/lovable/hero-crimson-800.webp 800w, /images/lovable/hero-crimson.webp 1410w"
-            sizes="(max-width: 800px) 100vw, 58vw"
-            width={1410}
-            height={1115}
-            fetchPriority="high"
-            alt="A warm sunlit room with rose-coloured arches, a full-length sheer curtain falling softly to the floor and a chair overlooking the ocean"
-          />
-        </div>
-        <div className="opening-content page-width">
-          <div className="opening-copy">
-            <p className="eyebrow opening-eyebrow">A world built around therapists</p>
-            <h1 id="hero-title">
-              For the work
-              <br />
-              <em>behind the work.</em>
-            </h1>
-            <p className="opening-intro">
-              Auradeck gives therapists a calm workspace for running a practice, colleagues to lean
-              on and room to keep learning.
-            </p>
-            <div className="button-row">
-              <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
-                {"Request beta access "}
-                <ArrowRight aria-hidden="true" size={16} />
-              </a>
-              <Link to="/practice-management" className="pill pill-glass">
-                Explore Practice Management
-              </Link>
-              <a className="text-link" href="#three-doors">
-                {"Take a look around "}
-                <ArrowDown aria-hidden="true" size={16} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Session />
+      <SessionRing />
       <section id="three-doors" className="pathways-section" aria-labelledby="pathways-title">
         <div className="page-width">
           <div className="section-heading">
@@ -150,9 +114,6 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <div className="home-scene">
-        <WorkBehind />
-      </div>
       <section className="technology-section" aria-labelledby="technology-title">
         <div className="page-width">
           <p className="eyebrow">01 · Space for your practice</p>
@@ -170,6 +131,9 @@ export function HomePage() {
               <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
                 {"Request beta access "}
                 <ArrowRight aria-hidden="true" size={16} />
+              </a>
+              <a className="pill pill-glass" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+                Schedule a demo
               </a>
               <Link to="/practice-management" className="text-link">
                 {"Explore Practice Management "}
@@ -207,6 +171,7 @@ export function HomePage() {
       <div className="home-scene">
         <GrowthScene />
       </div>
+      <NewsletterBlock />
       <section className="invitation" aria-labelledby="invitation-title">
         <img
           src="/images/lovable/closing-run.webp"
@@ -228,6 +193,9 @@ export function HomePage() {
               {"Request beta access "}
               <ArrowRight aria-hidden="true" size={16} />
             </a>
+            <a className="pill pill-glass" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+              Schedule a demo
+              </a>
           </div>
         </div>
       </section>

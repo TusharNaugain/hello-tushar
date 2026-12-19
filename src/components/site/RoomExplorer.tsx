@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MousePointerClick } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { circles, type Circle } from "@/lib/content";
+import { useInView } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 const short: Record<string, string> = {
   referral: "Thoughtful referrals, with the right fit.",
@@ -20,13 +22,10 @@ const clip: Record<Circle["shape"], string> = {
 
 /** Five rooms of the House: each one is a real link that opens that room on the Community page. */
 export function RoomExplorer() {
+  const { ref, inView } = useInView<HTMLUListElement>(0.35);
   return (
     <div>
-      <p className="hr-hint">
-        <MousePointerClick aria-hidden="true" size={18} />
-        Click any room to step inside
-      </p>
-      <ul className="hr-grid">
+      <ul ref={ref} className={cn("hr-grid", inView && "is-lit")}>
         {circles.map((r, i) => (
           <li key={r.id}>
             <Link

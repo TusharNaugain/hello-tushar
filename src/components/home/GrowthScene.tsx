@@ -20,6 +20,18 @@ const items = [
   },
 ] as const;
 
+const BAR_COLORS = [
+  "var(--brand-sage)",
+  "var(--brand-dusty-blue)",
+  "var(--brand-lilac)",
+  "var(--brand-rose)",
+  "var(--brand-butter)",
+  "var(--brand-apricot)",
+  "var(--brand-sage)",
+  "var(--brand-lilac)",
+  "var(--brand-butter)",
+];
+
 export function GrowthScene() {
   const { ref, progress } = useScrollProgress<HTMLElement>();
   return (
@@ -39,10 +51,12 @@ export function GrowthScene() {
             return (
               <span
                 key={i}
-                className="block flex-1 bg-[color:var(--brand-cream)]/10 backdrop-blur-sm transition-[height] duration-300"
+                className="block flex-1 transition-[height] duration-300"
                 style={{
                   height: `${h}%`,
-                  borderTop: "1px solid color-mix(in oklab, var(--linen) 80%, transparent)",
+                  background: `linear-gradient(180deg, color-mix(in oklab, ${BAR_COLORS[i % BAR_COLORS.length]} 88%, transparent) 0%, color-mix(in oklab, ${BAR_COLORS[i % BAR_COLORS.length]} 35%, transparent) 100%)`,
+                  borderTop: "2px solid color-mix(in oklab, var(--brand-cream) 70%, transparent)",
+                  borderRadius: "10px 10px 0 0",
                 }}
               />
             );
@@ -85,10 +99,6 @@ export function GrowthScene() {
               </Link>
             ))}
           </div>
-          <p className="text-[11px] tracking-wide text-ink/60 sm:text-xs">
-            On the horizon: <span className="italic">Auradeck Campus</span> — something we're
-            quietly considering for the future.
-          </p>
         </div>
       </div>
     </section>

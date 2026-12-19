@@ -22,9 +22,6 @@ export function HouseScene() {
               <Link to="/house-of-therapists" className="pill pill-light">
                 Enter the House <ArrowRight aria-hidden="true" size={18} />
               </Link>
-              <a href="#five-rooms" className="house-rooms-link">
-                Or choose a room below <span aria-hidden="true">↓</span>
-              </a>
             </div>
           </div>
           <Reveal className="relative">

@@ -107,7 +107,6 @@ const REVEAL = [
 ].join(",");
 
 const PARALLAX: Array<[string, number]> = [
-  [".opening-scene", 0.16],
   [".pm-scene", 0.07],
   [".co-hero-scene", 0.07],
   [".le-hero-scenes", 0.07],
@@ -116,9 +115,7 @@ const PARALLAX: Array<[string, number]> = [
   [".ab-hero-scene", 0.06],
 ];
 
-const SPOT = ".opening, .pm-hero, .co-hero, .le-hero, .ab-hero";
-
-/** Scroll reveals, parallax, hero spotlight and magnetic buttons. Call once from the root layout. */
+/** Scroll reveals, parallax, card tilt and magnetic buttons. Call once from the root layout. */
 export function useSiteMotion(routeKey: string) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -197,8 +194,6 @@ function setup(): () => void {
         const dy = r.top + r.height / 2 - vh / 2;
         el.style.translate = `0 ${(-dy * f).toFixed(1)}px`;
       }
-      const max = document.documentElement.scrollHeight - vh;
-      document.documentElement.style.setProperty("--sp", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(paint);
@@ -214,25 +209,6 @@ function setup(): () => void {
     });
 
     if (fine) {
-      // 3. A soft pool of light that follows the pointer across each hero.
-      for (const hero of document.querySelectorAll<HTMLElement>(`main :is(${SPOT})`)) {
-        hero.classList.add("spot");
-        const move = (e: PointerEvent) => {
-          const r = hero.getBoundingClientRect();
-          hero.style.setProperty("--mx", `${e.clientX - r.left}px`);
-          hero.style.setProperty("--my", `${e.clientY - r.top}px`);
-          hero.style.setProperty("--spot", "1");
-        };
-        const leave = () => hero.style.setProperty("--spot", "0");
-        hero.addEventListener("pointermove", move);
-        hero.addEventListener("pointerleave", leave);
-        cleanups.push(() => {
-          hero.removeEventListener("pointermove", move);
-          hero.removeEventListener("pointerleave", leave);
-          hero.classList.remove("spot");
-        });
-      }
-
       // 4. Cards tilt towards the pointer and carry a soft light under it.
       const cards = [
         ...document.querySelectorAll<HTMLElement>(

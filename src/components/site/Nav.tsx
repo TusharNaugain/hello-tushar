@@ -2,12 +2,13 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { DEMO_URL } from "@/lib/links";
 
 export const navLinks = [
-  { to: "/", label: "Home page" },
-  { to: "/practice-management", label: "Practice Management" },
-  { to: "/house-of-therapists", label: "House of Therapists" },
-  { to: "/clinical-supervision", label: "Professional Development" },
+  { to: "/", label: "Home" },
+  { to: "/practice-management", label: "Practice" },
+  { to: "/house-of-therapists", label: "Community" },
+  { to: "/clinical-supervision", label: "Learning" },
   { to: "/about", label: "About" },
 ] as const;
 
@@ -49,13 +50,16 @@ export function Nav() {
                 key={l.to}
                 to={l.to}
                 activeOptions={{ exact: l.to === "/" }}
-                activeProps={{ className: "active" }}
+                activeProps={{ className: "active", "aria-current": "page" }}
               >
                 {l.label}
               </Link>
             ))}
           </nav>
           <div className="header-actions">
+            <a className="pill pill-glass header-demo" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+              Schedule a demo
+            </a>
             <a className="pill pill-light header-beta" href={requestAccess}>
               Request beta access
             </a>
@@ -85,6 +89,9 @@ export function Nav() {
             <div className="mobile-nav-actions">
               <a className="pill pill-light" href={requestAccess}>
                 Request beta access
+              </a>
+              <a className="pill pill-glass" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+                Schedule a demo
               </a>
               <a className="pill pill-glass" href={signIn}>
                 Sign in

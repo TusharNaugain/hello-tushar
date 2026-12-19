@@ -1,5 +1,6 @@
 // Markup ported from the Lovable preview of this project.
 import { Link, useRouterState } from "@tanstack/react-router";
+import { QuietHourToggle } from "@/components/site/QuietHour";
 const themeFor = (p: string) =>
   p.startsWith("/practice") ? "theme-practice" : p.startsWith("/house") ? "theme-community" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
 
@@ -19,10 +20,10 @@ export function SiteFooter() {
           </div>
           <nav aria-label="Footer" className="footer-col">
             <p className="eyebrow">Explore</p>
-            <Link to="/">Home page</Link>
-            <Link to="/practice-management">Practice Management</Link>
-            <Link to="/house-of-therapists">House of Therapists</Link>
-            <Link to="/clinical-supervision">Professional Development</Link>
+            <Link to="/">Home</Link>
+            <Link to="/practice-management">Practice</Link>
+            <Link to="/house-of-therapists">Community</Link>
+            <Link to="/clinical-supervision">Learning</Link>
             <Link to="/about">About</Link>
           </nav>
           <div className="footer-col">
@@ -34,6 +35,7 @@ export function SiteFooter() {
           </div>
           <div className="footer-bottom">
             <span>© 2026 Auradeck</span>
+            <QuietHourToggle />
             <div>
               <a href="https://www.getauradeck.com/privacy">Privacy Policy</a>
               <a href="https://www.getauradeck.com/terms">Terms and Conditions</a>
