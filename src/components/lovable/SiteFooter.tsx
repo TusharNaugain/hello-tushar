@@ -2,7 +2,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { QuietHourToggle } from "@/components/site/QuietHour";
 const themeFor = (p: string) =>
-  p.startsWith("/practice") ? "theme-practice" : p.startsWith("/house") ? "theme-community" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
+  p.startsWith("/practice") ? "theme-community" : p.startsWith("/house") ? "theme-practice" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
 
 
 export function SiteFooter() {
@@ -28,7 +28,7 @@ export function SiteFooter() {
           </nav>
           <div className="footer-col">
             <p className="eyebrow">Get started</p>
-            <a href="https://app.getauradeck.com/request-access">Request beta access</a>
+            <a href="https://app.getauradeck.com/request-access">Get early access</a>
             <a href="https://app.getauradeck.com/sign-in">Sign in</a>
             <a href="mailto:hello@getauradeck.com">hello@getauradeck.com</a>
             <a href="https://wa.me/918595909933">WhatsApp +91 85959 09933</a>

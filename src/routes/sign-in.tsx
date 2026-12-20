@@ -48,7 +48,7 @@ function Page() {
         </form>
         <p className="mt-6 text-sm text-linen/75">
           New to Auradeck?{" "}
-          <Link to="/beta-access" className="underline underline-offset-4">Request beta access</Link>
+          <Link to="/beta-access" className="underline underline-offset-4">Get early access</Link>
         </p>
       </div>
     </section>

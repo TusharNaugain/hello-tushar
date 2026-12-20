@@ -907,3 +907,67 @@ html[data-quiet="1"] .theme-learning { --page-base: color-mix(in oklab, var(--br
 .nl-dialog .nf-note, .nl-body .nl-note { font-size: 12px; }
 .nl-dialog .nf-actions .pill { padding-block: 12px; }
 @media (width <= 560px) { .nl-dialog .nf-grid { grid-template-columns: 1fr; } .nl-dialog { padding-inline: 20px; border-radius: 120px 120px 22px 22px; } }
+
+/* Popup: glassmorphism */
+.nl-backdrop { background: radial-gradient(circle at 50% 40%, color-mix(in oklab, var(--brand-wine) 35%, transparent), color-mix(in oklab, var(--brand-night) 72%, transparent)); backdrop-filter: blur(10px) saturate(1.1); }
+.nl-dialog {
+  border-radius: 64px 64px 26px 26px;
+  background: linear-gradient(155deg, color-mix(in oklab, var(--brand-cream) 82%, transparent) 0%, color-mix(in oklab, var(--brand-cream) 62%, transparent) 55%, color-mix(in oklab, var(--brand-lilac) 30%, transparent) 100%);
+  backdrop-filter: blur(26px) saturate(1.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  border: 1px solid color-mix(in oklab, var(--brand-cream) 70%, transparent);
+  box-shadow: 0 30px 90px color-mix(in oklab, var(--brand-night) 55%, transparent), inset 0 1px 0 color-mix(in oklab, white 70%, transparent), inset 0 -1px 0 color-mix(in oklab, var(--brand-cream) 25%, transparent);
+  padding-top: clamp(26px, 4svh, 38px);
+  scrollbar-width: none; overscroll-behavior: contain;
+}
+.nl-dialog::-webkit-scrollbar { display: none; }
+.nl-close { top: 14px; right: 14px; width: 34px; height: 34px; background: color-mix(in oklab, var(--brand-cream) 55%, transparent); border: 1px solid color-mix(in oklab, var(--brand-cream) 80%, transparent); backdrop-filter: blur(8px); }
+.nl-dialog .nf input[type="email"], .nl-dialog .nf input[type="text"], .nl-dialog .nf select { background: color-mix(in oklab, white 58%, transparent); border: 1px solid color-mix(in oklab, var(--brand-cream) 85%, transparent); box-shadow: inset 0 1px 2px color-mix(in oklab, var(--brand-ink) 8%, transparent); backdrop-filter: blur(6px); }
+.nl-dialog .nf input:focus-visible, .nl-dialog .nf select:focus-visible { outline: 2px solid var(--brand-wine); outline-offset: 2px; background: color-mix(in oklab, white 80%, transparent); }
+.nl-dialog .nf-consent input { accent-color: var(--brand-wine); width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.nl-dialog .nf-actions .pill { background: var(--brand-wine); box-shadow: 0 8px 22px color-mix(in oklab, var(--brand-wine) 40%, transparent); }
+.nl-dialog .nf-actions .pill:hover { background: color-mix(in oklab, var(--brand-wine) 82%, var(--brand-night)); }
+@media (width <= 560px) { .nl-dialog { border-radius: 48px 48px 22px 22px; } .nl-body h2 { font-size: 26px; } }
+@media (prefers-reduced-transparency: reduce) { .nl-dialog { background: var(--brand-cream); backdrop-filter: none; } }
+
+/* Three doors: heading + a door fit one mobile screen */
+@media (width <= 700px) {
+  .theme-home .pathways-section { padding-block: 28px 36px; }
+  .theme-home .pathways-section .section-heading { gap: 10px; margin-bottom: 18px; }
+  .theme-home .pathways-section .section-heading h2 { font-size: clamp(34px, 10vw, 42px); line-height: 1.02; }
+  .theme-home .pathways-section .section-intro p { font-size: 15px; line-height: 1.4; margin: 0; }
+  .theme-home .pathway-grid { gap: 26px; }
+  .theme-home .pathway .portal { aspect-ratio: auto; height: clamp(300px, calc(100svh - 330px), 460px); }
+  .theme-home .pathway .portal > img { height: 100%; object-fit: cover; }
+  .theme-home .pathway-caption { margin-top: 10px; }
+}
+
+/* Gradient-filled italics: keep descenders (g, y, p) inside the painted box */
+h1 em, h2 em, h3 em { padding-block: 0 .16em; margin-block: 0 -.16em; padding-inline-end: .06em; margin-inline-end: -.06em; }
+
+/* Learning: readability and alignment (from the first-impressions review) */
+.le-supervisors .pm-intro .lead, .le-workshops .pm-intro .lead { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.3; }
+.le-supervisors .pm-intro .body-copy { font-size: 18px; line-height: 1.55; }
+.le-supervisor .le-credentials, .le-supervisor .le-focus { font-size: 17px; line-height: 1.5; }
+.le-supervisor .le-tags li { font-size: 14px; }
+.le-workshop-copy p, .le-workshop-meta li { font-size: 17px; }
+.le-intro-points { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 18px; line-height: 1.5; }
+.le-intro-points li { position: relative; padding-left: 22px; }
+.le-intro-points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-butter); }
+@media (width >= 900px) {
+  /* Title and the intro line start on the same line */
+  .theme-learning :is(.le-supervisors, .le-workshops) .section-heading { align-items: start !important; }
+  .theme-learning :is(.le-supervisors, .le-workshops) .section-heading .pm-intro { margin-top: 52px !important; }
+}
+
+/* Community closing: full-bleed soft photo under the invitation, like the end of the homepage */
+.co-invite { position: relative; display: grid; place-items: center; min-height: min(86svh, 760px); overflow: hidden; text-align: center; color: var(--brand-cream); isolation: isolate; }
+.co-invite > img { position: absolute; inset: -5%; width: 110%; height: 110%; max-width: none; object-fit: cover; object-position: 50% 72%; filter: blur(5px) saturate(1.05); z-index: -2; }
+.co-invite-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 60%, transparent) 10%, transparent 30%, color-mix(in oklab, var(--brand-night) 38%, transparent) 62%, color-mix(in oklab, var(--brand-night) 72%, transparent) 100%); }
+.co-invite-content { padding-block: clamp(90px, 14svh, 150px); }
+.co-invite h2 { color: var(--brand-cream); font-size: clamp(36px, 6vw, 76px); line-height: 1.03; margin: 0 0 28px; text-shadow: 0 2px 30px color-mix(in oklab, var(--brand-night) 55%, transparent); }
+.co-invite h2 em { color: var(--brand-butter); -webkit-text-fill-color: currentColor; background: none; }
+.co-invite .button-row { justify-content: center; }
+.co-invite > img { filter: blur(2px) saturate(1.08); object-position: 50% 78%; }
+.co-invite .pill-glass { color: var(--brand-cream); border-color: color-mix(in oklab, var(--brand-cream) 60%, transparent); background: color-mix(in oklab, var(--brand-cream) 14%, transparent); backdrop-filter: blur(10px); }
+.co-invite .pill-glass:hover { background: color-mix(in oklab, var(--brand-cream) 26%, transparent); }

@@ -84,7 +84,7 @@ function HeroCopy({ id = "hero-title" }: { id?: string }) {
       </p>
       <div className="button-row">
         <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
-          {"Request beta access "}
+          {"Get early access "}
           <ArrowRight aria-hidden="true" size={16} />
         </a>
         <a className="pill pill-glass" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
@@ -188,7 +188,7 @@ export function Session() {
                 {i === CAPTIONS.length - 1 && (
                   <div className="button-row">
                     <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
-                      {"Request beta access "}
+                      {"Get early access "}
                       <ArrowRight aria-hidden="true" size={16} />
                     </a>
                     <a className="pill pill-glass" href={DEMO_URL} target="_blank" rel="noopener noreferrer">

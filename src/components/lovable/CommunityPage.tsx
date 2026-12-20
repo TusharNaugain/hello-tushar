@@ -8,7 +8,7 @@ const JOIN_FORM_URL =
 
 export function CommunityPage() {
   return (
-    <div className="auradeck-page theme-community">
+    <div className="auradeck-page theme-practice">
       <section className="co-hero chapter-hero" aria-labelledby="community-title">
         <div className="page-width co-hero-grid chapter-hero-grid">
           <div className="chapter-hero-copy">
@@ -65,15 +65,17 @@ export function CommunityPage() {
           <HouseRooms />
         </div>
       </section>
-      <section className="page-closing" aria-labelledby="co-closing-title">
-        <div className="page-width">
-          <img
-            src="/images/lovable/moonlit-arch.jpeg"
-            alt="An armchair facing a calm sea under a crescent moon, framed by a rose-coloured arch"
-            loading="lazy"
-            decoding="async"
-            className="mx-auto mb-12 aspect-[4/5] w-full max-w-[26rem] rounded-t-full rounded-b-xl object-cover"
-          />
+      <section className="co-invite" aria-labelledby="co-closing-title">
+        <img
+          src="/images/lovable/connection.webp"
+          width={640}
+          height={1136}
+          alt="A lone bench by a calm lake under a tall pine at golden hour"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="co-invite-shade" aria-hidden="true" />
+        <div className="page-width co-invite-content">
           <h2 id="co-closing-title">
             {"There’s a chair "}
             <em>with your name on it.</em>

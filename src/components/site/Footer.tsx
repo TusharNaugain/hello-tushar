@@ -25,7 +25,7 @@ export function Footer() {
         <div>
           <p className="eyebrow mb-5 text-linen/50">Begin</p>
           <ul className="space-y-3 text-sm">
-            <li><Link to="/beta-access" className="text-linen/80 hover:text-butter">Request beta access</Link></li>
+            <li><Link to="/beta-access" className="text-linen/80 hover:text-butter">Get early access</Link></li>
             <li><Link to="/privacy" className="text-linen/80 hover:text-butter">Privacy Policy</Link></li>
             <li><Link to="/terms" className="text-linen/80 hover:text-butter">Terms and Conditions</Link></li>
           </ul>

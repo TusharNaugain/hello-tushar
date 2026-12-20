@@ -15,7 +15,7 @@ const requestAccess = "https://app.getauradeck.com/request-access";
 const signIn = "https://app.getauradeck.com/sign-in";
 
 const themeFor = (p: string) =>
-  p.startsWith("/practice") ? "theme-practice" : p.startsWith("/house") ? "theme-community" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
+  p.startsWith("/practice") ? "theme-community" : p.startsWith("/house") ? "theme-practice" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -57,7 +57,7 @@ export function Nav() {
           </nav>
           <div className="header-actions">
             <a className="pill pill-light header-beta" href={requestAccess}>
-              Request beta access
+              Get early access
             </a>
             <a className="pill pill-glass sign-in" href={signIn}>
               Sign in
@@ -84,7 +84,7 @@ export function Nav() {
             ))}
             <div className="mobile-nav-actions">
               <a className="pill pill-light" href={requestAccess}>
-                Request beta access
+                Get early access
               </a>
               <a className="pill pill-glass" href={signIn}>
                 Sign in

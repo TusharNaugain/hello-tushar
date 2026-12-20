@@ -58,10 +58,12 @@ export function NewsletterPopup() {
   useEffect(() => {
     if (!open) return;
     document.querySelector<HTMLElement>(".nl-dialog input")?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "Tab") {
-        const nodes = document.querySelectorAll<HTMLElement>(".nl-dialog button, .nl-dialog input");
+        const nodes = document.querySelectorAll<HTMLElement>(".nl-dialog button, .nl-dialog input, .nl-dialog select, .nl-dialog a[href]");
         const list = [...nodes].filter((n) => !n.hasAttribute("disabled"));
         const first = list[0];
         const last = list[list.length - 1];
@@ -76,7 +78,10 @@ export function NewsletterPopup() {
       }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [open, close]);
 
   if (!open) return null;

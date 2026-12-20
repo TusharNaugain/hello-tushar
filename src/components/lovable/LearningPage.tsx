@@ -13,13 +13,13 @@ export function LearningPage() {
             <h1 id="learning-title">
               Never stop
               <br />
-              <em>becoming.</em>
+              <em>becoming better.</em>
             </h1>
             <p className="lead">Supervision to steady your work. Workshops to stretch it.</p>
             <p className="body-copy">
               For the practitioner you are, and the one you’re becoming. Choose one-to-one or
-              small-group supervision, or learn through workshops and professional exchange across
-              cultures.
+              small-group supervision, or learn through workshops and peer exchange across diverse
+              cultural and clinical contexts.
             </p>
             <div className="button-row">
               <a className="pill pill-light" href="#supervision">
@@ -27,7 +27,7 @@ export function LearningPage() {
                 <ArrowDown aria-hidden="true" size={16} />
               </a>
               <a className="text-link" href="#workshops">
-                {"Learning Beyond Borders "}
+                {"Learning beyond textbooks "}
                 <ArrowDown aria-hidden="true" size={16} />
               </a>
             </div>
@@ -58,7 +58,7 @@ export function LearningPage() {
                   alt="A sunlit landscape seen through an open window"
                 />
               </div>
-              <figcaption>Learning Beyond Borders</figcaption>
+              <figcaption>Learning beyond textbooks</figcaption>
             </figure>
           </div>
         </div>
@@ -177,19 +177,20 @@ export function LearningPage() {
         <div className="page-width">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">Workshops · Learning Beyond Borders</p>
+              <p className="eyebrow">Workshops · Learning beyond textbooks</p>
               <h2 id="workshops-title">
                 Learning
                 <br />
-                <em>beyond borders.</em>
+                <em>beyond textbooks.</em>
               </h2>
             </div>
             <div className="pm-intro">
               <p className="lead">New perspectives, shared across cultures.</p>
-              <p className="body-copy">
-                Workshops and professional exchange across contexts, traditions and cultures. Dates
-                are being confirmed. Register your interest and you’ll hear first when places open.
-              </p>
+              <ul className="le-intro-points">
+                <li>Practical workshops and peer exchange across diverse cultural and clinical contexts.</li>
+                <li>Dates are being confirmed.</li>
+                <li>Register your interest and you’ll hear first when places open.</li>
+              </ul>
             </div>
           </div>
           <p className="eyebrow le-calendar-label">Upcoming workshops</p>

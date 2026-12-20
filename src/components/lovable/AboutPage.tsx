@@ -174,7 +174,7 @@ export function AboutPage() {
               <ArrowRight aria-hidden="true" size={16} />
             </a>
             <a className="pill pill-glass" href="https://app.getauradeck.com/request-access">
-              Request beta access
+              Get early access
             </a>
           </div>
         </div>

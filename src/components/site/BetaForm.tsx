@@ -106,7 +106,7 @@ export function BetaForm({ kind = "beta", className }: Props) {
       {state === "error" && <p role="alert" className="text-clay">Something went wrong. Please try again.</p>}
       <div className="flex flex-wrap items-center gap-6">
         <button disabled={state === "sending"} className="rounded-full bg-mulberry px-8 py-4 text-sm font-semibold text-linen transition hover:bg-mulberry-deep disabled:opacity-60">
-          {state === "sending" ? "Opening…" : "Request beta access"}
+          {state === "sending" ? "Opening…" : "Get early access"}
         </button>
         <p className="max-w-xs text-xs opacity-60">Prototype form — not yet connected to Auradeck's registration system.</p>
       </div>

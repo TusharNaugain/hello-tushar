@@ -13,7 +13,7 @@ import {
 
 export function PracticePage() {
   return (
-    <div className="auradeck-page theme-practice">
+    <div className="auradeck-page theme-community">
       <section className="pm-hero" aria-labelledby="pm-title">
         <div className="page-width pm-hero-grid">
           <div>
@@ -24,16 +24,13 @@ export function PracticePage() {
               <br />
               <em>Not an admin.</em>
             </h1>
-            <p className="lead">
-              One calm workspace to run an independent therapy practice in India.
-            </p>
             <p className="body-copy">
               Auradeck takes care of the work behind the work, so you can stay focused on the work
               that matters.
             </p>
             <div className="button-row">
               <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
-                {"Request beta access "}
+                {"Get early access "}
                 <ArrowRight aria-hidden="true" size={16} />
               </a>
               <a className="pill pill-glass" href="https://calendar.app.google/ix3z2TYuZ5TxF18c6" target="_blank" rel="noopener noreferrer">
@@ -254,7 +251,7 @@ export function PracticePage() {
           <ol className="pm-steps">
             <li>
               <span aria-hidden="true">1</span>
-              <h3>Request beta access</h3>
+              <h3>Get early access</h3>
               <p>
                 Tell us a little about your practice and we’ll email you an invite when there’s a
                 place for you. Auradeck is free for as long as early access lasts.
@@ -279,7 +276,7 @@ export function PracticePage() {
           </ol>
           <div className="button-row">
             <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
-              {"Request beta access "}
+              {"Get early access "}
               <ArrowRight aria-hidden="true" size={16} />
             </a>
             <a className="pill pill-glass" href="https://calendar.app.google/ix3z2TYuZ5TxF18c6" target="_blank" rel="noopener noreferrer">
@@ -505,7 +502,7 @@ export function PracticePage() {
               <ArrowRight aria-hidden="true" size={16} />
             </a>
             <a className="pill pill-glass" href="https://app.getauradeck.com/request-access">
-              Request beta access
+              Get early access
             </a>
             <a className="pill pill-glass" href="https://calendar.app.google/ix3z2TYuZ5TxF18c6" target="_blank" rel="noopener noreferrer">
               Schedule a demo

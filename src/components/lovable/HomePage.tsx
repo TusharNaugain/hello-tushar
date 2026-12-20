@@ -129,7 +129,7 @@ export function HomePage() {
             </p>
             <div className="technology-actions">
               <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
-                {"Request beta access "}
+                {"Get early access "}
                 <ArrowRight aria-hidden="true" size={16} />
               </a>
               <a className="pill pill-glass" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
@@ -190,7 +190,7 @@ export function HomePage() {
           <p>Auradeck is free during early access.</p>
           <div className="button-row">
             <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
-              {"Request beta access "}
+              {"Get early access "}
               <ArrowRight aria-hidden="true" size={16} />
             </a>
             <a className="pill pill-glass" href={DEMO_URL} target="_blank" rel="noopener noreferrer">

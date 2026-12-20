@@ -22,7 +22,7 @@ export function Invitation() {
           </h2>
           <p className="mt-6 text-lg">Welcome to Auradeck.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/beta-access" className="rounded-full bg-linen px-7 py-3.5 text-sm font-semibold text-ink transition hover:bg-butter">Request beta access</Link>
+            <Link to="/beta-access" className="rounded-full bg-linen px-7 py-3.5 text-sm font-semibold text-ink transition hover:bg-butter">Get early access</Link>
             <Link to="/house-of-therapists" className="glass rounded-full px-7 py-3.5 text-sm font-semibold">Join House of Therapists</Link>
           </div>
         </div>
