@@ -44,7 +44,7 @@ export function GrowthScene() {
       >
         <div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 flex h-full items-end justify-center gap-[1.5vw] px-[6vw]"
+          className="growth-bars absolute inset-x-0 bottom-0 flex h-full items-end justify-center gap-[1.5vw] px-[6vw]"
         >
           {Array.from({ length: 9 }, (_, i) => {
             const h = 8 + i * 7 * Math.min(1, progress * 1.6);

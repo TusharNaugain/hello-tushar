@@ -10,13 +10,11 @@ import { DoorLink } from "./DoorLink";
 import { HomeRooms } from "./HomeExtras";
 import { DEMO_URL } from "@/lib/links";
 import { NewsletterBlock } from "@/components/site/NewsletterBlock";
-import { SessionRing } from "@/components/site/SessionRing";
 
 export function HomePage() {
   return (
     <div className="auradeck-page theme-home">
       <Session />
-      <SessionRing />
       <section id="three-doors" className="pathways-section" aria-labelledby="pathways-title">
         <div className="page-width">
           <div className="section-heading">

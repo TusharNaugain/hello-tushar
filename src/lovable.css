@@ -279,7 +279,7 @@
 }
 
 /* Signature gradients (from the brand guidelines) on each pillar's hero. */
-.theme-practice .pm-hero {
+.theme-community .pm-hero {
   background:
     radial-gradient(ellipse 60% 50% at 88% 96%, color-mix(in oklab, var(--brand-butter) 48%, transparent), transparent 70%),
     radial-gradient(ellipse 55% 60% at 80% 40%, color-mix(in oklab, var(--brand-sage) 30%, transparent), transparent 72%),
@@ -467,10 +467,10 @@
     linear-gradient(var(--brand-wine), var(--page-base));
 }
 /* Former light sections: the heading text is light now; the cards inside stay light with dark text. */
-:is(.theme-practice, .theme-learning) :is(.pm-india, .le-supervisors) { color: var(--brand-cream); }
-:is(.theme-practice, .theme-learning) :is(.pm-india, .le-supervisors) .section-heading .eyebrow,
-:is(.theme-practice, .theme-learning) :is(.pm-india, .le-supervisors) h2 em { color: var(--butter); }
-:is(.theme-practice, .theme-learning) :is(.pm-feature, .le-supervisor) { color: var(--brand-ink); }
+:is(.theme-practice, .theme-community, .theme-learning) :is(.pm-india, .le-supervisors) { color: var(--brand-cream); }
+:is(.theme-practice, .theme-community, .theme-learning) :is(.pm-india, .le-supervisors) .section-heading .eyebrow,
+:is(.theme-practice, .theme-community, .theme-learning) :is(.pm-india, .le-supervisors) h2 em { color: var(--butter); }
+:is(.theme-practice, .theme-community, .theme-learning) :is(.pm-feature, .le-supervisor) { color: var(--brand-ink); }
 .auradeck-scope.theme-practice .site-footer, .auradeck-scope.theme-community .site-footer,
 .auradeck-scope.theme-learning .site-footer, .auradeck-scope.theme-about .site-footer { background: var(--page-base); }
 
@@ -1038,3 +1038,78 @@ h2[data-rv="1"], h1[data-rv="1"] { opacity: 1; transition: opacity .8s var(--eas
 .chapter-hero-visual.le-hero-scenes { grid-template-columns: 1fr !important; border-radius: 28px !important; aspect-ratio: 4 / 5; max-width: 460px; overflow: hidden; }
 .chapter-hero-visual.le-hero-scenes figure { height: 100%; }
 .chapter-hero-visual .le-hero-scene img { object-fit: cover; object-position: 50% 50% !important; }
+
+/* Hero legibility: a firmer scrim behind the words, on every screen size */
+.session-hero::before { background: linear-gradient(90deg, color-mix(in oklab, var(--brand-night) 88%, transparent) 0%, color-mix(in oklab, var(--brand-night) 70%, transparent) 55%, transparent 100%); }
+@media (width <= 1100px) { .session-hero::before { inset: 0 -4vw; background: linear-gradient(180deg, color-mix(in oklab, var(--brand-night) 82%, transparent) 0%, color-mix(in oklab, var(--brand-night) 74%, transparent) 62%, color-mix(in oklab, var(--brand-night) 52%, transparent) 100%); } }
+.session-hero h1, .session-hero .session-what, .session-hero .session-intro, .session-hero .free-note, .session-hero .eyebrow { text-shadow: 0 1px 14px color-mix(in oklab, var(--brand-night) 70%, transparent); }
+.session-hero .session-intro { opacity: 1; color: color-mix(in oklab, var(--brand-cream) 94%, transparent); }
+.session-hero .pill-glass { background: color-mix(in oklab, var(--brand-night) 45%, transparent); border-color: color-mix(in oklab, var(--brand-cream) 65%, transparent); backdrop-filter: blur(8px); }
+
+/* Phones: frame the sunset window (sun, sea, moon) instead of the middle of the room, and keep the words low */
+@media (width <= 760px) {
+  .sx-box { right: min(0px, calc(32vw - 23.3svh)); }
+  .session-hero { justify-content: flex-end !important; padding: 100px var(--gutter, 22px) 34px !important; }
+  .session-hero h1 { font-size: clamp(40px, 11.5vw, 52px) !important; margin-top: 12px; }
+  .session-what { margin-top: 12px; font-size: 17px; }
+  .session-intro { margin-top: 8px; font-size: 15.5px; line-height: 1.5; }
+  .session-hero .button-row { margin-top: 18px; }
+  .free-note { margin-top: 12px; }
+  .session-hero::before { inset: 0 -4vw; background: linear-gradient(180deg, transparent 0%, transparent 22%, color-mix(in oklab, var(--brand-night) 72%, transparent) 46%, color-mix(in oklab, var(--brand-night) 90%, transparent) 100%); }
+}
+@media (width <= 760px) {
+  .session-captions::before { content: ""; position: absolute; left: -4vw; right: -4vw; bottom: 0; height: 58%; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--brand-night) 66%, transparent) 45%, color-mix(in oklab, var(--brand-night) 88%, transparent) 100%); }
+  .session-caption h2, .session-caption p { text-shadow: 0 1px 14px color-mix(in oklab, var(--brand-night) 75%, transparent); }
+  .session-caption p { opacity: 1; color: var(--brand-cream); }
+}
+
+/* Seams: the closing photo no longer pokes out above its section, and it fades in from the page colour it follows */
+.theme-home .invitation { overflow: hidden; }
+.theme-home .invitation-shade {
+  background: linear-gradient(var(--home-base) 0%, color-mix(in oklab, var(--home-base) 96%, transparent) 6%, color-mix(in oklab, var(--home-base) 80%, transparent) 12%, color-mix(in oklab, var(--home-base) 52%, transparent) 19%, color-mix(in oklab, var(--home-base) 24%, transparent) 26%, color-mix(in oklab, var(--home-base) 6%, transparent) 33%, transparent 40%, transparent 46%, color-mix(in oklab, var(--home-base) 78%, transparent) 68%, var(--home-base) 96%, var(--home-base));
+}
+.theme-home .invitation { margin-bottom: -1px; }
+.theme-home .invitation::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--home-base); z-index: 2; pointer-events: none; }
+/* Phones: tighter space between the scenes */
+@media (width <= 800px) {
+  .theme-home .technology-section { padding-bottom: 64px; }
+  .theme-home .home-rooms { padding-bottom: 28px; }
+  .theme-home .pathways-section { padding-bottom: 28px; }
+  .newsletter-section { padding: 56px 0 64px; }
+  .invitation { padding-top: 120px; }
+}
+.growth-bars { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%); }
+/* Practice is the purple page now: its hero finishes on the page colour like the other dark pages. */
+.theme-community .pm-hero {
+  background:
+    radial-gradient(ellipse 60% 50% at 88% 96%, color-mix(in oklab, var(--brand-butter) 40%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 80% 40%, color-mix(in oklab, var(--brand-sage) 26%, transparent), transparent 72%),
+    linear-gradient(var(--brand-wine), var(--page-base));
+}
+
+/* Practice closing: the aurora drifts slowly, and it dissolves into the page colour at both ends */
+.pm-invite .co-invite-shade {
+  background: linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 70%, transparent) 10%, color-mix(in oklab, var(--page-base) 25%, transparent) 22%, transparent 36%, transparent 58%, color-mix(in oklab, var(--page-base) 30%, transparent) 72%, color-mix(in oklab, var(--page-base) 75%, transparent) 86%, var(--page-base) 100%);
+}
+.pm-invite::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--page-base); z-index: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aurora-drift {
+    0% { transform: scale(1.06) translate3d(-2.5%, 1.5%, 0) rotate(-1.2deg); filter: saturate(1.05) hue-rotate(-10deg); }
+    50% { transform: scale(1.16) translate3d(2%, -2%, 0) rotate(.6deg); filter: saturate(1.22) hue-rotate(6deg); }
+    100% { transform: scale(1.1) translate3d(3%, 1%, 0) rotate(1.4deg); filter: saturate(1.1) hue-rotate(14deg); }
+  }
+  .pm-invite > img { animation: aurora-drift 26s ease-in-out infinite alternate; transform-origin: 50% 50%; will-change: transform, filter; }
+}
+
+/* Closing photos dissolve into the footer colour of their page */
+.theme-practice .co-invite-shade {
+  background: linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 60%, transparent) 10%, transparent 30%, transparent 52%, color-mix(in oklab, var(--brand-wine) 35%, transparent) 68%, color-mix(in oklab, var(--brand-wine) 78%, transparent) 84%, var(--brand-wine) 100%);
+}
+.theme-practice .co-invite::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--brand-wine); z-index: 0; }
+.theme-learning .co-invite-shade {
+  background: linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 60%, transparent) 10%, transparent 30%, transparent 52%, color-mix(in oklab, var(--page-base) 35%, transparent) 68%, color-mix(in oklab, var(--page-base) 78%, transparent) 84%, var(--page-base) 100%);
+}
+.theme-learning .co-invite::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--page-base); z-index: 0; }
+.pm-practices h2 { text-align: center; margin: 0 auto clamp(30px, 3vw, 48px); padding-inline: var(--gutter); }
+.pm-practices .eyebrow { margin-bottom: 14px; }
+.pm-practices h2 em { color: var(--brand-butter); }

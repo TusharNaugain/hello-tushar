@@ -68,8 +68,10 @@ export function PracticePage() {
       </section>
       <section className="pm-practices" aria-labelledby="pm-practices-title">
         <div className="page-width">
-          <h2 id="pm-practices-title" className="eyebrow">
-            For every kind of practice
+          <p className="eyebrow">Who it’s for</p>
+          <h2 id="pm-practices-title">
+            {"For every kind of "}
+            <em>practice.</em>
           </h2>
           <div className="pm-practice-rows">
             <div className="pm-practice-row">
