@@ -40,7 +40,7 @@ export function LearningPage() {
                   srcSet="/images/lovable/supervision-chairs-640.webp 640w, /images/lovable/supervision-chairs.webp 960w"
                   width={960}
                   height={1200}
-                  sizes="(max-width: 800px) 200px, 17vw"
+                  sizes="(max-width: 800px) 90vw, 460px"
                   fetchPriority="high"
                   alt="Two armchairs angled toward each other beside a rose arch open to the sea, with cups and an open notebook between them"
                 />

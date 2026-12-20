@@ -3,8 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { NewsletterForm } from "./NewsletterForm";
 
 const STORAGE_KEY = "auradeck-newsletter";
-const SHOW_AFTER_MS = 3000;
-const SHOW_AT_SCROLL = 0.25;
+const MIN_TIME_ON_PAGE_MS = 8000; // exit intent only counts once the visitor has really looked around
 const QUIET_DAYS = 1;
 
 function quiet() {
@@ -23,7 +22,7 @@ function snooze() {
   }
 }
 
-/** Newsletter sign-up that appears once, after a short while or when the reader is well into the page. */
+/** Newsletter sign-up that appears once, only on exit intent. The signup blocks on the page do the rest. */
 export function NewsletterPopup() {
   const [open, setOpen] = useState(false);
   const returnTo = useRef<HTMLElement | null>(null);
@@ -37,16 +36,13 @@ export function NewsletterPopup() {
       returnTo.current = document.activeElement as HTMLElement | null;
       setOpen(true);
     };
-    const timer = window.setTimeout(show, SHOW_AFTER_MS);
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max > SHOW_AT_SCROLL) show();
+    // Exit intent: the pointer leaves through the top of the window (desktop only).
+    const started = Date.now();
+    const onLeave = (e: MouseEvent) => {
+      if (e.relatedTarget === null && e.clientY <= 0 && Date.now() - started > MIN_TIME_ON_PAGE_MS) show();
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    };
+    document.addEventListener("mouseout", onLeave);
+    return () => document.removeEventListener("mouseout", onLeave);
   }, []);
 
   const close = useCallback(() => {

@@ -1031,3 +1031,10 @@ h2[data-rv="1"], h1[data-rv="1"] { opacity: 1; transition: opacity .8s var(--eas
 .pm-invite .eyebrow { color: var(--brand-butter); }
 .co-hero-scene img { object-position: 22% 70%; }
 .theme-practice .co-invite > img { filter: blur(3px) saturate(1.05); object-position: 50% 60%; }
+/* Community hero: both people sit in the middle of the arch */
+.co-hero-scene img { object-position: 21% 88% !important; }
+
+/* Learning hero: the one picture is shown whole, not cropped into half an arch */
+.chapter-hero-visual.le-hero-scenes { grid-template-columns: 1fr !important; border-radius: 28px !important; aspect-ratio: 4 / 5; max-width: 460px; overflow: hidden; }
+.chapter-hero-visual.le-hero-scenes figure { height: 100%; }
+.chapter-hero-visual .le-hero-scene img { object-fit: cover; object-position: 50% 50% !important; }
