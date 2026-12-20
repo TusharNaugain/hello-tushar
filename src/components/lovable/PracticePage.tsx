@@ -71,10 +71,11 @@ export function PracticePage() {
               <em>people ask.</em>
             </h2>
             <p className="pm-faq-contact">
-              {"Something else on your mind? Write to "}
-              <a href="mailto:hello@getauradeck.com">hello@getauradeck.com</a>
-              {" or WhatsApp "}
-              <a href="https://wa.me/918595909933">+91 85959 09933</a>.
+              Something else on your mind?
+              <span className="pm-faq-reach">
+                <span>Email <a href="mailto:hello@getauradeck.com">hello@getauradeck.com</a></span>
+                <span>WhatsApp <a href="https://wa.me/918595909933">+91 85959 09933</a></span>
+              </span>
             </p>
           </div>
           <div>

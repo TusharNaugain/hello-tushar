@@ -1286,3 +1286,25 @@ h2[data-rv="1"], h1[data-rv="1"] { opacity: 1; transition: opacity .8s var(--eas
 }
 @media (max-width: 860px) { .pmx-path-line { display: none; } }
 .pmx-folder[data-open] .pmx-folder-papers li { z-index: calc(var(--n) + 1); }
+
+/* Band: original pill chips instead of stars */
+.pmx-band-list { gap: 14px; padding-right: 14px; }
+.pmx-band-list li.pm-practice-item { font-size: clamp(15px, 1.2vw, 18px); padding: 12px 22px; color: var(--linen); }
+.pmx-bands { gap: 14px; }
+.pmx-bands::before { display: none; }
+.pmx-band { padding-block: 8px 20px; }
+
+/* Carousel: no arrows, slightly larger feature names */
+@media (min-width: 861px) { .pmx-carousel-controls { display: none; } }
+.pmx-feature-names { margin-top: 30px; gap: 8px 4px; }
+.pmx-feature-names button { font-size: 16px; padding: 11px 18px; }
+.pmx-feature-names { flex-wrap: nowrap; max-width: none; gap: 2px; }
+.pmx-feature-names button { white-space: nowrap; padding: 11px clamp(10px, 1.1vw, 18px); font-size: clamp(14px, 1.1vw, 16px); }
+
+/* FAQ contact: tidy two-line layout */
+.pm-faq-reach { display: grid; gap: 6px; margin-top: 14px; font-size: .92em; color: color-mix(in oklab, var(--linen) 62%, transparent); }
+.pm-faq-reach > span { white-space: nowrap; }
+.pm-faq-reach a { margin-left: 8px; }
+.pm-faq-reach { grid-template-columns: auto 1fr; column-gap: 14px; justify-items: start; }
+.pm-faq-reach > span { display: contents; }
+.pm-faq-reach a { margin-left: 0; }

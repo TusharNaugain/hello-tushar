@@ -4,7 +4,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowRight,
   CalendarDays,
   FileText,
@@ -61,11 +60,8 @@ function VelocityBand({ items, direction }: { items: string[]; direction: 1 | -1
   const row = (hidden: boolean) => (
     <ul className="pmx-band-list" aria-hidden={hidden}>
       {items.map((item) => (
-        <li key={item}>
-          <span>{item}</span>
-          <span className="pmx-band-star" aria-hidden="true">
-            ✦
-          </span>
+        <li key={item} className="pm-practice-item">
+          {item}
         </li>
       ))}
     </ul>
@@ -343,17 +339,11 @@ function FeatureCarousel() {
         })}
       </ul>
       <div className="pmx-carousel-controls">
-        <button type="button" className="pmx-round" onClick={() => go(active - 1)} aria-label="Previous feature">
-          <ArrowLeft size={18} aria-hidden="true" />
-        </button>
         <div className="pmx-dots" aria-hidden="true">
           {FEATURES.map((f, i) => (
             <span key={f.title} data-on={i === active || undefined} />
           ))}
         </div>
-        <button type="button" className="pmx-round" onClick={() => go(active + 1)} aria-label="Next feature">
-          <ArrowRight size={18} aria-hidden="true" />
-        </button>
       </div>
       <ul className="pmx-feature-names">
         {FEATURES.map((f, i) => (
@@ -532,7 +522,7 @@ export function PracticeSections() {
               ))}
             </ol>
             <div className="pmx-hold-photo" aria-hidden="true">
-              <img src="/images/pm-hold-meadow.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="/images/pm-hold-walk.jpg" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
           <ol className="pmx-stack" ref={stackRef}>
