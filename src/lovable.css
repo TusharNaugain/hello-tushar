@@ -802,7 +802,7 @@ h1, h2, h3, h4, .font-display { font-weight: 400; }
 .quiet-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 140; margin: 0; padding: 7px 16px; text-align: center; font-family: var(--font-sans); font-weight: 500; font-size: 14px; letter-spacing: .04em; color: var(--brand-cream); background: color-mix(in oklab, var(--brand-night) 88%, var(--brand-wine)); border-bottom: 1px solid color-mix(in oklab, var(--brand-cream) 14%, transparent); }
 html[data-quiet="1"] .site-header { top: 34px; }
 html[data-quiet="1"] .theme-home { --home-base: color-mix(in oklab, var(--brand-night) 80%, var(--brand-wine)); }
-html[data-quiet="1"] :is(.theme-practice, .theme-community, .theme-about) { --page-base: color-mix(in oklab, var(--brand-night) 80%, var(--brand-wine)); }
+html[data-quiet="1"] :is(.theme-community, .theme-about) { --page-base: color-mix(in oklab, var(--brand-night) 80%, var(--brand-wine)); }
 html[data-quiet="1"] .theme-learning { --page-base: color-mix(in oklab, var(--brand-night) 82%, var(--brand-ink-blue)); }
 .quiet-toggle { font: inherit; font-weight: 500; font-size: 14px; color: var(--brand-cream); background: none; border: 1px solid color-mix(in oklab, var(--brand-cream) 35%, transparent); border-radius: 100px; padding: 6px 14px; cursor: pointer; }
 .quiet-toggle:hover { border-color: var(--brand-butter); color: var(--brand-butter); }
@@ -1103,9 +1103,8 @@ h2[data-rv="1"], h1[data-rv="1"] { opacity: 1; transition: opacity .8s var(--eas
 
 /* Closing photos dissolve into the footer colour of their page */
 .theme-practice .co-invite-shade {
-  background: linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 60%, transparent) 10%, transparent 30%, transparent 52%, color-mix(in oklab, var(--brand-wine) 35%, transparent) 68%, color-mix(in oklab, var(--brand-wine) 78%, transparent) 84%, var(--brand-wine) 100%);
+  background: linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 60%, transparent) 10%, transparent 30%, transparent 100%);
 }
-.theme-practice .co-invite::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--brand-wine); z-index: 0; }
 .theme-learning .co-invite-shade {
   background: linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 60%, transparent) 10%, transparent 30%, transparent 52%, color-mix(in oklab, var(--page-base) 35%, transparent) 68%, color-mix(in oklab, var(--page-base) 78%, transparent) 84%, var(--page-base) 100%);
 }
