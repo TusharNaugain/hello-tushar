@@ -35,13 +35,13 @@ export function CommunityPage() {
           </div>
           <div className="co-hero-scene chapter-hero-visual">
             <img
-              src="/images/lovable/community-circle.webp"
-              srcSet="/images/lovable/community-circle-900.webp 900w, /images/lovable/community-circle.webp 1792w"
-              width={1792}
-              height={1008}
+              src="/images/lovable/together.webp"
+              srcSet="/images/lovable/together-900.webp 900w, /images/lovable/together.webp 1672w"
+              width={1672}
+              height={941}
               sizes="(max-width: 800px) 400px, 34vw"
               fetchPriority="high"
-              alt="Five different chairs gathered around a low table in a warm, sunlit room"
+              alt="Two people walking together up a windswept grassy hillside toward distant mountains"
             />
           </div>
         </div>
@@ -67,10 +67,10 @@ export function CommunityPage() {
       </section>
       <section className="co-invite" aria-labelledby="co-closing-title">
         <img
-          src="/images/lovable/connection.webp"
-          width={640}
-          height={1136}
-          alt="A lone bench by a calm lake under a tall pine at golden hour"
+          src="/images/lovable/together.webp"
+          width={1672}
+          height={941}
+          alt="Two people walking together across a hillside, seen from behind"
           loading="lazy"
           decoding="async"
         />

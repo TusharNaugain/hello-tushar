@@ -485,8 +485,10 @@ export function PracticePage() {
           </div>
         </div>
       </section>
-      <section className="page-closing" aria-labelledby="pm-closing-title">
-        <div className="page-width">
+      <section className="co-invite pm-invite" aria-labelledby="pm-closing-title">
+        <img src="/images/lovable/aurora.webp" width={736} height={1308} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <div className="co-invite-shade" aria-hidden="true" />
+        <div className="page-width co-invite-content">
           <p className="eyebrow">Building Auradeck with therapists</p>
           <h2 id="pm-closing-title">
             {"Have an idea, frustration, or "}

@@ -44,7 +44,7 @@ export function RoomExplorer() {
               <span className="hr-name">{r.name}</span>
               <span className="hr-short">{short[r.id]}</span>
               <span className="hr-enter">
-                Step inside
+                {`Step inside: ${r.name}`}
                 <span className="hr-arrow">
                   <ArrowRight aria-hidden="true" size={15} />
                 </span>

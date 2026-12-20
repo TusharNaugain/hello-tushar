@@ -1,6 +1,6 @@
 import type React from "react";
 // Markup ported from the Lovable preview of this project.
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ClipboardList, Sprout, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { GrowthScene } from "@/components/home/GrowthScene";
 import { HouseScene } from "@/components/home/HouseScene";
@@ -49,10 +49,13 @@ export function HomePage() {
                 <Casement />
                 <div className="portal-shade" />
                 <div className="portal-label">
-                  <p className="eyebrow">The technology</p>
+                  <p className="eyebrow">
+                    <ClipboardList aria-hidden="true" size={15} />
+                    {"The technology"}
+                  </p>
                   <h3>Practice Management</h3>
                   <span>
-                    {"Step through "}
+                    {"Step through: notes, scheduling, invoices "}
                     <ArrowRight aria-hidden="true" size={18} />
                   </span>
                 </div>
@@ -75,10 +78,13 @@ export function HomePage() {
                 <Casement />
                 <div className="portal-shade" />
                 <div className="portal-label">
-                  <p className="eyebrow">The people</p>
+                  <p className="eyebrow">
+                    <Users aria-hidden="true" size={15} />
+                    {"The people"}
+                  </p>
                   <h3>House of Therapists</h3>
                   <span>
-                    {"Step through "}
+                    {"Step through: referrals, peers, rooms "}
                     <ArrowRight aria-hidden="true" size={18} />
                   </span>
                 </div>
@@ -101,10 +107,13 @@ export function HomePage() {
                 <Casement />
                 <div className="portal-shade" />
                 <div className="portal-label">
-                  <p className="eyebrow">The possibilities</p>
+                  <p className="eyebrow">
+                    <Sprout aria-hidden="true" size={15} />
+                    {"The possibilities"}
+                  </p>
                   <h3>Professional Development</h3>
                   <span>
-                    {"Step through "}
+                    {"Step through: supervision, workshops "}
                     <ArrowRight aria-hidden="true" size={18} />
                   </span>
                 </div>

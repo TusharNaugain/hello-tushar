@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { DEMO_URL } from "@/lib/links";
@@ -78,6 +77,7 @@ function HeroCopy({ id = "hero-title" }: { id?: string }) {
         <br />
         <em>behind the work.</em>
       </h1>
+      <p className="session-what">Notes, scheduling, invoicing and community, in one calm workspace for therapists.</p>
       <p className="session-intro">
         Auradeck gives therapists a calm workspace for running a practice, colleagues to lean on and room to keep
         learning.
@@ -90,10 +90,8 @@ function HeroCopy({ id = "hero-title" }: { id?: string }) {
         <a className="pill pill-glass" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
           Schedule a demo
         </a>
-        <Link to="/practice-management" className="text-link">
-          Explore Practice Management
-        </Link>
       </div>
+      <p className="free-note">Free during early access</p>
     </>
   );
 }
@@ -198,6 +196,9 @@ export function Session() {
                       Notes signup
                     </a>
                   </div>
+                )}
+                {i === CAPTIONS.length - 1 && (
+                  <p className="free-note">Free during early access</p>
                 )}
               </div>
             ))}

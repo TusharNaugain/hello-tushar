@@ -93,7 +93,7 @@ export function HouseRooms() {
                 <span className="co-house-room-name">{r.name}</span>
                 <span className="co-house-room-short">{r.short}</span>
                 <span className="co-house-room-enter">
-                  {i === active ? "You’re here" : "Step inside"}
+                  {i === active ? "You’re here" : `Step inside: ${r.name}`}
                   <ArrowRight aria-hidden="true" size={16} />
                 </span>
               </button>

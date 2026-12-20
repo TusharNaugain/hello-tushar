@@ -47,19 +47,6 @@ export function LearningPage() {
               </div>
               <figcaption>Clinical supervision</figcaption>
             </figure>
-            <figure>
-              <div className="le-hero-scene">
-                <img
-                  src="/images/lovable/cross-cultural.webp"
-                  width={736}
-                  height={1104}
-                  sizes="(max-width: 800px) 200px, 17vw"
-                  fetchPriority="high"
-                  alt="A sunlit landscape seen through an open window"
-                />
-              </div>
-              <figcaption>Learning beyond textbooks</figcaption>
-            </figure>
           </div>
         </div>
       </section>
@@ -276,8 +263,17 @@ export function LearningPage() {
           </ul>
         </div>
       </section>
-      <section className="page-closing le-closing" aria-labelledby="le-bridge-title">
-        <div className="page-width">
+      <section className="co-invite le-invite" aria-labelledby="le-bridge-title">
+        <img
+          src="/images/lovable/cross-cultural.webp"
+          width={736}
+          height={1104}
+          alt="Soft clouds and green trees seen through an open window"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="co-invite-shade" aria-hidden="true" />
+        <div className="page-width co-invite-content">
           <p className="eyebrow">Learning meets practice</p>
           <h2 id="le-bridge-title">
             {"Take what you learn "}
