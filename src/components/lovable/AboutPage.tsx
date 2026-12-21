@@ -16,9 +16,9 @@ export function AboutPage() {
         <div className="page-width">
           <p className="eyebrow">About Auradeck</p>
           <h1 id="about-title">
-            Built around
+            Where Auradeck
             <br />
-            <em>the whole of it.</em>
+            <em>began.</em>
           </h1>
           <p className="lead">
             We’re building Auradeck for the parts of a therapist’s working life that happen outside
@@ -42,8 +42,8 @@ export function AboutPage() {
           <div className="ab-letter-heading">
             <p className="eyebrow">A note from our founder</p>
             <h2 id="letter-title">
-              {"Where Auradeck "}
-              <em>began.</em>
+              {"A note from our "}
+              <em>Founder.</em>
             </h2>
           </div>
           <div className="ab-letter-body">

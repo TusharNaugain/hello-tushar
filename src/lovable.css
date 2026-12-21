@@ -1419,3 +1419,32 @@ html[data-quiet="1"] .theme-home { --home-base: color-mix(in oklab, var(--home-d
   .session-captions::before { content: ""; position: absolute; left: -4vw; right: -4vw; bottom: 0; height: 62%; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--hero-pink) 62%, transparent) 40%, color-mix(in oklab, var(--hero-pink) 90%, transparent) 100%); }
   .session-caption p { opacity: 1; color: var(--brand-cream); }
 }
+
+/* Figma review notes — larger, readable intro copy on Community "Come inside" and Practice privacy eyebrow */
+.section-heading:has(#rooms-title) .pm-intro .lead { font-size: clamp(22px, 2.1vw, 28px); line-height: 1.3; }
+.section-heading:has(#rooms-title) .pm-intro .body-copy { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; }
+.pmx-private-grid .eyebrow { font-size: clamp(14px, 1.2vw, 16px); letter-spacing: 0.2em; }
+/* "Built for practice" now has only the heading, so the head no longer needs two columns */
+.pmx-india-head { grid-template-columns: 1fr; }
+
+/* Home: lavender (light purple) across the page instead of pink — re-points the scene tints and scrims */
+.theme-home {
+  --lav-mid: var(--brand-wine);
+  --lav-soft: color-mix(in oklab, var(--brand-wine) 45%, var(--brand-lilac));
+  --lav-deep: color-mix(in oklab, var(--brand-wine) 36%, var(--brand-night));
+  --home-wine: var(--lav-mid);
+  --home-deep: var(--lav-deep);
+  --home-base: color-mix(in oklab, var(--brand-wine) 64%, var(--brand-night)); /* = Practice page base */
+  --hero-pink: color-mix(in oklab, var(--brand-wine) 64%, var(--brand-night));
+}
+.theme-home .session {
+  --brand-wine-red: var(--lav-mid);
+  --brand-rose: var(--lav-soft);
+  --brand-terracotta: color-mix(in oklab, var(--brand-wine) 60%, var(--brand-lilac));
+}
+html[data-quiet="1"] .theme-home { --home-base: color-mix(in oklab, var(--brand-night) 80%, var(--brand-wine)); }
+
+.session-hero h1, .session-hero .session-what, .session-hero .session-intro, .session-hero .free-note, .session-hero .eyebrow,
+.session-caption h2, .session-caption p { text-shadow: 0 1px 14px color-mix(in oklab, var(--lav-deep) 70%, transparent); }
+/* keep hero copy and buttons above the scene scrims so they stay crisp */
+.session-hero { z-index: 3; }

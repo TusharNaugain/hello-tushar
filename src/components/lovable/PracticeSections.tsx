@@ -453,9 +453,9 @@ function PrivateFolder() {
       <div>
         <p className="eyebrow">Your notes stay yours</p>
         <h2 id="pm-private-title">
-          Private
+          Data privacy is
           <br />
-          <em>by design.</em>
+          <em>taken care of!</em>
         </h2>
         <p className="body-copy">
           Clinical notes are encrypted at rest with AES-256-GCM, under a key of their own for every
@@ -660,13 +660,6 @@ export function PracticeSections() {
               <br />
               <em>practice.</em>
             </h2>
-          </div>
-          <div>
-            <p className="lead">Rather than adapted for it.</p>
-            <p className="body-copy">
-              Every part shares the same record, in rupees and Asia/Kolkata time, and all of it is live
-              today.
-            </p>
           </div>
         </div>
         <FeatureCarousel />

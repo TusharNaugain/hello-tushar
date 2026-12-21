@@ -20,11 +20,11 @@ export function SessionPhoto() {
       <div className="sx-box">
         <img
           className="sx-photo"
-          src="/images/lovable/hero-crimson.webp"
-          srcSet="/images/lovable/hero-crimson-800.webp 800w, /images/lovable/hero-crimson.webp 1410w"
+          src="/images/lovable/hero-plum-1410.webp"
+          srcSet="/images/lovable/hero-plum-800.webp 800w, /images/lovable/hero-plum-1410.webp 1410w, /images/lovable/hero-plum.webp 2820w"
           sizes="(max-width: 800px) 140vw, 62vw"
-          width={1410}
-          height={1115}
+          width={2820}
+          height={2230}
           alt=""
           fetchPriority="high"
         />
