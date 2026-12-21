@@ -1,7 +1,6 @@
 // Markup ported from the Lovable preview of this project.
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { NewsletterBlock } from "@/components/site/NewsletterBlock";
 import { track } from "@/lib/newsletter";
 import { useEffect } from "react";
 
@@ -38,7 +37,7 @@ export function AboutPage() {
         </div>
       </section>
       <section className="ab-letter" aria-labelledby="letter-title">
-        <div className="page-width ab-letter-grid">
+        <div className="page-width ab-letter-grid abx-letter">
           <div className="ab-letter-heading">
             <p className="eyebrow">A note from our founder</p>
             <h2 id="letter-title">
@@ -46,8 +45,8 @@ export function AboutPage() {
               <em>Founder.</em>
             </h2>
           </div>
-          <div className="ab-letter-body">
-            <p className="lead">
+          <div className="ab-letter-body abx-sheet">
+            <p>
               When I was training to become a psychologist, I spent years learning how to support
               people. Very little of that training prepared me for what it meant to build a
               practice, find the right supervision, navigate professional relationships or even
@@ -75,10 +74,13 @@ export function AboutPage() {
               My hope is that, wherever you are in your journey as a therapist, you feel a little
               less alone in figuring it all out.
             </p>
-            <p className="ab-letter-sign">
-              <strong>Khushi Agarwal</strong>
-              <span>Founder, Auradeck</span>
-            </p>
+            <div className="abx-founder">
+              <span className="abx-monogram" aria-hidden="true">KA</span>
+              <span>
+                <strong>Khushi Agarwal</strong>
+                <span>Psychologist and founder</span>
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -89,7 +91,7 @@ export function AboutPage() {
             {"What we’re "}
             <em>building.</em>
           </h2>
-          <div className="ab-pillar-list">
+          <div className="ab-pillar-list abx-pillars">
             <Link to="/practice-management" className="ab-pillar">
               <span className="ab-pillar-number">01</span>
               <img
@@ -102,7 +104,8 @@ export function AboutPage() {
               <span className="ab-pillar-copy">
                 <span className="ab-pillar-badge">Where we started</span>
                 <h3>Practice Management</h3>
-                <p>For the operational side of practice.</p>
+                <p>For the operational side of practice: clients, notes, invoices.</p>
+                <span className="abx-pillar-link">Explore Practice</span>
               </span>
               <span className="ab-pillar-arrow" aria-hidden="true">
                 <ArrowRight aria-hidden="true" size={19} />
@@ -119,7 +122,8 @@ export function AboutPage() {
               />
               <span className="ab-pillar-copy">
                 <h3>House of Therapists</h3>
-                <p>For community and referrals.</p>
+                <p>For community and referrals, among people who get the work.</p>
+                <span className="abx-pillar-link">Visit the Community</span>
               </span>
               <span className="ab-pillar-arrow" aria-hidden="true">
                 <ArrowRight aria-hidden="true" size={19} />
@@ -136,7 +140,8 @@ export function AboutPage() {
               />
               <span className="ab-pillar-copy">
                 <h3>Professional Development</h3>
-                <p>For supervision and training.</p>
+                <p>For supervision and training, when you are ready to grow.</p>
+                <span className="abx-pillar-link">See Learning</span>
               </span>
               <span className="ab-pillar-arrow" aria-hidden="true">
                 <ArrowRight aria-hidden="true" size={19} />
@@ -145,7 +150,6 @@ export function AboutPage() {
           </div>
         </div>
       </section>
-      <NewsletterBlock />
       <section
         className="invitation invitation-dusk invitation-flowers"
         aria-labelledby="about-closing-title"
