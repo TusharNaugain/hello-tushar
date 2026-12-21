@@ -14,7 +14,7 @@ export function Threshold() {
           <span className="line-mask"><span className="italic text-butter" style={rise(0.4)}>behind the work.</span></span>
         </h1>
         <p className="mt-8 max-w-[34rem] text-base leading-relaxed text-linen/85 sm:text-lg lg:max-w-[36%]" style={rise(0.6)}>
-          Auradeck gives therapists a calm workspace for running a practice, colleagues to lean on and room to keep learning.
+          Auradeck gives therapists a simple workspace for running a practice, colleagues to lean on and room to keep learning.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm font-semibold sm:text-base" style={rise(0.75)}>
           <Link to="/practice-management" className="inline-flex items-center gap-4 rounded-full bg-linen px-8 py-4 text-ink transition hover:bg-butter">

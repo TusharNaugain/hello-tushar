@@ -77,9 +77,9 @@ function HeroCopy({ id = "hero-title" }: { id?: string }) {
         <br />
         <em>behind the work.</em>
       </h1>
-      <p className="session-what">Notes, scheduling, invoicing and community, in one calm workspace for therapists.</p>
+      <p className="session-what">Notes, scheduling, invoicing and community, in one digital platform for therapists.</p>
       <p className="session-intro">
-        Auradeck gives therapists a calm workspace for running a practice, colleagues to lean on and room to keep
+        Auradeck gives therapists a simple workspace for running a practice, colleagues to lean on and room to keep
         learning.
       </p>
       <div className="button-row">

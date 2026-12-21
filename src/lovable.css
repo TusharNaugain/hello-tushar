@@ -1357,3 +1357,10 @@ h2[data-rv="1"], h1[data-rv="1"] { opacity: 1; transition: opacity .8s var(--eas
 }
 .pill:not(.pill-glass):active { box-shadow: inset 0 2px 5px rgb(0 0 0 / .22), 0 1px 3px -1px color-mix(in oklab, var(--brand-night) 55%, transparent) !important; transform: translateY(1px) scale(.99); }
 .pill.pill-glass { box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -2px 4px rgb(0 0 0 / .08); font-weight: 600 !important; font-size: 14px; }
+
+/* Five-step workflow tracker: wraps instead of overflowing */
+.pmx-phase-track { flex-wrap: wrap; row-gap: 8px; column-gap: 10px; }
+.pmx-phase-track li + li::before { width: 16px; margin-right: 10px; }
+
+/* Learning workshops: room between the "New perspectives" line and the first bullet */
+.le-workshops .pm-intro .lead { margin-bottom: 28px; }

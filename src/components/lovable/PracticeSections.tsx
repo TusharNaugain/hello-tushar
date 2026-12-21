@@ -83,10 +83,10 @@ type Phase = { step: string; phase: string; title: string; text: string; mock: R
 
 const PHASES: Phase[] = [
   {
-    step: "01 · Before",
-    phase: "Before",
-    title: "Book. Intake. Prepare.",
-    text: "Your calendar, client details, forms and assessments, ready before the session begins.",
+    step: "01 · Schedule",
+    phase: "Schedule",
+    title: "Smart scheduling & client profiles",
+    text: "Add your client, set your session details, email the meeting link within seconds.",
     mock: (
       <div className="mock-card" aria-hidden="true">
         <div className="mock-head">
@@ -115,10 +115,39 @@ const PHASES: Phase[] = [
     ),
   },
   {
-    step: "02 · During",
-    phase: "During",
-    title: "Be present.",
-    text: "Keep your clinical notes, treatment history and assessments together without switching between tools.",
+    step: "02 · Forms",
+    phase: "Forms",
+    title: "Intake & consent in one tap",
+    text: "Choose your form, hit send, and it goes straight to their WhatsApp.",
+    mock: (
+      <div className="mock-card" aria-hidden="true">
+        <div className="mock-head">
+          <strong>Client C</strong>
+          <span>Intake pack</span>
+        </div>
+        <ul className="mock-rows">
+          <li className="two">
+            <span>Consent form</span>
+            <span className="mock-tag">Sent on WhatsApp</span>
+          </li>
+          <li className="two">
+            <span>Intake questionnaire</span>
+            <span className="mock-tag warm">Opened</span>
+          </li>
+          <li className="two">
+            <span>Signed consent</span>
+            <span className="mock-tag quiet">Waiting</span>
+          </li>
+        </ul>
+        <p className="mock-foot">One tap, no account or download for your client.</p>
+      </div>
+    ),
+  },
+  {
+    step: "03 · Notes",
+    phase: "Notes",
+    title: "Notes & homework together",
+    text: "Add notes live or later, send assessments and homework.",
     mock: (
       <div className="mock-card" aria-hidden="true">
         <div className="mock-head">
@@ -144,15 +173,15 @@ const PHASES: Phase[] = [
     ),
   },
   {
-    step: "03 · After",
-    phase: "After",
-    title: "Document. Bill. Move on.",
-    text: "Finalise your note, send the invoice and keep your records organised, without staying late to catch up on admin.",
+    step: "04 · Invoice",
+    phase: "Invoice",
+    title: "Auto GST invoicing",
+    text: "Session fee + GST calculated automatically. Ready-to-send invoices with zero hassle.",
     mock: (
       <div className="mock-card" aria-hidden="true">
         <div className="mock-head">
           <strong>Invoice 0142</strong>
-          <span className="mock-tag">Paid</span>
+          <span>Ready</span>
         </div>
         <ul className="mock-rows">
           <li className="two">
@@ -168,7 +197,36 @@ const PHASES: Phase[] = [
             <span className="mock-total">₹2,360.00</span>
           </li>
         </ul>
-        <p className="mock-foot">Paid by UPI, payment recorded.</p>
+        <p className="mock-foot">Calculated for you, ready to send.</p>
+      </div>
+    ),
+  },
+  {
+    step: "05 · Get paid",
+    phase: "Get paid",
+    title: "Reminders & payment tracking",
+    text: "Send gentle payment reminders and track pending payments without checking bank statements.",
+    mock: (
+      <div className="mock-card" aria-hidden="true">
+        <div className="mock-head">
+          <strong>Payments</strong>
+          <span>This week</span>
+        </div>
+        <ul className="mock-rows">
+          <li className="two">
+            <span>Invoice 0141</span>
+            <span className="mock-tag">Paid</span>
+          </li>
+          <li className="two">
+            <span>Invoice 0142</span>
+            <span className="mock-tag">Paid by UPI</span>
+          </li>
+          <li className="two">
+            <span>Invoice 0143</span>
+            <span className="mock-tag warm">Reminder sent</span>
+          </li>
+        </ul>
+        <p className="mock-foot">Pending payments tracked, nothing to chase.</p>
       </div>
     ),
   },
@@ -503,16 +561,15 @@ export function PracticeSections() {
       <section className="pm-hold pmx-hold" aria-labelledby="pm-hold-title">
         <div className="pmx-width pmx-hold-grid">
           <div className="pmx-hold-intro">
-            <p className="eyebrow">Before · During · After</p>
+            <p className="eyebrow">Schedule · Forms · Notes · Invoice · Get paid</p>
             <h2 id="pm-hold-title">
               Hold the room.
               <br />
               <em>We’ll hold the rest.</em>
             </h2>
-            <p className="lead">Everything that happens before and after the session.</p>
-            <p className="body-copy">
-              Auradeck takes care of the operational work around your practice, so you can focus on
-              the clinical work that matters.
+            <p className="lead">
+              Stop bouncing between Google Meet, Forms, WhatsApp, Docs, and Payment apps. Everything you
+              need, all in one place.
             </p>
             <ol className="pmx-phase-track" aria-hidden="true">
               {PHASES.map((p, i) => (

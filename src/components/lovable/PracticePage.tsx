@@ -20,8 +20,8 @@ export function PracticePage() {
               <em>Not an admin.</em>
             </h1>
             <p className="body-copy">
-              Auradeck takes care of the work behind the work, so you can stay focused on the work
-              that matters.
+              Auradeck takes care of the operational work around your practice, so you can focus on
+              the clinical work that matters.
             </p>
             <div className="button-row">
               <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
