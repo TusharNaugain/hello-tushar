@@ -1364,3 +1364,10 @@ h2[data-rv="1"], h1[data-rv="1"] { opacity: 1; transition: opacity .8s var(--eas
 
 /* Learning workshops: room between the "New perspectives" line and the first bullet */
 .le-workshops .pm-intro .lead { margin-bottom: 28px; }
+
+/* Home hero: the scrim is pink (raspberry) instead of purple */
+.theme-home { --hero-pink: color-mix(in oklab, var(--brand-wine-red) 78%, var(--brand-rose)); }
+.session-hero::before { background: linear-gradient(90deg, color-mix(in oklab, var(--hero-pink) 90%, transparent) 0%, color-mix(in oklab, var(--hero-pink) 72%, transparent) 55%, transparent 100%); }
+@media (width <= 1100px) { .session-hero::before { background: linear-gradient(180deg, color-mix(in oklab, var(--hero-pink) 86%, transparent) 0%, color-mix(in oklab, var(--hero-pink) 76%, transparent) 62%, color-mix(in oklab, var(--hero-pink) 54%, transparent) 100%); } }
+.session-hero h1, .session-hero .session-what, .session-hero .session-intro, .session-hero .free-note, .session-hero .eyebrow { text-shadow: 0 1px 14px color-mix(in oklab, var(--brand-wine-red) 70%, transparent); }
+@media (width <= 1100px) { .session-hero::before { inset: 0 -100vw 0 -100vw; } }

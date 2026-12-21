@@ -36,13 +36,11 @@ export function LearningPage() {
             <figure>
               <div className="le-hero-scene">
                 <img
-                  src="/images/lovable/supervision-chairs.webp"
-                  srcSet="/images/lovable/supervision-chairs-640.webp 640w, /images/lovable/supervision-chairs.webp 960w"
-                  width={960}
-                  height={1200}
-                  sizes="(max-width: 800px) 90vw, 460px"
+                  src="/images/lovable/learning-together.webp"
+                  width={512}
+                  height={512}
                   fetchPriority="high"
-                  alt="Two armchairs angled toward each other beside a rose arch open to the sea, with cups and an open notebook between them"
+                  alt="A group of therapists seated around a wooden table, writing in notebooks and sharing ideas"
                 />
               </div>
             </figure>
