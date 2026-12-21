@@ -45,7 +45,6 @@ export function LearningPage() {
                   alt="Two armchairs angled toward each other beside a rose arch open to the sea, with cups and an open notebook between them"
                 />
               </div>
-              <figcaption>Clinical supervision</figcaption>
             </figure>
           </div>
         </div>
@@ -104,7 +103,7 @@ export function LearningPage() {
           <ul className="le-supervisor-list">
             <li className="le-supervisor">
               <div className="le-portrait" aria-hidden="true">
-                <img src="/images/scenes/supervision-one-to-one.svg" alt="" loading="lazy" decoding="async" />
+                <User aria-hidden="true" size={38} strokeWidth={1.3} />
               </div>
               <p className="eyebrow">Profile coming soon</p>
               <h3>To be announced</h3>
@@ -117,7 +116,7 @@ export function LearningPage() {
             </li>
             <li className="le-supervisor">
               <div className="le-portrait" aria-hidden="true">
-                <img src="/images/scenes/supervision-reflection.svg" alt="" loading="lazy" decoding="async" />
+                <User aria-hidden="true" size={38} strokeWidth={1.3} />
               </div>
               <p className="eyebrow">Profile coming soon</p>
               <h3>To be announced</h3>
@@ -129,7 +128,7 @@ export function LearningPage() {
             </li>
             <li className="le-supervisor">
               <div className="le-portrait" aria-hidden="true">
-                <img src="/images/scenes/supervision-circle.svg" alt="" loading="lazy" decoding="async" />
+                <User aria-hidden="true" size={38} strokeWidth={1.3} />
               </div>
               <p className="eyebrow">Profile coming soon</p>
               <h3>To be announced</h3>

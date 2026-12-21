@@ -1307,3 +1307,53 @@ h2[data-rv="1"], h1[data-rv="1"] { opacity: 1; transition: opacity .8s var(--eas
 .pm-faq-reach { grid-template-columns: auto 1fr; column-gap: 14px; justify-items: start; }
 .pm-faq-reach > span { display: contents; }
 .pm-faq-reach a { margin-left: 0; }
+
+/* Practice hero arch: the glow follows the arch shape, not a rectangle */
+.pm-scene-arch { box-shadow: none !important; }
+/* (the scene is clipped to a rectangle while it opens, so any glow here shows up as a square) */
+
+/* Community: the house roof stays visible on the beige page */
+.theme-practice .co-house-roof { background: color-mix(in oklab, var(--brand-wine) 88%, var(--brand-ink)); }
+.theme-practice .co-house-roof::before { border-color: var(--brand-cream); }
+
+/* Community closing: a different photo, with a soft scrim so the words stay readable */
+.theme-practice .co-invite > img { filter: saturate(1.05); object-position: 50% 55%; }
+.theme-practice .co-invite-shade {
+  background:
+    radial-gradient(ellipse 80% 58% at 50% 52%, color-mix(in oklab, var(--brand-night) 72%, transparent), transparent 85%),
+    linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 60%, transparent) 10%, transparent 30%, transparent 100%);
+}
+
+/* Learning hero: dome-shaped, no caption */
+.chapter-hero-visual.le-hero-scenes { border-radius: 230px 230px 28px 28px !important; }
+
+/* Learning closing: the small label and the words stay readable over the bright clouds */
+.le-invite .eyebrow { color: var(--brand-cream); text-shadow: 0 1px 14px color-mix(in oklab, var(--brand-night) 70%, transparent); }
+.theme-learning .co-invite-shade {
+  background:
+    radial-gradient(ellipse 66% 52% at 50% 50%, color-mix(in oklab, var(--brand-night) 62%, transparent), transparent 80%),
+    linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 60%, transparent) 10%, transparent 30%, transparent 52%, color-mix(in oklab, var(--page-base) 35%, transparent) 68%, color-mix(in oklab, var(--page-base) 78%, transparent) 84%, var(--page-base) 100%);
+}
+.le-invite h2 { text-shadow: 0 2px 24px color-mix(in oklab, var(--brand-night) 55%, transparent); }
+
+/* Upcoming supervisors: arched cream cards, dark tinted portraits with a person icon */
+.le-supervisor { background: color-mix(in oklab, var(--brand-cream) 94%, var(--brand-oat)); color: var(--brand-ink); }
+.le-portrait { background: linear-gradient(165deg, color-mix(in oklab, var(--brand-wine) 82%, var(--brand-ink)), color-mix(in oklab, var(--brand-wine) 55%, var(--brand-night))) !important; color: color-mix(in oklab, var(--brand-cream) 70%, transparent); }
+.le-supervisor:nth-child(2) .le-portrait { background: linear-gradient(165deg, var(--brand-sage-dark), color-mix(in oklab, var(--brand-sage-dark) 40%, var(--brand-night))) !important; }
+.le-supervisor:nth-child(3) .le-portrait { background: linear-gradient(165deg, color-mix(in oklab, var(--brand-wine) 40%, var(--brand-sand)), color-mix(in oklab, var(--brand-wine) 60%, var(--brand-ink))) !important; }
+.le-supervisor-invite { background: color-mix(in oklab, var(--brand-cream) 55%, var(--brand-butter)); border-radius: 200px 200px 24px 24px; }
+.le-supervisor-invite h3 em, .le-supervisor-invite .eyebrow { color: var(--brand-wine); }
+.le-supervisor-invite .le-focus { color: var(--brand-ink); }
+@media (width <= 760px) { .le-supervisor-invite { border-radius: 24px; } }
+.le-supervisor-invite h3 em { background: none !important; -webkit-text-fill-color: var(--brand-wine) !important; color: var(--brand-wine) !important; }
+
+/* Buttons: the same glossy pill as the in-app buttons (soft top light, inner bottom shade, tinted lift), in brand colours */
+.pill:not(.pill-glass), .nl-dialog .nf-actions .pill {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .26) 0%, rgb(255 255 255 / .06) 50%, rgb(0 0 0 / .10) 100%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .42), inset 0 -2px 4px rgb(0 0 0 / .15), 0 2px 8px -2px color-mix(in oklab, var(--brand-night) 55%, transparent) !important;
+  border: .67px solid color-mix(in oklab, var(--brand-night) 22%, transparent);
+  font-weight: 600 !important; font-size: 14px; letter-spacing: 0;
+  transition: background-color .12s cubic-bezier(.4,0,.2,1), border-color .12s cubic-bezier(.4,0,.2,1), box-shadow .12s cubic-bezier(.4,0,.2,1), transform .12s cubic-bezier(.4,0,.2,1), color .12s;
+}
+.pill:not(.pill-glass):active { box-shadow: inset 0 2px 5px rgb(0 0 0 / .22), 0 1px 3px -1px color-mix(in oklab, var(--brand-night) 55%, transparent) !important; transform: translateY(1px) scale(.99); }
+.pill.pill-glass { box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -2px 4px rgb(0 0 0 / .08); font-weight: 600 !important; font-size: 14px; }
