@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { track } from "@/lib/newsletter";
 import { useEffect } from "react";
+import { ContactLink } from "@/components/site/ContactLink";
 
 export function AboutPage() {
   useEffect(() => {
@@ -170,13 +171,10 @@ export function AboutPage() {
           </h2>
           <p>We’re building Auradeck with therapists, and we read every message.</p>
           <div className="button-row">
-            <a
-              className="pill pill-light"
-              href="mailto:hello@getauradeck.com?subject=A%20note%20for%20the%20Auradeck%20team"
-            >
+            <ContactLink className="pill pill-light" topic="general">
               {"Write to us "}
               <ArrowRight aria-hidden="true" size={16} />
-            </a>
+            </ContactLink>
             <a className="pill pill-glass" href="https://app.getauradeck.com/request-access">
               Get early access
             </a>

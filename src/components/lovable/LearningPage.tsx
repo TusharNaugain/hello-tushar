@@ -2,6 +2,8 @@ import type React from "react";
 // Markup ported from the Lovable preview of this project.
 import { ArrowDown, ArrowRight, CalendarDays, CalendarRange, MapPin, Monitor, User, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { ContactLink } from "@/components/site/ContactLink";
+import { CONTACT } from "@/lib/contact";
 
 export function LearningPage() {
   return (
@@ -111,13 +113,10 @@ export function LearningPage() {
                       </div>
                     ))}
                   </dl>
-                  <a
-                    className="text-link"
-                    href={`mailto:hello@getauradeck.com?subject=${encodeURIComponent(title)}`}
-                  >
+                  <ContactLink className="text-link" template={{ subject: title, body: title.startsWith("Group") ? CONTACT.group.body : CONTACT.individual.body }}>
                     {cta}
                     <ArrowRight aria-hidden="true" size={16} />
-                  </a>
+                  </ContactLink>
                 </div>
               </li>
             ))}
@@ -156,13 +155,10 @@ export function LearningPage() {
                 Each profile will show credentials, approach and whether they offer individual or
                 group supervision. Tell us what you need and we’ll introduce you as places open.
               </p>
-              <a
-                className="pill pill-light"
-                href="mailto:hello@getauradeck.com?subject=Looking%20for%20supervision"
-              >
+              <ContactLink className="pill pill-light" topic="supervision">
                 {"Tell us what you need "}
                 <ArrowRight aria-hidden="true" size={16} />
-              </a>
+              </ContactLink>
             </li>
             <li className="le-supervisor le-supervisor-invite">
               <p className="eyebrow">For supervisors</p>
@@ -174,13 +170,10 @@ export function LearningPage() {
                 If you hold supervision for other therapists and would like to collaborate, we’d
                 love to hear from you.
               </p>
-              <a
-                className="pill pill-dark"
-                href="mailto:hello@getauradeck.com?subject=Supervising%20with%20Auradeck"
-              >
+              <ContactLink className="pill pill-dark" topic="supervisor">
                 {"Get in touch "}
                 <ArrowRight aria-hidden="true" size={16} />
-              </a>
+              </ContactLink>
             </li>
           </ul>
         </div>
@@ -228,13 +221,10 @@ export function LearningPage() {
                 <CalendarDays aria-hidden="true" size={16} />
                 Dates, facilitators and fees are being confirmed.
               </p>
-              <a
-                className="pill pill-light"
-                href="mailto:hello@getauradeck.com?subject=Workshop%20interest"
-              >
+              <ContactLink className="pill pill-light" topic="workshop">
                 {"Notify me when places open "}
                 <ArrowRight aria-hidden="true" size={16} />
-              </a>
+              </ContactLink>
             </div>
           </div>
         </div>

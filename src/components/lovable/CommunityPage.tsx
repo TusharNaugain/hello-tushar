@@ -1,6 +1,7 @@
 // Markup ported from the Lovable preview of this project.
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { HouseRooms } from "./HouseRooms";
+import { ContactLink } from "@/components/site/ContactLink";
 
 // Google Form for "Join House of Therapists" (Form Pack, form 01).
 const JOIN_FORM_URL =
@@ -85,12 +86,9 @@ export function CommunityPage() {
               {"Join House of Therapists "}
               <ArrowRight aria-hidden="true" size={16} />
             </a>
-            <a
-              className="pill pill-glass"
-              href="mailto:hello@getauradeck.com?subject=House%20of%20Therapists"
-            >
+            <ContactLink className="pill pill-glass" topic="community">
               Write to us
-            </a>
+            </ContactLink>
           </div>
         </div>
       </section>

@@ -1640,3 +1640,25 @@ html[data-quiet="1"] .theme-home { --home-base: color-mix(in oklab, var(--brand-
 @keyframes growth-pulse { 0% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand-butter) 45%, transparent), 0 0 22px var(--brand-butter); } 100% { box-shadow: 0 0 0 22px transparent, 0 0 22px var(--brand-butter); } }
 @media (prefers-reduced-motion: no-preference) { .growth-tip { animation: growth-pulse 1.8s ease-out infinite; } }
 @media (width <= 760px) { .growth-chip { font-size: 11px; padding: 5px 10px; } .growth-dot { width: 7px; height: 7px; } }
+
+/* "Write to us" menu: Gmail, the email app, or copy the address */
+.contact-pop { position: fixed; z-index: 400; width: min(320px, calc(100vw - 24px)); padding: 16px; border-radius: 20px; color: var(--brand-cream); background: color-mix(in oklab, var(--brand-night) 94%, var(--brand-wine)); border: 1px solid color-mix(in oklab, var(--brand-cream) 18%, transparent); box-shadow: 0 24px 60px -16px color-mix(in oklab, var(--brand-night) 90%, transparent); font-family: var(--font-sans); }
+.contact-pop-title { margin: 0 0 10px; font-size: 13px; line-height: 1.4; color: color-mix(in oklab, var(--brand-cream) 75%, transparent); }
+.contact-pop-title strong { display: block; margin-top: 2px; font-size: 15px; font-weight: 600; color: var(--brand-cream); }
+.contact-pop-opt { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; margin-top: 6px; padding: 0 14px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--brand-cream) 14%, transparent); background: color-mix(in oklab, var(--brand-cream) 7%, transparent); color: var(--brand-cream); font: inherit; font-size: 14px; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.contact-pop-opt:hover, .contact-pop-opt:focus-visible { background: color-mix(in oklab, var(--brand-butter) 22%, transparent); border-color: color-mix(in oklab, var(--brand-butter) 55%, transparent); outline: none; }
+.contact-pop-note { margin: 12px 2px 0; font-size: 12px; line-height: 1.5; color: color-mix(in oklab, var(--brand-cream) 62%, transparent); }
+.contact-pop-note a { color: var(--brand-butter); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Header: five longer names need the menu button below 1120px (it was 920px) */
+@media (921px <= width <= 1120px) {
+  .desktop-nav, .header-actions .pill { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .mobile-nav { max-height: calc(100svh - 64px); animation: menu-in .4s var(--ease) both; flex-direction: column; padding-top: 6px; padding-bottom: 30px; display: flex; overflow-y: auto; }
+  .mobile-link { min-height: 62px; font-family: var(--font-display); border-bottom: 1px solid color-mix(in oklab, var(--linen) 10%, transparent); justify-content: space-between; align-items: center; font-size: 31px; display: flex; }
+  .mobile-link svg { opacity: .5; }
+  .mobile-link[aria-current=page] { color: var(--butter); }
+  .mobile-nav-actions { grid-template-columns: 1.5fr 1fr; gap: 10px; margin-top: 26px; display: grid; }
+  .mobile-nav-actions .pill { padding: 0 14px; display: inline-flex; }
+}
+.desktop-nav a { white-space: nowrap; }

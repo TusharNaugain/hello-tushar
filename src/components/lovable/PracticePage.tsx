@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Plus,
 } from "lucide-react";
+import { ContactLink } from "@/components/site/ContactLink";
 
 export function PracticePage() {
   return (
@@ -155,13 +156,10 @@ export function PracticePage() {
             <em>feature you wish existed?</em>
           </h2>
           <div className="button-row">
-            <a
-              className="pill pill-light"
-              href="mailto:hello@getauradeck.com?subject=An%20idea%20for%20Auradeck"
-            >
+            <ContactLink className="pill pill-light" topic="idea">
               {"Talk to our team "}
               <ArrowRight aria-hidden="true" size={16} />
-            </a>
+            </ContactLink>
             <a className="pill pill-glass" href="https://app.getauradeck.com/request-access">
               Get early access
             </a>
