@@ -1627,3 +1627,16 @@ html[data-quiet="1"] .theme-home { --home-base: color-mix(in oklab, var(--brand-
 .abx-sheet .abx-monogram { background: var(--mulberry); color: var(--linen); }
 @media (prefers-reduced-motion: reduce) { .abx-sheet { transform: none; } }
 @media (max-width: 600px) { .abx-sheet { transform: none; border-radius: 20px; } }
+
+/* Home "Room to grow": the rising trade line that follows the bars as you scroll */
+.growth-trend { position: absolute; inset: 0; pointer-events: none; }
+.growth-trend svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.growth-trend line { stroke: color-mix(in oklab, var(--brand-cream) 16%, transparent); stroke-width: 1; }
+.growth-trend .gt-line { fill: none; stroke: var(--brand-butter); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 6px color-mix(in oklab, var(--brand-butter) 75%, transparent)); }
+.growth-dot, .growth-tip { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); transition: opacity .4s ease; }
+.growth-dot { width: 9px; height: 9px; background: var(--brand-cream); box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand-butter) 65%, transparent), 0 0 12px color-mix(in oklab, var(--brand-butter) 80%, transparent); }
+.growth-tip { width: 16px; height: 16px; background: var(--brand-butter); box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand-butter) 40%, transparent), 0 0 22px var(--brand-butter); }
+.growth-chip { position: absolute; transform: translate(-50%, calc(-100% - 20px)); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; color: var(--brand-ink); background: var(--brand-butter); box-shadow: 0 8px 24px -8px color-mix(in oklab, var(--brand-night) 70%, transparent); transition: opacity .5s ease; }
+@keyframes growth-pulse { 0% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand-butter) 45%, transparent), 0 0 22px var(--brand-butter); } 100% { box-shadow: 0 0 0 22px transparent, 0 0 22px var(--brand-butter); } }
+@media (prefers-reduced-motion: no-preference) { .growth-tip { animation: growth-pulse 1.8s ease-out infinite; } }
+@media (width <= 760px) { .growth-chip { font-size: 11px; padding: 5px 10px; } .growth-dot { width: 7px; height: 7px; } }
