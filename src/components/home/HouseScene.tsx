@@ -27,8 +27,8 @@ export function HouseScene() {
           <Reveal className="relative">
             <Link to="/house-of-therapists" className="house-photo" aria-label="Visit House of Therapists">
               <img
-                src="/images/house-courtyard.webp"
-                alt="A sunlit courtyard with a long communal table"
+                src="/images/house-belong.webp"
+                alt="Therapists laughing and talking together around a wooden table in a sunlit, plant-filled cafe"
                 loading="lazy"
               />
               <span className="house-photo-badge">

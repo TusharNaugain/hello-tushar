@@ -563,7 +563,7 @@ export function PracticeSections() {
           <div className="pmx-hold-intro">
             <p className="eyebrow">Schedule · Forms · Notes · Invoice · Get paid</p>
             <h2 id="pm-hold-title">
-              Hold the room.
+              You hold the difficult conversations.
               <br />
               <em>We’ll hold the rest.</em>
             </h2>
@@ -579,7 +579,7 @@ export function PracticeSections() {
               ))}
             </ol>
             <div className="pmx-hold-photo" aria-hidden="true">
-              <img src="/images/pm-hold-walk.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="/images/pm-hold-session.webp" alt="" width={1478} height={830} loading="lazy" decoding="async" />
             </div>
           </div>
           <ol className="pmx-stack" ref={stackRef}>

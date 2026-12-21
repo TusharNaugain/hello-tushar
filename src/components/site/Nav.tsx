@@ -11,6 +11,18 @@ export const navLinks = [
   { to: "/about", label: "About" },
 ] as const;
 
+/** Header menu. Workshops & Events opens that section of the Learning page; Contact opens an email. */
+type HeaderLink =
+  | { to: "/" | "/practice-management" | "/house-of-therapists" | "/clinical-supervision" | "/about"; label: string; hash?: string }
+  | { href: string; label: string };
+const headerLinks: HeaderLink[] = [
+  { to: "/", label: "Home" },
+  { to: "/practice-management", label: "Practice Management" },
+  { to: "/house-of-therapists", label: "House of Therapists" },
+  { to: "/clinical-supervision", label: "Clinical Supervision" },
+  { to: "/about", label: "About" },
+];
+
 const requestAccess = "https://app.getauradeck.com/request-access";
 const signIn = "https://app.getauradeck.com/sign-in";
 
@@ -44,16 +56,23 @@ export function Nav() {
             <span>Auradeck</span>
           </Link>
           <nav aria-label="Main" className="desktop-nav">
-            {navLinks.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                activeOptions={{ exact: l.to === "/" }}
-                activeProps={{ className: "active", "aria-current": "page" }}
-              >
-                {l.label}
-              </Link>
-            ))}
+            {headerLinks.map((l) =>
+              "href" in l ? (
+                <a key={l.label} href={l.href}>
+                  {l.label}
+                </a>
+              ) : (
+                <Link
+                  key={l.label}
+                  to={l.to}
+                  {...(l.hash ? { hash: l.hash } : {})}
+                  activeOptions={{ includeHash: Boolean(l.hash), exact: l.to === "/" }}
+                  activeProps={{ className: "active", "aria-current": "page" }}
+                >
+                  {l.label}
+                </Link>
+              ),
+            )}
           </nav>
           <div className="header-actions">
             <a className="pill pill-light header-beta" href={requestAccess}>
@@ -76,12 +95,19 @@ export function Nav() {
         </div>
         {open && (
           <nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-nav page-width">
-            {navLinks.map((l) => (
-              <Link key={l.to} to={l.to} className="mobile-link" onClick={() => setOpen(false)}>
-                {l.label}
-                <ArrowUpRight aria-hidden="true" size={20} />
-              </Link>
-            ))}
+            {headerLinks.map((l) =>
+              "href" in l ? (
+                <a key={l.label} href={l.href} className="mobile-link" onClick={() => setOpen(false)}>
+                  {l.label}
+                  <ArrowUpRight aria-hidden="true" size={20} />
+                </a>
+              ) : (
+                <Link key={l.label} to={l.to} {...(l.hash ? { hash: l.hash } : {})} className="mobile-link" onClick={() => setOpen(false)}>
+                  {l.label}
+                  <ArrowUpRight aria-hidden="true" size={20} />
+                </Link>
+              ),
+            )}
             <div className="mobile-nav-actions">
               <a className="pill pill-light" href={requestAccess}>
                 Get early access

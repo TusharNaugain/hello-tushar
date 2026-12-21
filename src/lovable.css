@@ -1448,3 +1448,30 @@ html[data-quiet="1"] .theme-home { --home-base: color-mix(in oklab, var(--brand-
 .session-caption h2, .session-caption p { text-shadow: 0 1px 14px color-mix(in oklab, var(--lav-deep) 70%, transparent); }
 /* keep hero copy and buttons above the scene scrims so they stay crisp */
 .session-hero { z-index: 3; }
+
+/* Community closing: same room photo, just softly blurred like the other sections */
+.theme-practice .co-invite > img { filter: blur(3px) saturate(1.05); }
+
+/* Home hero: copy on the left, the short film on the right (replaces the scroll-driven sunrise-to-night scene) */
+.home-hero { position: relative; color: var(--brand-cream); background: radial-gradient(ellipse 60% 70% at 78% 40%, color-mix(in oklab, var(--brand-wine) 55%, transparent), transparent 70%), var(--home-base); padding: clamp(112px, 16svh, 168px) 0 clamp(56px, 9svh, 96px); min-height: min(100svh, 920px); display: grid; align-items: center; }
+.home-hero-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 84px); align-items: center; }
+.home-hero-copy .eyebrow { color: var(--brand-butter); }
+.home-hero-copy h1 { font-size: clamp(46px, 5.4vw, 92px); line-height: 1.03; margin: 20px 0 0; }
+.home-hero-copy .button-row { margin-top: 30px; }
+.home-hero-media { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 848 / 480; background: var(--brand-night); box-shadow: 0 30px 80px -24px color-mix(in oklab, var(--brand-night) 85%, transparent), 0 0 0 1px color-mix(in oklab, var(--brand-cream) 14%, transparent); }
+.home-hero-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (width <= 980px) {
+  .home-hero { min-height: 0; padding-top: 108px; }
+  .home-hero-grid { grid-template-columns: 1fr; gap: 34px; }
+  .home-hero-copy h1 { font-size: clamp(40px, 11vw, 60px); }
+  .home-hero-media { border-radius: 22px; }
+}
+
+/* Practice "You hold the difficult conversations." on one line (the column is narrow, so the type scales with the window) */
+@media (width > 860px) {
+  #pm-hold-title { white-space: nowrap; font-size: clamp(26px, 2.95vw, 46px) !important; line-height: 1.1 !important; }
+}
+
+/* Practice "hold the room" photo: a wide therapy-room picture, so the frame is 16:9 instead of 5:4 */
+.pmx-hold-photo { aspect-ratio: 16 / 9; max-width: 460px; }
+.pmx-hold-photo img { object-position: 50% 50%; }

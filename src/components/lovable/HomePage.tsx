@@ -4,7 +4,7 @@ import { ArrowRight, ClipboardList, Sprout, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { GrowthScene } from "@/components/home/GrowthScene";
 import { HouseScene } from "@/components/home/HouseScene";
-import { Session } from "@/components/home/Session";
+import { HeroVideo } from "@/components/home/HeroVideo";
 import { Casement } from "./Casement";
 import { DoorLink } from "./DoorLink";
 import { HomeRooms } from "./HomeExtras";
@@ -14,7 +14,7 @@ import { NewsletterBlock } from "@/components/site/NewsletterBlock";
 export function HomePage() {
   return (
     <div className="auradeck-page theme-home">
-      <Session />
+      <HeroVideo />
       <section id="three-doors" className="pathways-section" aria-labelledby="pathways-title">
         <div className="page-width">
           <div className="section-heading">
