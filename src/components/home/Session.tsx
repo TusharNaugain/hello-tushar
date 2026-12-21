@@ -3,13 +3,10 @@ import { useEffect, useRef } from "react";
 import { DEMO_URL } from "@/lib/links";
 import { SessionPhoto } from "./SessionPhoto";
 
-/** The five captions and the time of evening they belong to (Website Revision Brief, section 4A). */
+/** Three stages in all: the hero (18:50), then these two captions (Website Revision Brief, section 4A). */
 const CAPTIONS = [
-  { time: "18:50", head: ["The last client has gone.", "The room goes quiet."], line: "Notes are written while the session is still fresh.", range: [0.07, 0.12, 0.18, 0.22] },
-  { time: "19:20", head: ["The invoice goes out.", "The reschedule settles itself."], line: "The admin takes care of itself, so your evenings stay yours.", range: [0.2, 0.26, 0.4, 0.45] },
-  { time: "20:10", head: ["A referral you can trust.", "A case held in confidence."], line: "Colleagues who understand the work.", range: [0.43, 0.5, 0.64, 0.69] },
-  { time: "21:30", head: ["The lamp comes on.", "There is still room to grow."], line: "Supervision and training, when you are ready.", range: [0.67, 0.73, 0.82, 0.87] },
-  { time: "22:45", head: ["The session ends.", "The work continues."], line: "Auradeck. For the work behind the work.", range: [0.86, 0.92, 1.01, 1.02] },
+  { time: "20:30", head: ["The last client has gone.", "The rest takes care of itself."], line: "Notes written while the session is fresh, invoices sent, referrals held in confidence, and room to keep learning.", range: [0.2, 0.32, 0.56, 0.68] },
+  { time: "22:45", head: ["The session ends.", "The work continues."], line: "Auradeck. For the work behind the work.", range: [0.74, 0.86, 1.01, 1.02] },
 ] as const;
 
 const START_MIN = 18 * 60 + 50;
@@ -209,7 +206,7 @@ export function Session() {
         </div>
       </div>
 
-      {/* Reduced motion: a still of the golden-hour scene and the five captions as a list */}
+      {/* Reduced motion: a still of the golden-hour scene and the captions as a list */}
       <div className="session-static">
         <div className="session-static-stage">
           <SessionPhoto />

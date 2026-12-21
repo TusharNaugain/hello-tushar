@@ -1371,3 +1371,51 @@ h2[data-rv="1"], h1[data-rv="1"] { opacity: 1; transition: opacity .8s var(--eas
 @media (width <= 1100px) { .session-hero::before { background: linear-gradient(180deg, color-mix(in oklab, var(--hero-pink) 86%, transparent) 0%, color-mix(in oklab, var(--hero-pink) 76%, transparent) 62%, color-mix(in oklab, var(--hero-pink) 54%, transparent) 100%); } }
 .session-hero h1, .session-hero .session-what, .session-hero .session-intro, .session-hero .free-note, .session-hero .eyebrow { text-shadow: 0 1px 14px color-mix(in oklab, var(--brand-wine-red) 70%, transparent); }
 @media (width <= 1100px) { .session-hero::before { inset: 0 -100vw 0 -100vw; } }
+
+/* "Enter the House": cream button with wine text (the scene remaps the page colours, which left text and button the same colour) */
+.house-actions .pill-light { background-color: var(--brand-cream); color: var(--brand-wine); border-color: color-mix(in oklab, var(--brand-ink) 14%, transparent); }
+.house-actions .pill-light:hover { background-color: var(--brand-butter); color: var(--brand-ink); }
+
+/* ======================================================================
+   Home: pink all the way through. The deep tones that used to turn purple are now deep raspberry,
+   the scene's evening tints are rose and raspberry, and every scrim over the picture is pink.
+   ====================================================================== */
+.theme-home {
+  --home-wine: var(--brand-wine-red);
+  --home-deep: oklch(0.2 0.05 8);
+  --home-base: color-mix(in oklab, var(--brand-wine-red) 72%, var(--home-deep));
+  --hero-pink: color-mix(in oklab, var(--brand-wine-red) 78%, var(--brand-rose));
+}
+.sx-tint-1 { background: linear-gradient(180deg, color-mix(in oklab, var(--brand-dusty-blue) 40%, var(--brand-rose)) 0%, var(--brand-rose) 45%, color-mix(in oklab, var(--brand-terracotta) 60%, var(--brand-rose)) 67.3%, color-mix(in oklab, var(--brand-rose) 40%, var(--brand-wine-red)) 67.5%, color-mix(in oklab, var(--brand-wine-red) 80%, var(--brand-rose)) 100%); }
+.sx-tint-2 { background: linear-gradient(180deg, color-mix(in oklab, var(--brand-wine-red) 55%, var(--brand-rose)) 0%, color-mix(in oklab, var(--brand-wine-red) 72%, var(--brand-rose)) 42%, color-mix(in oklab, var(--brand-rose) 70%, var(--brand-terracotta)) 67.3%, color-mix(in oklab, var(--brand-wine-red) 60%, var(--home-deep)) 67.5%, color-mix(in oklab, var(--brand-wine-red) 78%, var(--home-deep)) 100%); }
+.sx-tint-3 { background: linear-gradient(180deg, var(--home-deep) 0%, color-mix(in oklab, var(--brand-wine-red) 45%, var(--home-deep)) 45%, color-mix(in oklab, var(--brand-wine-red) 60%, var(--brand-rose)) 67.3%, color-mix(in oklab, var(--home-deep) 70%, var(--brand-wine-red)) 67.5%, var(--home-deep) 100%); }
+.sx-tint-4 { background: linear-gradient(180deg, var(--home-deep) 0%, color-mix(in oklab, var(--home-deep) 85%, var(--brand-wine-red)) 50%, color-mix(in oklab, var(--brand-wine-red) 55%, var(--home-deep)) 67.3%, color-mix(in oklab, var(--home-deep) 80%, var(--brand-wine-red)) 67.5%, var(--home-deep) 100%); }
+.sx-window-dark, .sx-dim { background: var(--home-deep); }
+.session-stage::after, .session-static-stage::after { background: linear-gradient(90deg, color-mix(in oklab, var(--hero-pink) 80%, transparent), transparent 62%); }
+@media (width <= 1100px) { .session-stage::after { background: linear-gradient(color-mix(in oklab, var(--hero-pink) 86%, transparent), color-mix(in oklab, var(--hero-pink) 52%, transparent) 55%, transparent 92%); } }
+@media (width <= 760px) {
+  .session-captions::before { background: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--hero-pink) 66%, transparent) 45%, color-mix(in oklab, var(--hero-pink) 90%, transparent) 100%); }
+  .session-caption h2, .session-caption p { text-shadow: 0 1px 14px color-mix(in oklab, var(--brand-wine-red) 75%, transparent); }
+}
+.session-caption h2, .session-caption p { text-shadow: 0 1px 14px color-mix(in oklab, var(--brand-wine-red) 70%, transparent); }
+.session-time { background: color-mix(in oklab, var(--home-deep) 45%, transparent); }
+html[data-quiet="1"] .theme-home { --home-base: color-mix(in oklab, var(--home-deep) 80%, var(--brand-wine-red)); }
+
+/* Three stages, so the pinned scene is shorter (Website Revision Brief: about 300% desktop, 250% mobile) */
+.session-pinned { height: 300svh; }
+@media (width <= 800px) { .session-pinned { height: 250svh; } }
+@media (min-width: 1024px) { .session-pinned { height: 340svh; } }
+
+/* Community: the five rooms are bright blocks with dark text */
+.theme-practice .co-house-room { color: var(--brand-ink); }
+.theme-practice .co-house-room-wrap:nth-child(1) .co-house-room { background: var(--brand-sage); }
+.theme-practice .co-house-room-wrap:nth-child(2) .co-house-room { background: var(--brand-apricot); }
+.theme-practice .co-house-room-wrap:nth-child(3) .co-house-room { background: var(--brand-butter); }
+.theme-practice .co-house-room-wrap:nth-child(4) .co-house-room { background: var(--brand-dusty-blue); }
+.theme-practice .co-house-room-wrap:nth-child(5) .co-house-room { background: var(--brand-rose); color: var(--brand-ink); }
+.theme-practice .co-house-room.is-active, .theme-practice .co-house-room-wrap:nth-child(5) .co-house-room.is-active { box-shadow: inset 0 0 0 3px var(--brand-ink); }
+.theme-practice .co-house-room-short { opacity: .85; }
+@media (width <= 1100px) {
+  .session-captions::before { content: ""; position: absolute; left: -4vw; right: -4vw; bottom: 0; height: 62%; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--hero-pink) 62%, transparent) 40%, color-mix(in oklab, var(--hero-pink) 90%, transparent) 100%); }
+  .session-caption p { opacity: 1; color: var(--brand-cream); }
+}
