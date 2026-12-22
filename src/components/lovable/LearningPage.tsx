@@ -37,12 +37,14 @@ export function LearningPage() {
           <div className="le-hero-scenes chapter-hero-visual">
             <figure>
               <div className="le-hero-scene">
+                {/* Photo: Unsplash, @dropfastcollective (https://unsplash.com/photos/psHhSCmB2fY), Unsplash License. */}
                 <img
-                  src="/images/lovable/learning-together.webp"
-                  width={512}
-                  height={512}
+                  className="le-hero-photo"
+                  src="/images/learning-hero.jpg"
+                  width={1600}
+                  height={1067}
                   fetchPriority="high"
-                  alt="A group of therapists seated around a wooden table, writing in notebooks and sharing ideas"
+                  alt="A small group talking together around a table in a sunlit room with tall wooden windows"
                 />
               </div>
             </figure>
