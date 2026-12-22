@@ -1617,6 +1617,7 @@ html[data-quiet="1"] .theme-home { --home-base: color-mix(in oklab, var(--brand-
 /* About letter: one column, written on a sheet */
 .abx-letter { display: block !important; max-width: 760px; }
 .abx-letter .ab-letter-heading { position: static; text-align: center; margin-bottom: clamp(28px, 3.4vw, 44px); }
+.abx-letter .abx-letter-a { margin-right: .08em; }
 .abx-sheet { position: relative; max-width: none; padding: clamp(32px, 5vw, 68px) clamp(26px, 5.5vw, 76px); border-radius: 6px 6px 28px 6px; background: var(--linen); box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--landscape) 70%, transparent); transform: rotate(-.4deg); }
 .abx-sheet p { color: color-mix(in oklab, var(--landscape) 82%, transparent) !important; font-size: 17px; line-height: 1.8; }
 .abx-sheet > p:first-child { font-family: var(--font-serif); font-size: clamp(23px, 2.1vw, 28px); line-height: 1.35; color: var(--landscape) !important; }
