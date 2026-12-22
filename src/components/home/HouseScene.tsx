@@ -6,7 +6,7 @@ export function HouseScene() {
   return (
     <section className="house-scene relative overflow-hidden bg-linen text-ink" aria-labelledby="house">
       <div className="page-width pt-24 pb-10 sm:pt-32">
-        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
+        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <p className="eyebrow mb-6 text-butter">Door 02 · Connection · House of Therapists</p>
             <MaskedLines
@@ -27,8 +27,10 @@ export function HouseScene() {
           <Reveal className="relative">
             <Link to="/house-of-therapists" className="house-photo" aria-label="Visit House of Therapists">
               <img
-                src="/images/house-courtyard.webp"
-                alt="A sunlit courtyard with a long communal table"
+                src="/images/house-gathering.webp"
+                width={1672}
+                height={941}
+                alt="A group of therapists laughing together around a table in a room lined with books"
                 loading="lazy"
               />
               <span className="house-photo-badge">

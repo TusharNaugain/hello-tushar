@@ -1112,3 +1112,202 @@ h2[data-rv="1"], h1[data-rv="1"] { opacity: 1; transition: opacity .8s var(--eas
 .pm-practices h2 { text-align: center; margin: 0 auto clamp(30px, 3vw, 48px); padding-inline: var(--gutter); }
 .pm-practices .eyebrow { margin-bottom: 14px; }
 .pm-practices h2 em { color: var(--brand-butter); }
+
+
+
+/* Clinician reviews, right after the home hero: white review cards in a sideways-scrolling row,
+   with round arrow buttons at either end once the row overflows. */
+.home-reviews { position: relative; padding: clamp(56px, 6vw, 96px) 0 clamp(64px, 7vw, 110px); color: var(--brand-cream); background: radial-gradient(ellipse 55% 60% at 50% 62%, color-mix(in oklab, var(--home-wine, var(--brand-wine)) 30%, transparent), transparent 72%), var(--home-base, var(--page-base)); }
+.reviews-heading { text-align: center; max-width: 34em; margin: 0 auto clamp(40px, 4.4vw, 64px); }
+.reviews-heading .eyebrow { margin-bottom: 18px; }
+.reviews-heading h2 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(38px, 4.2vw, 64px); line-height: 1.04; letter-spacing: -.02em; color: var(--linen); text-wrap: balance; }
+.reviews-heading h2 em { font-style: italic; color: var(--butter); }
+
+.reviews-carousel { position: relative; max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+.reviews-track { list-style: none; margin: 0; padding: 6px 4px 14px; flex: 1; min-width: 0; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+.reviews-track::-webkit-scrollbar { display: none; }
+.review-card { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; }
+.review-card figure { margin: 0; height: 100%; display: flex; flex-direction: column; gap: 18px; padding: 22px 24px 26px; border-radius: 12px; background: #fff; color: #1f1f1f; box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 10px 30px -12px rgba(0, 0, 0, .35); }
+.review-card figcaption { display: flex; align-items: center; gap: 14px; }
+.review-card figcaption > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.review-avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-family: var(--font-sans); font-weight: 500; font-size: 22px; line-height: 1; }
+.review-name { font-family: var(--font-sans); font-weight: 600; font-size: 16px; color: #111; }
+.review-meta { font-family: var(--font-sans); font-weight: 400; font-size: 15px; color: #70757a; }
+.review-card blockquote { margin: 0; }
+/* LinkedIn mark in the bottom corner, where review widgets put their source logo. */
+.review-foot { margin-top: auto; display: flex; justify-content: flex-end; }
+.review-foot svg { display: block; }
+.review-foot a { border-radius: 5px; transition: transform .2s; }
+.review-foot a:hover { transform: scale(1.08); }
+.review-foot a:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
+.review-card blockquote p { margin: 0; font-family: var(--font-sans); font-weight: 400; font-size: 17px; line-height: 1.7; color: #1f1f1f; }
+
+.reviews-arrow { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: #fff; color: #3c4043; border: 1px solid #dadce0; box-shadow: 0 1px 3px rgba(0, 0, 0, .14); transition: opacity .2s, transform .2s; }
+.reviews-arrow:hover:not(:disabled) { transform: scale(1.06); }
+.reviews-arrow:focus-visible { outline: 2px solid var(--butter); outline-offset: 3px; }
+.reviews-arrow:disabled { opacity: .35; cursor: default; }
+.reviews-arrow[hidden] { display: none; }
+
+@media (max-width: 1024px) {
+  .review-card { flex-basis: calc((100% - 20px) / 2); }
+}
+@media (max-width: 640px) {
+  .reviews-carousel { gap: 0; margin-inline: calc(var(--gutter, 6vw) * -1); }
+  .reviews-track { padding-inline: var(--gutter, 6vw); scroll-padding-inline: var(--gutter, 6vw); gap: 14px; }
+  .review-card { flex-basis: 84%; }
+  .reviews-arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviews-track { scroll-behavior: auto; }
+}
+
+/* ======================================================================
+   One site colour: every page sits on #743c69 (Quiet Hour keeps its night palette).
+   ====================================================================== */
+.auradeck-page, .auradeck-scope { --site-base: #743c69; }
+html:not([data-quiet="1"]) .theme-home { --home-base: var(--site-base); }
+html:not([data-quiet="1"]) :is(.theme-community, .theme-about, .theme-learning) { --page-base: var(--site-base); }
+/* Footer and header follow the page colour on every route. */
+html:not([data-quiet="1"]) .auradeck-scope .site-footer { background: var(--site-base); color: var(--brand-cream); }
+/* Learning joins the wine family instead of ink blue. */
+.theme-learning {
+  --rosewall: var(--brand-wine);
+  --rosewall-deep: color-mix(in oklab, var(--brand-wine) 72%, var(--brand-night));
+  --rosewall-glow: color-mix(in oklab, var(--brand-wine) 82%, var(--brand-lilac));
+  --mulberry: color-mix(in oklab, var(--brand-wine) 80%, var(--brand-night));
+  --landscape: var(--site-base);
+  --linen: var(--brand-cream);
+  --butter: var(--brand-butter);
+  --clay: var(--brand-lilac);
+}
+.theme-learning .le-hero {
+  background:
+    radial-gradient(ellipse 65% 55% at 85% 98%, color-mix(in oklab, var(--brand-butter) 24%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 80% 45%, color-mix(in oklab, var(--brand-lilac) 34%, transparent), transparent 72%),
+    linear-gradient(var(--brand-wine), var(--page-base));
+}
+/* House of Therapists closing photo dissolves into the page, as it did on the beige version. */
+.theme-community .co-invite:not(.pm-invite) > img { filter: blur(3px) saturate(1.05); object-position: 50% 60%; }
+.theme-community .co-invite:not(.pm-invite) .co-invite-shade {
+  background: linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 60%, transparent) 10%, transparent 30%, transparent 100%);
+}
+
+/* Footer: small email-only newsletter box beside the Explore links. */
+.site-footer-grid { grid-template-columns: 1.3fr 0.8fr minmax(260px, 1.15fr) 1fr; }
+.footer-news-box {
+  width: 100%; max-width: 320px; padding: 18px 18px 14px; border-radius: 14px;
+  background: color-mix(in oklab, var(--brand-cream) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--brand-cream) 20%, transparent);
+}
+.footer-news-lede { font-family: var(--font-display); font-style: italic; font-size: 20px; line-height: 1.2; margin: 0 0 12px; color: var(--brand-cream); }
+.footer-news-form { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 14px; border-radius: 999px; background: var(--brand-cream); }
+.footer-news-form input[type="email"] { flex: 1; min-width: 0; border: 0; background: none; font: 500 15px/1.2 var(--font-sans); color: var(--brand-ink); padding: 8px 0; outline: none; }
+.footer-news-form input[type="email"]::placeholder { color: color-mix(in oklab, var(--brand-ink) 50%, transparent); }
+.footer-news-form:focus-within { box-shadow: 0 0 0 2px var(--brand-butter); }
+.footer-news-form button {
+  flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--brand-wine); color: var(--brand-cream); transition: background .2s, transform .2s;
+}
+.footer-news-form button:hover { background: color-mix(in oklab, var(--brand-wine) 80%, var(--brand-night)); transform: translateX(2px); }
+.footer-news-form button:focus-visible { outline: 2px solid var(--brand-butter); outline-offset: 2px; }
+.footer-news-form button:disabled { opacity: .6; cursor: progress; }
+.footer-news-msg { margin: 10px 0 0; font-size: 14px; color: var(--brand-butter); }
+.footer-news-fine { margin: 10px 0 0; font-size: 12.5px; color: color-mix(in oklab, var(--brand-cream) 62%, transparent); }
+.footer-col .footer-news-fine a { padding: 0; font-size: 12.5px; text-decoration: underline; text-underline-offset: 2px; }
+.footer-news-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (width <= 1000px) { .site-footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+@media (width <= 700px) { .footer-news { grid-column: 1 / -1; } .footer-news-box { max-width: none; } }
+
+/* "Come inside": a clear sign that the rooms are clickable. */
+.room-tap-hint {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 8px 18px 8px 8px; border-radius: 999px;
+  font: 600 14px/1 var(--font-sans); color: var(--brand-ink); background: var(--brand-butter); text-decoration: none;
+  box-shadow: 0 10px 26px color-mix(in oklab, var(--brand-night) 30%, transparent);
+  transition: transform .2s, background .2s;
+}
+.room-tap-hint:hover { transform: translateY(-2px); background: var(--brand-cream); }
+.room-tap-hint:focus-visible { outline: 2px solid var(--brand-cream); outline-offset: 3px; }
+.room-tap-icon { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand-wine); color: var(--brand-cream); }
+.room-tap-icon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--brand-wine); animation: tap-ring 1.8s ease-out infinite; }
+.room-tap-icon svg { animation: tap-press 1.8s ease-in-out infinite; }
+/* Inactive rooms: the "Step inside" arrow nudges, and the whole room reads as a button. */
+.co-house-room:not(.is-active) .co-house-room-enter svg { animation: tap-nudge 1.6s ease-in-out infinite; }
+.co-house-room:not(.is-active) .co-house-room-enter { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@keyframes tap-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes tap-press { 0%, 60%, 100% { transform: translate(0, 0); } 30% { transform: translate(1px, 2px) scale(.9); } }
+@keyframes tap-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .room-tap-icon::after, .room-tap-icon svg, .co-house-room:not(.is-active) .co-house-room-enter svg { animation: none; }
+}
+
+/* Homepage hero: plain site colour, no photo or scroll scene. */
+.home-hero { color: var(--brand-cream); background: var(--home-base, var(--site-base)); padding: clamp(150px, 20vh, 220px) 0 clamp(70px, 9vw, 120px); }
+.home-hero-inner { max-width: 1240px; }
+.home-hero h1 { font-size: clamp(52px, 5.9vw, 104px); line-height: 1.02; margin: 0; max-width: 12em; }
+.home-hero h1 em { color: var(--brand-butter); }
+.home-hero .session-intro { margin-top: 12px; max-width: 30em; font-size: 18px; line-height: 1.65; color: color-mix(in oklab, var(--brand-cream) 90%, transparent); }
+.home-hero .button-row { margin-top: 32px; }
+.home-hero .free-note { margin-top: 16px; }
+@media (width <= 700px) { .home-hero { padding-top: 130px; } }
+
+/* Door transition layer: the door's own picture grows to fill the screen (see Portal.tsx). */
+.portal-layer { position: fixed; inset: 0; z-index: 100; pointer-events: none; background: var(--brand-night); will-change: clip-path, opacity; contain: strict; }
+.portal-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Homepage hero photo: the sunlit room, with the site colour behind the text on the left. */
+.home-hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(100svh, 920px); display: flex; align-items: center; }
+.home-hero-inner { position: relative; z-index: 2; width: 100%; }
+.home-hero-photo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.home-hero-shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--home-base, #743c69) 94%, transparent) 0%, color-mix(in oklab, var(--home-base, #743c69) 78%, transparent) 34%, transparent 66%),
+    linear-gradient(180deg, color-mix(in oklab, var(--brand-night) 35%, transparent) 0%, transparent 22%, transparent 80%, var(--home-base, #743c69) 100%);
+}
+@media (width <= 800px) {
+  .home-hero { align-items: flex-start; }
+  .home-hero-photo { object-position: 58% 50%; }
+  .home-hero-shade {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--home-base, #743c69) 92%, transparent) 0%, color-mix(in oklab, var(--home-base, #743c69) 80%, transparent) 55%, color-mix(in oklab, var(--home-base, #743c69) 55%, transparent) 80%, var(--home-base, #743c69) 100%);
+  }
+}
+/* "A place to belong": the group photo is landscape; keep the faces in the arch. */
+.house-photo { max-width: 640px; aspect-ratio: 16 / 11; border-radius: 220px 220px 0 0; }
+.house-photo img { object-position: 50% 40%; }
+/* Phones: text first, then the full room photo underneath (no shade over it). */
+@media (width <= 800px) {
+  .home-hero { flex-direction: column; align-items: stretch; min-height: 0; padding-bottom: 0; }
+  .home-hero-inner { order: 1; }
+  .home-hero-photo { order: 2; position: relative; inset: auto; height: auto; aspect-ratio: 4 / 3; margin-top: 40px; object-position: 55% 60%; }
+  .home-hero-shade { inset: auto 0 0 0; top: auto; height: 18%; background: linear-gradient(transparent, var(--home-base, #743c69)); }
+}
+
+/* Closing invitations: the photo stays still (no slow zoom), and the About closing is a compact band
+   instead of a near-full-screen block, so its small flower photo is not blown up and blurry. */
+.invitation > img { animation: none !important; transform: none; }
+.invitation.invitation-flowers { min-height: clamp(380px, 38vw, 520px); padding: clamp(90px, 9vw, 130px) 0 clamp(56px, 6vw, 80px); }
+.invitation.invitation-flowers > img { object-position: center 55%; }
+@media (width <= 800px) { .invitation.invitation-flowers { min-height: 460px; padding-top: 110px; } }
+
+/* Reviews sit under "A place to belong" as a light Oat band (#EADFCF) between the wine sections. */
+.home-reviews { background: #EADFCF; color: var(--brand-ink); }
+.home-reviews .reviews-heading .eyebrow { color: var(--brand-wine); }
+.home-reviews .reviews-heading h2 { color: var(--brand-ink); }
+.home-reviews .reviews-heading h2 em { color: var(--brand-wine); background: none; -webkit-text-fill-color: currentColor; animation: none; }
+.home-reviews .review-card figure { box-shadow: 0 1px 2px rgb(35 31 28 / .06), 0 10px 30px rgb(116 60 105 / .10); }
+.home-reviews .reviews-arrow { border-color: color-mix(in oklab, var(--brand-wine) 22%, transparent); color: var(--brand-wine); }
+.home-reviews .reviews-arrow:focus-visible { outline-color: var(--brand-wine); }
+
+/* Phones: nothing moves sideways. Reviews stack top to bottom, and the practice chips sit still and wrap. */
+@media (width <= 640px) {
+  .reviews-carousel { margin-inline: 0; display: block; }
+  .reviews-track { flex-direction: column; overflow: visible; scroll-snap-type: none; padding: 0; gap: 14px; }
+  .review-card { flex: none; width: 100%; }
+  .reviews-arrow { display: none !important; }
+
+  .pm-practice-row { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+  .pm-practice-row:nth-child(n+2), .pm-practice-list[aria-hidden="true"] { display: none; }
+  .pm-practice-track { animation: none; width: 100%; }
+  .pm-practice-list { width: 100%; flex-wrap: wrap; justify-content: center; padding: 0; gap: 10px; }
+  .pm-practice-item { padding: 11px 18px; }
+}

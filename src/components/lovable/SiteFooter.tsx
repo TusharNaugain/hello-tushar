@@ -1,8 +1,9 @@
 // Markup ported from the Lovable preview of this project.
 import { Link, useRouterState } from "@tanstack/react-router";
 import { QuietHourToggle } from "@/components/site/QuietHour";
+import { FooterNewsletter } from "@/components/site/FooterNewsletter";
 const themeFor = (p: string) =>
-  p.startsWith("/practice") ? "theme-community" : p.startsWith("/house") ? "theme-practice" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
+  p.startsWith("/practice") ? "theme-community" : p.startsWith("/house") ? "theme-community" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
 
 
 export function SiteFooter() {
@@ -26,6 +27,7 @@ export function SiteFooter() {
             <Link to="/clinical-supervision">Learning</Link>
             <Link to="/about">About</Link>
           </nav>
+          <FooterNewsletter />
           <div className="footer-col">
             <p className="eyebrow">Get started</p>
             <a href="https://app.getauradeck.com/request-access">Get early access</a>

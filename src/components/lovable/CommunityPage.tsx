@@ -1,5 +1,5 @@
 // Markup ported from the Lovable preview of this project.
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, MousePointerClick } from "lucide-react";
 import { HouseRooms } from "./HouseRooms";
 
 // Google Form for "Join House of Therapists" (Form Pack, form 01).
@@ -8,7 +8,7 @@ const JOIN_FORM_URL =
 
 export function CommunityPage() {
   return (
-    <div className="auradeck-page theme-practice">
+    <div className="auradeck-page theme-community">
       <section className="co-hero chapter-hero" aria-labelledby="community-title">
         <div className="page-width co-hero-grid chapter-hero-grid">
           <div className="chapter-hero-copy">
@@ -60,6 +60,12 @@ export function CommunityPage() {
             <div className="pm-intro">
               <p className="lead">Every room has its own atmosphere and purpose.</p>
               <p className="body-copy">Choose a room to see who it’s for and how to take part.</p>
+              <a className="room-tap-hint" href="#co-house">
+                <span className="room-tap-icon" aria-hidden="true">
+                  <MousePointerClick size={18} />
+                </span>
+                Click a room to step inside
+              </a>
             </div>
           </div>
           <HouseRooms />

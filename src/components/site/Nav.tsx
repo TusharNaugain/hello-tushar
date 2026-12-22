@@ -15,7 +15,7 @@ const requestAccess = "https://app.getauradeck.com/request-access";
 const signIn = "https://app.getauradeck.com/sign-in";
 
 const themeFor = (p: string) =>
-  p.startsWith("/practice") ? "theme-community" : p.startsWith("/house") ? "theme-practice" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
+  p.startsWith("/practice") ? "theme-community" : p.startsWith("/house") ? "theme-community" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
 
 export function Nav() {
   const [open, setOpen] = useState(false);

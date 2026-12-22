@@ -8,6 +8,7 @@ import { Session } from "@/components/home/Session";
 import { Casement } from "./Casement";
 import { DoorLink } from "./DoorLink";
 import { HomeRooms } from "./HomeExtras";
+import { Reviews } from "./Reviews";
 import { DEMO_URL } from "@/lib/links";
 import { NewsletterBlock } from "@/components/site/NewsletterBlock";
 
@@ -148,32 +149,12 @@ export function HomePage() {
               </Link>
             </div>
           </div>
-          <figure className="workspace-preview">
-            <figcaption>
-              <span>Auradeck · Practice workspace</span>
-              <span className="preview-badge">A glimpse inside</span>
-            </figcaption>
-            <picture>
-              {/* Still frame for visitors who prefer reduced motion. */}
-              <source
-                media="(prefers-reduced-motion: reduce)"
-                srcSet="/images/animated-saas-still.png"
-              />
-              <img
-                src="/images/animated-saas.gif"
-                alt="Animated preview of the Auradeck practice workspace."
-                width={3840}
-                height={2160}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </figure>
         </div>
       </section>
       <div className="home-scene">
         <HouseScene />
       </div>
+      <Reviews />
       <HomeRooms />
       <div className="home-scene">
         <GrowthScene />

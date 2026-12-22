@@ -2,12 +2,6 @@ import { Link } from "@tanstack/react-router";
 import type { MouseEvent, ReactNode } from "react";
 import { usePortal } from "@/components/site/Portal";
 
-// Each door fills with the opening colour of the page behind it.
-const tones: Record<string, string> = {
-  "/practice-management": "var(--brand-wine)",
-  "/house-of-therapists": "color-mix(in oklab, var(--brand-terracotta) 18%, var(--brand-night))",
-  "/clinical-supervision": "var(--brand-ink-blue)",
-};
 
 /** A home page door: stepping through it plays the portal transition. */
 export function DoorLink({
@@ -35,11 +29,9 @@ export function DoorLink({
     const door = e.currentTarget.querySelector(".portal");
     if (!door) return;
     e.preventDefault();
-    enter({
-      to,
-      tone: tones[to] ?? "var(--brand-wine)",
-      rect: door.getBoundingClientRect(),
-    });
+    // The picture inside the door is what grows to fill the screen.
+    const img = door.querySelector("img");
+    enter({ to, image: img?.currentSrc || img?.src, rect: door.getBoundingClientRect() });
   };
 
   return (

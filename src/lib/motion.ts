@@ -77,7 +77,8 @@ const REVEAL = [
   ".le-format-list > li",
   ".section-intro",
   ".technology-intro",
-  ".workspace-preview",
+  ".reviews-heading > *",
+  ".review-card",
   ".pm-phase",
   ".pm-feature",
   ".pm-stats > *",
@@ -111,7 +112,6 @@ const PARALLAX: Array<[string, number]> = [
   [".co-hero-scene", 0.07],
   [".le-hero-scenes", 0.07],
   [".house-photo", 0.05],
-  [".workspace-preview", 0.035],
   [".ab-hero-scene", 0.06],
 ];
 
