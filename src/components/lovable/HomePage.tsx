@@ -1,7 +1,6 @@
 import type React from "react";
 // Markup ported from the Lovable preview of this project.
 import { ArrowRight, ClipboardList, Sprout, Users } from "lucide-react";
-import { Link } from "@tanstack/react-router";
 import { GrowthScene } from "@/components/home/GrowthScene";
 import { HouseScene } from "@/components/home/HouseScene";
 import { Session } from "@/components/home/Session";
@@ -122,39 +121,10 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="technology-section" aria-labelledby="technology-title">
-        <div className="page-width">
-          <p className="eyebrow">01 · Space for your practice</p>
-          <h2 id="technology-title">
-            Technology that
-            <br />
-            <em>makes room for people.</em>
-          </h2>
-          <div className="technology-intro">
-            <p className="body-copy">
-              Clients, scheduling, private notes, intake, invoicing and reminders, in one workspace
-              shaped around the rhythm of a therapy practice.
-            </p>
-            <div className="technology-actions">
-              <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
-                {"Get early access "}
-                <ArrowRight aria-hidden="true" size={16} />
-              </a>
-              <a className="pill pill-glass" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
-                Schedule a demo
-              </a>
-              <Link to="/practice-management" className="text-link">
-                {"Explore Practice Management "}
-                <ArrowRight aria-hidden="true" size={16} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Reviews />
       <div className="home-scene">
         <HouseScene />
       </div>
-      <Reviews />
       <HomeRooms />
       <div className="home-scene">
         <GrowthScene />

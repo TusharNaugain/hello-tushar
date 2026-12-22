@@ -2,25 +2,24 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /**
- * Clinician reviews, right after the home hero: a row of review cards that scrolls sideways.
- * Each card carries the LinkedIn mark in its bottom corner. Add a profile URL to `linkedin`
+ * Clinician reviews after the three doors: soft, puffy speech bubbles with lilac quote marks.
+ * Each bubble carries a small LinkedIn mark beside the name. Add a profile URL to `linkedin`
  * and the mark becomes a link to that profile.
  */
-const REVIEWS: { quote: string; name: string; color: string; linkedin?: string }[] = [
-  { quote: "I feel like I manifested this.", name: "Diya Sharan", color: "#743C69" },
+const REVIEWS: { quote: string; name: string; linkedin?: string }[] = [
+  { quote: "I feel like I manifested this.", name: "Diya Sharan" },
   {
     quote:
       "Something about the design makes it so satisfying to use. I really need this for my practice.",
     name: "Lavaanya Gupta",
-    color: "#C4552D",
   },
-  { quote: "It's very easy to use.", name: "Gopika Dalmia", color: "#4F7A5A" },
+  { quote: "It's very easy to use.", name: "Gopika Dalmia" },
 ];
 
 /** The LinkedIn "in" mark, in LinkedIn blue. */
 function LinkedInMark() {
   return (
-    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
       <rect width="24" height="24" rx="4" fill="#0A66C2" />
       <path
         fill="#fff"
@@ -83,22 +82,27 @@ export function Reviews() {
           <ul ref={track} className="reviews-track">
             {REVIEWS.map((r) => (
               <li key={r.name} className="review-card">
-                <figure>
+                <figure className="review-bubble">
+                  <span className="review-quote review-quote-open" aria-hidden="true">
+                    “
+                  </span>
+                  <blockquote>
+                    <p>{r.quote}</p>
+                  </blockquote>
+                  <span className="review-quote review-quote-close" aria-hidden="true">
+                    ”
+                  </span>
                   <figcaption>
-                    <span className="review-avatar" style={{ background: r.color }} aria-hidden="true">
+                    <span className="review-avatar" aria-hidden="true">
                       {r.name[0]}
                     </span>
                     <span>
                       <span className="review-name">{r.name}</span>
                       <span className="review-meta">Early access</span>
                     </span>
-                  </figcaption>
-                  <blockquote>
-                    <p>{r.quote}</p>
-                  </blockquote>
-                  <div className="review-foot">
                     {r.linkedin ? (
                       <a
+                        className="review-in"
                         href={r.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -107,9 +111,11 @@ export function Reviews() {
                         <LinkedInMark />
                       </a>
                     ) : (
-                      <LinkedInMark />
+                      <span className="review-in">
+                        <LinkedInMark />
+                      </span>
                     )}
-                  </div>
+                  </figcaption>
                 </figure>
               </li>
             ))}
