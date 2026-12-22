@@ -32,8 +32,35 @@ const BAR_COLORS = [
   "var(--brand-butter)",
 ];
 
+/* The "trade line": a rising chart line that follows the tops of the bars, drawn as you scroll. */
+const BAR_COUNT = 9;
+const BAR_GAP = 1.5; // vw, same as the gap-[1.5vw] on the bars
+const BAR_PAD = 6; // vw, same as px-[6vw]
+const BAR_W = (100 - BAR_PAD * 2 - BAR_GAP * (BAR_COUNT - 1)) / BAR_COUNT;
+const WOBBLE = [0, 2.5, -1.5, 3, -2, 2, -1, 2.5, 0]; // small dips, so it reads like a real chart and not a ruler line
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
 export function GrowthScene() {
   const { ref, progress } = useScrollProgress<HTMLElement>();
+  const grown = Math.min(1, progress * 1.6);
+  const pts = Array.from({ length: BAR_COUNT }, (_, i) => ({
+    x: BAR_PAD + i * (BAR_W + BAR_GAP) + BAR_W / 2,
+    y: 100 - (8 + i * 7 * grown) - 4 - WOBBLE[i]!, // a little above each bar top
+  }));
+  const first = pts[0]!;
+  const last = pts[BAR_COUNT - 1]!;
+  const line = pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
+  const area = `${line} L${last.x.toFixed(2)} 100 L${first.x.toFixed(2)} 100 Z`;
+  const draw = clamp01((progress - 0.05) / 0.6);
+  const revealX = first.x + (last.x - first.x) * draw;
+  const tipY = (() => {
+    for (let i = 0; i < BAR_COUNT - 1; i++) {
+      const a = pts[i]!;
+      const b = pts[i + 1]!;
+      if (revealX >= a.x && revealX <= b.x) return a.y + (b.y - a.y) * ((revealX - a.x) / (b.x - a.x));
+    }
+    return last.y;
+  })();
   return (
     <section ref={ref} className="relative h-[220vh] text-ink" aria-labelledby="grow">
       <div
@@ -61,6 +88,40 @@ export function GrowthScene() {
               />
             );
           })}
+        </div>
+        <div aria-hidden className="growth-trend">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="gt-area" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--brand-butter)" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="var(--brand-butter)" stopOpacity="0" />
+              </linearGradient>
+              <clipPath id="gt-clip">
+                <rect x="0" y="0" width={revealX.toFixed(2)} height="100" />
+              </clipPath>
+            </defs>
+            {[25, 50, 75].map((y) => (
+              <line key={y} x1="0" x2="100" y1={y} y2={y} strokeDasharray="3 7" vectorEffect="non-scaling-stroke" />
+            ))}
+            <g clipPath="url(#gt-clip)">
+              <path d={area} fill="url(#gt-area)" />
+              <path d={line} className="gt-line" vectorEffect="non-scaling-stroke" />
+            </g>
+          </svg>
+          {pts.map((p, i) => (
+            <span
+              key={i}
+              className="growth-dot"
+              style={{ left: `${p.x}%`, top: `${p.y}%`, opacity: revealX >= p.x - 0.2 ? 1 : 0 }}
+            />
+          ))}
+          <span
+            className="growth-tip"
+            style={{ left: `${revealX}%`, top: `${tipY}%`, opacity: draw > 0.01 ? 1 : 0 }}
+          />
+          <span className="growth-chip" style={{ left: `${last.x}%`, top: `${last.y}%`, opacity: draw > 0.97 ? 1 : 0 }}>
+            Your growth ↗
+          </span>
         </div>
         <div
           aria-hidden

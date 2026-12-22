@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 
-type Target = { to: string; image?: string; rect: DOMRect };
+type Target = { to: string; image?: string | undefined; rect: DOMRect };
 const Ctx = createContext<(t: Target) => void>(() => {});
 
 const GROW_MS = 750;

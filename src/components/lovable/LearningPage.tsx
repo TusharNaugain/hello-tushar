@@ -1,7 +1,9 @@
 import type React from "react";
 // Markup ported from the Lovable preview of this project.
-import { ArrowDown, ArrowRight, CalendarDays, MapPin, User, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarDays, CalendarRange, MapPin, Monitor, User, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { ContactLink } from "@/components/site/ContactLink";
+import { CONTACT } from "@/lib/contact";
 
 export function LearningPage() {
   return (
@@ -36,16 +38,13 @@ export function LearningPage() {
             <figure>
               <div className="le-hero-scene">
                 <img
-                  src="/images/lovable/supervision-chairs.webp"
-                  srcSet="/images/lovable/supervision-chairs-640.webp 640w, /images/lovable/supervision-chairs.webp 960w"
-                  width={960}
-                  height={1200}
-                  sizes="(max-width: 800px) 90vw, 460px"
+                  src="/images/lovable/learning-together.webp"
+                  width={512}
+                  height={512}
                   fetchPriority="high"
-                  alt="Two armchairs angled toward each other beside a rose arch open to the sea, with cups and an open notebook between them"
+                  alt="A group of therapists seated around a wooden table, writing in notebooks and sharing ideas"
                 />
               </div>
-              <figcaption>Clinical supervision</figcaption>
             </figure>
           </div>
         </div>
@@ -58,27 +57,69 @@ export function LearningPage() {
             <br />
             <em>to be held.</em>
           </h2>
-          <ul className="le-format-list">
-            <li>
-              <span className="pm-feature-icon" aria-hidden="true">
-                <User aria-hidden="true" size={19} />
-              </span>
-              <h3>Individual supervision</h3>
-              <p>
-                One-to-one supervision focused on your cases, your development and the particular
-                demands of your practice.
-              </p>
-            </li>
-            <li>
-              <span className="pm-feature-icon" aria-hidden="true">
-                <Users aria-hidden="true" size={19} />
-              </span>
-              <h3>Group supervision</h3>
-              <p>
-                Small groups that learn from each other’s work, guided by a supervisor. Formats and
-                availability will vary; we’ll share what’s open as it becomes available.
-              </p>
-            </li>
+          <ul className="lex-ways">
+            {(
+              [
+                {
+                  Icon: User,
+                  n: "01",
+                  title: "Individual supervision",
+                  text: "One-to-one supervision focused on your cases, your development and the particular demands of your practice.",
+                  rows: [
+                    ["Format", "One to one"],
+                    ["Where", "Online or in person"],
+                    ["Rhythm", "Regular or as needed"],
+                  ],
+                  cta: "Ask about individual supervision",
+                  pos: "50% 33%", img: "/images/le-way-individual.jpg",
+                },
+                {
+                  Icon: Users,
+                  n: "02",
+                  title: "Group supervision",
+                  text: "Small groups that learn from each other’s work, guided by a supervisor. We’ll share what’s open as it becomes available.",
+                  rows: [
+                    ["Format", "Small group"],
+                    ["Learning", "Peer and supervisor led"],
+                    ["Places", "Opening soon"],
+                  ],
+                  cta: "Ask about group supervision",
+                  pos: "50% 50%", img: "/images/le-way-group.jpg",
+                },
+              ] as const
+            ).map(({ Icon, n, title, text, rows, cta, pos, img }) => (
+              <li key={title}>
+                <div className="lex-way-media" aria-hidden="true">
+                  <img
+                    src={img}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: pos, transformOrigin: pos }}
+                  />
+                  <span className="lex-way-badge">
+                    <Icon size={18} aria-hidden="true" />
+                    {n}
+                  </span>
+                </div>
+                <div className="lex-way-body">
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <dl>
+                    {rows.map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <ContactLink className="text-link" template={{ subject: title, body: title.startsWith("Group") ? CONTACT.group.body : CONTACT.individual.body }}>
+                    {cta}
+                    <ArrowRight aria-hidden="true" size={16} />
+                  </ContactLink>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -101,43 +142,23 @@ export function LearningPage() {
               </p>
             </div>
           </div>
-          <ul className="le-supervisor-list">
-            <li className="le-supervisor">
-              <div className="le-portrait" aria-hidden="true">
-                <img src="/images/scenes/supervision-one-to-one.svg" alt="" loading="lazy" decoding="async" />
+          <ul className="lex-supervisors">
+            <li className="lex-soon">
+              <div className="lex-avatars" aria-hidden="true">
+                <span><User size={20} strokeWidth={1.4} /></span>
+                <span><User size={20} strokeWidth={1.4} /></span>
+                <span><User size={20} strokeWidth={1.4} /></span>
               </div>
-              <p className="eyebrow">Profile coming soon</p>
-              <h3>To be announced</h3>
-              <p className="le-credentials">Credentials and registration</p>
-              <p className="le-focus">Approach and areas of focus will appear here.</p>
-              <ul className="le-tags">
-                <li>Individual</li>
-                <li>Group</li>
-              </ul>
-            </li>
-            <li className="le-supervisor">
-              <div className="le-portrait" aria-hidden="true">
-                <img src="/images/scenes/supervision-reflection.svg" alt="" loading="lazy" decoding="async" />
-              </div>
-              <p className="eyebrow">Profile coming soon</p>
-              <h3>To be announced</h3>
-              <p className="le-credentials">Credentials and registration</p>
-              <p className="le-focus">Approach and areas of focus will appear here.</p>
-              <ul className="le-tags">
-                <li>Individual</li>
-              </ul>
-            </li>
-            <li className="le-supervisor">
-              <div className="le-portrait" aria-hidden="true">
-                <img src="/images/scenes/supervision-circle.svg" alt="" loading="lazy" decoding="async" />
-              </div>
-              <p className="eyebrow">Profile coming soon</p>
-              <h3>To be announced</h3>
-              <p className="le-credentials">Credentials and registration</p>
-              <p className="le-focus">Approach and areas of focus will appear here.</p>
-              <ul className="le-tags">
-                <li>Group</li>
-              </ul>
+              <p className="eyebrow">Profiles coming soon</p>
+              <h3>Supervisors are joining now.</h3>
+              <p className="le-focus">
+                Each profile will show credentials, approach and whether they offer individual or
+                group supervision. Tell us what you need and we’ll introduce you as places open.
+              </p>
+              <ContactLink className="pill pill-light" topic="supervision">
+                {"Tell us what you need "}
+                <ArrowRight aria-hidden="true" size={16} />
+              </ContactLink>
             </li>
             <li className="le-supervisor le-supervisor-invite">
               <p className="eyebrow">For supervisors</p>
@@ -149,13 +170,10 @@ export function LearningPage() {
                 If you hold supervision for other therapists and would like to collaborate, we’d
                 love to hear from you.
               </p>
-              <a
-                className="pill pill-dark"
-                href="mailto:hello@getauradeck.com?subject=Supervising%20with%20Auradeck"
-              >
+              <ContactLink className="pill pill-dark" topic="supervisor">
                 {"Get in touch "}
                 <ArrowRight aria-hidden="true" size={16} />
-              </a>
+              </ContactLink>
             </li>
           </ul>
         </div>
@@ -175,92 +193,40 @@ export function LearningPage() {
               <p className="lead">New perspectives, shared across cultures.</p>
               <ul className="le-intro-points">
                 <li>Practical workshops and peer exchange across diverse cultural and clinical contexts.</li>
-                <li>Dates are being confirmed.</li>
-                <li>Register your interest and you’ll hear first when places open.</li>
               </ul>
             </div>
           </div>
-          <p className="eyebrow le-calendar-label">Upcoming workshops</p>
-          <ul className="le-workshop-list">
-            <li className="le-workshop">
-              <p className="le-date" style={{ "--le-img": "url(/images/scenes/workshop-online.svg)" } as React.CSSProperties}>
-                <strong>TBA</strong>
-                <span>Date</span>
+          <div className="lex-workshops">
+            <ol className="lex-timeline">
+              {([
+                [Monitor, "Online workshops", "Live sessions you can join from anywhere, with time to ask and practise."],
+                [MapPin, "In person", "Small rooms, held in your city, for work that needs the room."],
+                [CalendarRange, "Online series", "A few weeks, one theme, the same group learning together."],
+              ] as const).map(([Icon, title, text], i) => (
+                <li key={title}>
+                  <span className="lex-tl-dot" aria-hidden="true" />
+                  <span className="pm-feature-icon lex-tl-icon" aria-hidden="true">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <div className="lex-tl-copy">
+                    <p className="eyebrow">{`Format 0${i + 1} · Date to be announced`}</p>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="lex-workshops-cta">
+              <p>
+                <CalendarDays aria-hidden="true" size={16} />
+                Dates, facilitators and fees are being confirmed.
               </p>
-              <div className="le-workshop-copy">
-                <h3>Workshop to be announced</h3>
-                <p>Facilitator to be confirmed</p>
-              </div>
-              <ul className="le-workshop-meta">
-                <li>
-                  <MapPin aria-hidden="true" size={14} />
-                  Online
-                </li>
-                <li>
-                  <CalendarDays aria-hidden="true" size={14} />
-                  Duration and fee to follow
-                </li>
-              </ul>
-              <a
-                className="pill pill-glass"
-                href="mailto:hello@getauradeck.com?subject=Workshop%20interest"
-              >
-                Register interest
-              </a>
-            </li>
-            <li className="le-workshop">
-              <p className="le-date" style={{ "--le-img": "url(/images/scenes/workshop-in-person.svg)" } as React.CSSProperties}>
-                <strong>TBA</strong>
-                <span>Date</span>
-              </p>
-              <div className="le-workshop-copy">
-                <h3>Workshop to be announced</h3>
-                <p>Facilitator to be confirmed</p>
-              </div>
-              <ul className="le-workshop-meta">
-                <li>
-                  <MapPin aria-hidden="true" size={14} />
-                  In person · City
-                </li>
-                <li>
-                  <CalendarDays aria-hidden="true" size={14} />
-                  Duration and fee to follow
-                </li>
-              </ul>
-              <a
-                className="pill pill-glass"
-                href="mailto:hello@getauradeck.com?subject=Workshop%20interest"
-              >
-                Register interest
-              </a>
-            </li>
-            <li className="le-workshop">
-              <p className="le-date" style={{ "--le-img": "url(/images/scenes/workshop-series.svg)" } as React.CSSProperties}>
-                <strong>TBA</strong>
-                <span>Date</span>
-              </p>
-              <div className="le-workshop-copy">
-                <h3>Workshop to be announced</h3>
-                <p>Facilitator to be confirmed</p>
-              </div>
-              <ul className="le-workshop-meta">
-                <li>
-                  <MapPin aria-hidden="true" size={14} />
-                  Online series
-                </li>
-                <li>
-                  <CalendarDays aria-hidden="true" size={14} />
-                  Duration and fee to follow
-                </li>
-              </ul>
-              <a
-                className="pill pill-glass"
-                href="mailto:hello@getauradeck.com?subject=Workshop%20interest"
-              >
-                Register interest
-              </a>
-            </li>
-          </ul>
+              <ContactLink className="pill pill-light" topic="workshop">
+                {"Notify me when places open "}
+                <ArrowRight aria-hidden="true" size={16} />
+              </ContactLink>
+            </div>
+          </div>
         </div>
       </section>
       <section className="co-invite le-invite" aria-labelledby="le-bridge-title">
