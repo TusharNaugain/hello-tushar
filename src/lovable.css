@@ -1926,3 +1926,19 @@ a.review-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
 }
 .home-hero .button-row { margin-top: 36px; }
 @media (width <= 800px) { .home-hero-br { display: none; } .home-hero-lede { margin-top: 20px; } }
+
+/* Practice feature cards: no photos. Each card is a soft brand colour with a large line icon. */
+.pmx-card { color: var(--brand-ink); background: #F7F1E8; box-shadow: 0 30px 60px rgb(25 12 35 / .32), inset 0 1px 0 rgb(255 255 255 / .6); }
+.pmx-card:nth-child(6n+1) { background: #F7F1E8; }
+.pmx-card:nth-child(6n+2) { background: #C9B3F4; }
+.pmx-card:nth-child(6n+3) { background: #BFD6A6; }
+.pmx-card:nth-child(6n+4) { background: #EAD88C; }
+.pmx-card:nth-child(6n+5) { background: #8DA9C4; }
+.pmx-card:nth-child(6n+6) { background: #EADFCF; }
+.pmx-card::after { content: none; }
+.pmx-card-mark { position: absolute; top: 34px; right: 26px; color: rgb(116 60 105 / .22); line-height: 0; transition: transform .6s var(--ease, ease); }
+.pmx-card[data-active] .pmx-card-mark { transform: rotate(-6deg) scale(1.04); }
+.pmx-card-icon { background: var(--brand-wine); border-color: transparent; color: var(--brand-cream); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.pmx-card .eyebrow { color: var(--brand-wine); }
+.pmx-card h3 { color: var(--brand-ink); }
+.pmx-card-body > p:last-child { color: rgb(35 31 28 / .78); }
