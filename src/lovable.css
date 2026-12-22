@@ -1916,3 +1916,13 @@ a.review-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
   .review-card .review-bubble { padding: 26px 24px 22px; border-radius: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .review-card:hover .review-bubble { transform: none; } }
+
+/* Homepage hero: one calm line under the headline instead of two stacked paragraphs. */
+.home-hero-lede {
+  margin: 26px 0 0; max-width: 30em;
+  font-family: var(--font-sans); font-weight: 400; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.6; letter-spacing: .005em;
+  color: color-mix(in oklab, var(--brand-cream) 88%, transparent);
+  text-shadow: 0 1px 12px color-mix(in oklab, var(--brand-night) 35%, transparent);
+}
+.home-hero .button-row { margin-top: 36px; }
+@media (width <= 800px) { .home-hero-br { display: none; } .home-hero-lede { margin-top: 20px; } }
