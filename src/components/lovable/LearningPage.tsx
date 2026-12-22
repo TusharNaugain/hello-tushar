@@ -73,7 +73,7 @@ export function LearningPage() {
                     ["Rhythm", "Regular or as needed"],
                   ],
                   cta: "Ask about individual supervision",
-                  pos: "50% 33%", img: "/images/le-way-individual.jpg",
+                  pos: "62% 30%", img: "/images/le-individual-supervision.jpg",
                 },
                 {
                   Icon: Users,
@@ -86,7 +86,7 @@ export function LearningPage() {
                     ["Places", "Opening soon"],
                   ],
                   cta: "Ask about group supervision",
-                  pos: "50% 50%", img: "/images/le-way-group.jpg",
+                  pos: "50% 40%", img: "/images/le-group-supervision.webp",
                 },
               ] as const
             ).map(({ Icon, n, title, text, rows, cta, pos, img }) => (

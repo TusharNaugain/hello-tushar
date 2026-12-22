@@ -24,23 +24,24 @@ export function AboutPage() {
             We’re building Auradeck for the parts of a therapist’s working life that happen outside
             the session.
           </p>
-          <div className="ab-hero-scene">
-            <img
-              src="/images/lovable/gathering-room.webp"
-              srcSet="/images/lovable/gathering-room-900.webp 900w, /images/lovable/gathering-room.webp 1792w"
-              width={1792}
-              height={1008}
-              sizes="(max-width: 1300px) 90vw, 1180px"
-              fetchPriority="high"
-              alt="Three chairs gathered around a low table in a sunlit room of rose arches open to the sea"
-            />
-          </div>
         </div>
       </section>
-      <section className="ab-letter" aria-labelledby="letter-title">
+      <section className="ab-letter abx-letter-scene" aria-labelledby="letter-title">
+        {/* The sunlit room sits behind the founder's note, so the sheet rests on a scene. */}
+        <div className="abx-letter-bg" aria-hidden="true">
+          <img
+            src="/images/lovable/gathering-room.webp"
+            srcSet="/images/lovable/gathering-room-900.webp 900w, /images/lovable/gathering-room.webp 1792w"
+            width={1792}
+            height={1008}
+            sizes="100vw"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
         <div className="page-width ab-letter-grid abx-letter">
           <div className="ab-letter-heading">
-            <p className="eyebrow">A note from our founder</p>
             <h2 id="letter-title">
               {"A note from our "}
               <em>Founder.</em>

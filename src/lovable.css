@@ -1942,3 +1942,25 @@ a.review-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
 .pmx-card .eyebrow { color: var(--brand-wine); }
 .pmx-card h3 { color: var(--brand-ink); }
 .pmx-card-body > p:last-child { color: rgb(35 31 28 / .78); }
+
+/* About: the sunlit room moves from the hero to behind the founder's note. The photo fades in from
+   the page colour at the top and back out at the bottom, and the sheet floats over it. */
+.abx-letter-scene { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(70px, 8vw, 120px) clamp(90px, 10vw, 150px); }
+.abx-letter-bg { position: absolute; inset: 0; z-index: -1; }
+.abx-letter-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; filter: saturate(.95); }
+.abx-letter-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, var(--page-base) 0%, color-mix(in oklab, var(--page-base) 55%, transparent) 16%, color-mix(in oklab, var(--page-base) 30%, transparent) 50%, color-mix(in oklab, var(--page-base) 55%, transparent) 84%, var(--page-base) 100%),
+    radial-gradient(ellipse 55% 60% at 50% 55%, color-mix(in oklab, var(--page-base) 35%, transparent), transparent 75%);
+}
+.abx-letter-scene .ab-letter-heading h2 { text-shadow: 0 2px 24px color-mix(in oklab, var(--brand-night) 45%, transparent); }
+.abx-letter-scene .abx-sheet {
+  background: color-mix(in oklab, var(--linen) 93%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 40px 80px -24px rgb(25 12 35 / .55), 0 2px 0 rgb(255 255 255 / .5) inset;
+}
+.abx-letter-scene .abx-sheet::before {
+  content: ""; position: absolute; inset: 14px; border-radius: inherit; pointer-events: none;
+  border: 1px solid color-mix(in oklab, var(--mulberry) 14%, transparent);
+}
