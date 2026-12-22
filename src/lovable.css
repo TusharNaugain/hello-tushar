@@ -2001,3 +2001,7 @@ a.review-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
   .abx-letter-scene .abx-sheet::after { width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .abx-note { transform: none; } }
+
+/* Hero photo: keep the right side (curtain, desk, flowers) whole; any crop comes off the left,
+   which sits under the text shade anyway. Phones keep their own framing below. */
+@media (width > 800px) { .home-hero-photo { object-position: 100% 50%; } }
