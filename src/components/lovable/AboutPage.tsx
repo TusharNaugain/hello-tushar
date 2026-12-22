@@ -47,6 +47,8 @@ export function AboutPage() {
               <em>Founder.</em>
             </h2>
           </div>
+          <div className="abx-note">
+            <span className="abx-pin" aria-hidden="true" />
           <div className="ab-letter-body abx-sheet">
             <p>
               When I was training to become a psychologist, I spent years learning how to support
@@ -83,6 +85,7 @@ export function AboutPage() {
                 <span>Psychologist and founder</span>
               </span>
             </div>
+          </div>
           </div>
         </div>
       </section>

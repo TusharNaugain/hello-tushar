@@ -1964,3 +1964,40 @@ a.review-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
   content: ""; position: absolute; inset: 14px; border-radius: inherit; pointer-events: none;
   border: 1px solid color-mix(in oklab, var(--mulberry) 14%, transparent);
 }
+
+/* Founder's note as a yellow sticky note: a red push pin at the top and a curled bottom-right corner.
+   The shadow sits on the wrapper because the sheet's corner is cut with clip-path. */
+.abx-note { position: relative; transform: rotate(-1.2deg); filter: drop-shadow(0 28px 30px rgb(25 12 35 / .42)) drop-shadow(0 4px 6px rgb(25 12 35 / .2)); }
+.abx-letter-scene .abx-sheet {
+  transform: none; border-radius: 3px;
+  background: linear-gradient(172deg, #FCF3B4 0%, #F8E78E 48%, #F1D96E 100%);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), calc(100% - 64px) 100%, 0 100%);
+  padding-top: clamp(56px, 6vw, 80px);
+}
+.abx-letter-scene .abx-sheet::before { content: none; }
+/* The curl: a folded flap filling the cut corner. */
+.abx-letter-scene .abx-sheet::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 64px; height: 64px;
+  background: linear-gradient(315deg, transparent 50%, #E2C653 50%, #F3DE80 78%, #FBEFAA 100%);
+  box-shadow: none;
+}
+/* Push pin: a glossy red head with a short needle. */
+.abx-pin { position: absolute; z-index: 2; top: -16px; left: 50%; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #FF9A94 0 12%, #E2332B 38%, #A3150F 100%);
+  box-shadow: inset -3px -4px 6px rgb(80 0 0 / .45), 3px 6px 8px rgb(25 12 35 / .35); }
+.abx-pin::after { content: ""; position: absolute; left: 50%; top: 26px; width: 3px; height: 16px; margin-left: -6px; border-radius: 2px;
+  background: linear-gradient(90deg, #8a8f96, #e6e9ec 50%, #7d838a); transform: rotate(22deg); transform-origin: top center; }
+.abx-letter-scene .abx-sheet p { color: rgb(35 31 28 / .82) !important; }
+.abx-letter-scene .abx-sheet > p:first-child { color: #231F1C !important; }
+.abx-letter-scene .abx-sheet .ab-letter-turn { color: var(--brand-wine) !important; }
+.abx-letter-scene .abx-sheet .abx-founder { border-top-color: rgb(35 31 28 / .16); }
+.abx-letter-scene .abx-sheet .abx-founder strong { color: #231F1C; }
+.abx-letter-scene .abx-sheet .abx-founder > span:last-child > span { color: var(--brand-wine); }
+.abx-letter-scene .abx-sheet .abx-monogram { background: var(--brand-wine); color: var(--brand-cream); }
+@media (max-width: 600px) {
+  .abx-note { transform: rotate(-.6deg); }
+  .abx-letter-scene .abx-sheet { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%); }
+  .abx-letter-scene .abx-sheet::after { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .abx-note { transform: none; } }
