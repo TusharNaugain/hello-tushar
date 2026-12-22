@@ -43,7 +43,8 @@ export function AboutPage() {
         <div className="page-width ab-letter-grid abx-letter">
           <div className="ab-letter-heading">
             <h2 id="letter-title">
-              {"A note from our "}
+              <span className="abx-letter-a">A</span>
+              {" note from our "}
               <em>Founder.</em>
             </h2>
           </div>
