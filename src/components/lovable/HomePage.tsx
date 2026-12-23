@@ -2,6 +2,8 @@ import type React from "react";
 // Markup ported from the Lovable preview of this project.
 import { ArrowRight, ClipboardList, Sprout, Users } from "lucide-react";
 import { GrowthScene } from "@/components/home/GrowthScene";
+import { WorkBehind } from "@/components/home/WorkBehind";
+import { Link } from "@tanstack/react-router";
 import { HouseScene } from "@/components/home/HouseScene";
 import { Session } from "@/components/home/Session";
 import { Casement } from "./Casement";
@@ -119,6 +121,41 @@ export function HomePage() {
               <p className="pathway-caption">Room for everything still ahead.</p>
             </DoorLink>
           </div>
+        </div>
+      </section>
+      <WorkBehind />
+      <section className="technology-section" aria-labelledby="technology-title">
+        <div className="page-width">
+          <p className="eyebrow">01 · Space for your practice</p>
+          <h2 id="technology-title">
+            Technology that
+            <br />
+            <em>makes room for people.</em>
+          </h2>
+          <div className="technology-intro">
+            <p className="body-copy">
+              Clients, scheduling, private notes, intake, invoicing and reminders, in one workspace
+              shaped around the rhythm of a therapy practice.
+            </p>
+            <Link to="/practice-management" className="text-link">
+              {"Explore Practice Management "}
+              <ArrowRight aria-hidden="true" size={16} />
+            </Link>
+          </div>
+          <figure className="workspace-preview">
+            <figcaption>
+              <span>Auradeck · Practice workspace</span>
+              <span className="preview-badge">A glimpse inside</span>
+            </figcaption>
+            <img
+              src="/images/workspace-dashboard.png"
+              alt="The Auradeck practice workspace: today's sessions, reminders and recent activity."
+              width={1920}
+              height={1080}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
       <Reviews />

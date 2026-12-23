@@ -2126,3 +2126,38 @@ figure.house-photo:hover img { transform: none; }
     linear-gradient(var(--home-base) 0%, color-mix(in oklab, var(--home-base) 55%, transparent) 8%, transparent 20%, transparent 78%, color-mix(in oklab, var(--home-base) 70%, transparent) 92%, var(--home-base) 100%);
 }
 @media (width <= 800px) { .theme-home .invitation { min-height: 520px; padding-top: 80px; } }
+
+/* "The session ends. The work continues.": heading and line on the left, the evening's list on the right. */
+.work-behind { padding: clamp(64px, 7vw, 110px) 0; color: var(--brand-cream); background: var(--home-base, var(--site-base)); }
+.work-behind-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.work-behind .eyebrow { margin-bottom: 20px; }
+.work-behind h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 5.4vw, 84px); line-height: 1.02; margin: 0; }
+.work-behind h2 em { font-style: italic; color: var(--brand-butter); }
+.work-behind-lede { margin: 28px 0 0; max-width: 30em; font-size: 17px; line-height: 1.7; color: color-mix(in oklab, var(--brand-cream) 82%, transparent); }
+.work-behind-list { list-style: none; margin: 0; padding: 0; border-left: 1px solid color-mix(in oklab, var(--brand-cream) 18%, transparent); }
+.work-behind-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 14px 0 14px 24px; }
+.work-behind-list li + li { border-top: 1px solid color-mix(in oklab, var(--brand-cream) 10%, transparent); }
+.work-behind-time { font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--brand-butter) 78%, white); }
+.work-behind-label { font-family: var(--font-display); font-size: clamp(21px, 1.9vw, 28px); line-height: 1.25; }
+@media (width <= 860px) {
+  .work-behind-grid { grid-template-columns: 1fr; }
+  .work-behind-list li { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding-left: 16px; }
+}
+/* Technology section sits right after it: no extra-tall bottom. */
+.theme-home .technology-section { padding: clamp(56px, 6vw, 90px) 0 clamp(64px, 7vw, 110px); }
+
+/* Footer, compact: less padding, tighter link lists, a slimmer newsletter box and a lower bottom bar. */
+.site-footer { padding: clamp(44px, 4.5vw, 64px) 0 24px; }
+.site-footer-grid { gap: 28px 48px; align-items: start; }
+.footer-brand p { font-size: 21px; margin-top: 10px; }
+.footer-col { gap: 0; }
+.footer-col .eyebrow { margin-bottom: 8px; }
+.footer-col a { padding: 4px 0; font-size: 15px; }
+.footer-news { margin-top: 16px; }
+.footer-news-box { padding: 12px 14px 10px; border-radius: 12px; }
+.footer-news-lede { font-size: 17px; margin-bottom: 8px; }
+.footer-news-form input[type="email"] { padding: 6px 0; font-size: 14px; }
+.footer-news-form button { width: 34px; height: 34px; }
+.footer-news-fine { margin-top: 6px; }
+.footer-bottom { padding-top: 18px; margin-top: 4px; border-top: 1px solid color-mix(in oklab, var(--brand-cream) 12%, transparent); }
+@media (width <= 700px) { .footer-col a { padding: 8px 0; } }
