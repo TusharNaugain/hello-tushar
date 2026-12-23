@@ -2115,3 +2115,14 @@ figure.house-photo:hover img { transform: none; }
 @media (width >= 900px) {
   .abx-letter-scene .abx-sheet > p:first-child { font-size: clamp(21px, 1.8vw, 25px); line-height: 1.4; }
 }
+
+/* Homepage end: no dead space after Subscribe. The newsletter keeps a normal bottom gap, and the
+   closing photo is shorter, starts showing almost at once (short top fade) and centres its words. */
+.newsletter-section { padding-bottom: clamp(48px, 5vw, 72px); }
+.theme-home .invitation { min-height: clamp(540px, 68vh, 700px); align-items: center; padding: clamp(80px, 8vw, 110px) 0 clamp(70px, 7vw, 96px); }
+.theme-home .invitation-shade {
+  background:
+    radial-gradient(ellipse 50% 45% at 50% 55%, rgb(25 12 35 / .5), transparent 78%),
+    linear-gradient(var(--home-base) 0%, color-mix(in oklab, var(--home-base) 55%, transparent) 8%, transparent 20%, transparent 78%, color-mix(in oklab, var(--home-base) 70%, transparent) 92%, var(--home-base) 100%);
+}
+@media (width <= 800px) { .theme-home .invitation { min-height: 520px; padding-top: 80px; } }
