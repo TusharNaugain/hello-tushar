@@ -2239,3 +2239,9 @@ nav.footer-col .eyebrow { grid-column: 1 / -1; }
   .wk-list li + li { border-left: 0; border-top: 1px solid color-mix(in oklab, var(--brand-cream) 16%, transparent); }
   .wk-soon { padding-top: 14px; }
 }
+
+/* Practice carousel: cards show only the title (no paragraph), and the chosen feature in the
+   row of names below is a solid white pill so it is easy to see. */
+.pmx-card.has-photo .pmx-card-body { padding-top: 70px; }
+.pmx-feature-names button { border-radius: 999px; transition: background .2s, color .2s; }
+.pmx-feature-names button[aria-current] { background: var(--brand-cream); color: var(--brand-wine); border-color: var(--brand-cream); font-weight: 600; box-shadow: 0 6px 18px rgb(25 12 35 / .25); }

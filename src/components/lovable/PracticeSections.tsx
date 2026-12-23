@@ -396,7 +396,6 @@ function FeatureCarousel() {
                   {String(i + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
                 </p>
                 <h3>{f.title}</h3>
-                <p>{f.text}</p>
               </div>
             </li>
           );
@@ -646,7 +645,7 @@ export function PracticeSections() {
               <ArrowRight aria-hidden="true" size={16} />
             </a>
             <a
-              className="pill pill-glass"
+              className="pill pill-light"
               href="https://calendar.app.google/ix3z2TYuZ5TxF18c6"
               target="_blank"
               rel="noopener noreferrer"

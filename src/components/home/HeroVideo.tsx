@@ -44,7 +44,7 @@ export function HeroVideo() {
               {"Get early access "}
               <ArrowRight aria-hidden="true" size={16} />
             </a>
-            <a className="pill pill-glass" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+            <a className="pill pill-light" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
               Schedule a demo
             </a>
           </div>

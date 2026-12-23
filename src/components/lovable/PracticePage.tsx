@@ -29,7 +29,7 @@ export function PracticePage() {
                 {"Get early access "}
                 <ArrowRight aria-hidden="true" size={16} />
               </a>
-              <a className="pill pill-glass" href="https://calendar.app.google/ix3z2TYuZ5TxF18c6" target="_blank" rel="noopener noreferrer">
+              <a className="pill pill-light" href="https://calendar.app.google/ix3z2TYuZ5TxF18c6" target="_blank" rel="noopener noreferrer">
                 Schedule a demo
               </a>
               <a className="text-link" href="#how-it-works">
@@ -163,7 +163,7 @@ export function PracticePage() {
             <a className="pill pill-glass" href="https://app.getauradeck.com/request-access">
               Get early access
             </a>
-            <a className="pill pill-glass" href="https://calendar.app.google/ix3z2TYuZ5TxF18c6" target="_blank" rel="noopener noreferrer">
+            <a className="pill pill-light" href="https://calendar.app.google/ix3z2TYuZ5TxF18c6" target="_blank" rel="noopener noreferrer">
               Schedule a demo
             </a>
           </div>
