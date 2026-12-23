@@ -2612,3 +2612,18 @@ html body :is(.lead, p.abn-lede, .section-intro p, p.abn-why-turn) { font-size: 
 html body p.abn-letter-open { font-size: clamp(18px, 1.45vw, 21px) !important; font-weight: 500; line-height: 1.6 !important; }
 html body :is(p.co-room-offers, .footer-brand p) { font-size: 15px !important; line-height: 1.5 !important; }
 html body .abn-founder strong { font-size: 17px !important; font-weight: 600; }
+
+/* Homepage hero fills exactly one screen on desktop and laptop: the whole photo shows down to the
+   fold with no purple wash over its bottom, and the next section's text starts below the fold. */
+@media (width > 800px) {
+  .home-hero { min-height: 100vh; padding-bottom: clamp(40px, 6vh, 72px); }
+  .home-hero:has(.home-hero-photo[src*="hero-armchair-hill"]) .home-hero-shade {
+    background:
+      radial-gradient(ellipse 40% 42% at 50% 46%, rgb(25 12 35 / .42) 0%, rgb(25 12 35 / .2) 55%, transparent 100%),
+      linear-gradient(180deg, rgb(25 12 35 / .35) 0%, transparent 18%) !important;
+  }
+}
+/* At 1024px and up the page is zoomed to 0.88 (top of this file), so one screen is 100vh / 0.88. */
+@media (min-width: 1024px) {
+  .home-hero { min-height: calc(100vh / 0.88); }
+}
