@@ -52,7 +52,7 @@ export function FooterNewsletter() {
               name="email"
               type="email"
               autoComplete="email"
-              placeholder="Your email"
+              placeholder="Email me the Tuesday note"
               required
               aria-invalid={!!error}
               aria-describedby={error ? "footer-news-error" : undefined}
