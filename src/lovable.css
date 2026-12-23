@@ -2627,3 +2627,22 @@ html body .abn-founder strong { font-size: 17px !important; font-weight: 600; }
 @media (min-width: 1024px) {
   .home-hero { min-height: calc(100vh / 0.88); }
 }
+
+/* Inner page heroes (Practice Management, House of Therapists, Professional Development, About)
+   fill one screen on laptop and desktop like the homepage, so the next section's heading starts
+   below the fold instead of peeking in at the bottom. The hero content sits in the middle. */
+@media (width > 800px) {
+  .pm-hero, .co-hero, .le-hero, .abn-hero { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  .pm-hero > .page-width, .co-hero > .page-width, .le-hero > .page-width { width: 100%; }
+}
+@media (min-width: 1024px) {
+  .pm-hero, .co-hero, .le-hero, .abn-hero { min-height: calc(100vh / 0.88); }
+}
+/* Tablets and phones too: each hero takes at least one screen (svh, so the browser bar never hides
+   its bottom), and on the homepage the room photo grows to fill what is left under the text. */
+@media (width <= 800px) {
+  .home-hero, .pm-hero, .co-hero, .le-hero, .abn-hero { min-height: 100svh; box-sizing: border-box; }
+  .pm-hero, .co-hero, .le-hero, .abn-hero { display: flex; flex-direction: column; justify-content: center; }
+  .pm-hero > .page-width, .co-hero > .page-width, .le-hero > .page-width { width: 100%; }
+  .home-hero-photo { flex: 1 0 auto; min-height: 0; }
+}
