@@ -2038,3 +2038,16 @@ a.review-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
 
 /* No glow behind the arch photos in page heroes: it read as a pale square around the arch. */
 .chapter-hero-visual { box-shadow: none !important; }
+
+/* "A place to belong": the chair on the hill, with a two-line caption under it. */
+.house-photo img[src*="house-chair-hill"] { object-position: 58% 62%; }
+.house-photo-caption {
+  max-width: 640px; margin: 22px 0 0 auto; text-align: center;
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2;
+  color: var(--brand-cream);
+}
+.house-photo-caption em { font-style: italic; color: var(--brand-butter); }
+@media (width < 1024px) { .house-photo-caption { margin-inline: auto; } }
+/* Keep the "Visit the House" badge clear of the chair: bottom-left corner. */
+.house-photo:has(img[src*="house-chair-hill"]) .house-photo-badge { left: 26px; transform: none; }
+.house-photo:has(img[src*="house-chair-hill"]):hover .house-photo-badge { transform: translateY(-4px); }

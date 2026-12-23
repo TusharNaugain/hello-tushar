@@ -14,7 +14,7 @@ export function HouseScene() {
               className="font-display text-[clamp(3.2rem,9vw,9rem)]"
             />
             <p className="house-lede">
-              Practice can be solitary. The House is a professional community built around
+              The House is a professional community built around
               referrals, peer learning and the simple relief of being among people who understand
               the work.
             </p>
@@ -27,16 +27,21 @@ export function HouseScene() {
           <Reveal className="relative">
             <Link to="/house-of-therapists" className="house-photo" aria-label="Visit House of Therapists">
               <img
-                src="/images/house-gathering.webp"
+                src="/images/house-chair-hill.webp"
                 width={1672}
                 height={941}
-                alt="A group of therapists laughing together around a table in a room lined with books"
+                alt="An empty armchair with a blanket and a stack of books on a grassy hillside under a blue sky"
                 loading="lazy"
               />
               <span className="house-photo-badge">
                 Visit the House <ArrowUpRight aria-hidden="true" size={16} />
               </span>
             </Link>
+            <p className="house-photo-caption">
+              Practice can be solitary.
+              <br />
+              <em>Understood.</em>
+            </p>
           </Reveal>
         </div>
       </div>
