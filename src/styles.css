@@ -29,12 +29,13 @@
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
-/* Two typefaces only: Young Serif (voice, headlines; one weight, no italic) and Work Sans
+/* Two typefaces only: Instrument Serif (voice, headlines; regular and italic) and Work Sans
    (interface, reading; 400, 500, 600). Self-hosted from @fontsource, so no third-party font requests are made. */
 @font-face { font-family: "Work Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../node_modules/@fontsource/work-sans/files/work-sans-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Work Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../node_modules/@fontsource/work-sans/files/work-sans-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Work Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../node_modules/@fontsource/work-sans/files/work-sans-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Young Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("../node_modules/@fontsource/young-serif/files/young-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2") format("woff2"); }
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -87,7 +88,7 @@
   --color-butter: var(--butter);
   --color-clay: var(--clay);
   --color-forest: var(--forest);
-  --font-serif: "Young Serif", Georgia, serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Work Sans", system-ui, sans-serif;
 }
 
