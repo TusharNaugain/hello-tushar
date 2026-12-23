@@ -2352,3 +2352,12 @@ html:not([data-quiet="1"]) .auradeck-page.theme-learning { --page-base: #3B263A;
 .lex-ways > li:nth-child(1) .lex-way-media { background: #8f2015; }
 .lex-ways > li:nth-child(2) .lex-way-media { background: #2b1315; }
 .lex-way-media::after { display: none; }
+
+/* Practice Management and About join House of Therapists and Professional Development on the deep plum. */
+html:not([data-quiet="1"]) .auradeck-page.theme-community,
+html:not([data-quiet="1"]) .auradeck-page.theme-about { --page-base: #3B263A; background: #3B263A; }
+.theme-community .pm-hero {
+  background:
+    radial-gradient(ellipse 55% 60% at 78% 40%, color-mix(in oklab, var(--brand-lilac) 14%, transparent), transparent 72%),
+    #3B263A !important;
+}
