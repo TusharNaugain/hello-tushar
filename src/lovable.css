@@ -2035,3 +2035,6 @@ a.review-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
 .pill.pill-glass:hover { background: color-mix(in oklab, var(--brand-cream) 28%, transparent); border-color: var(--brand-cream); }
 .pill.pill-glass:focus-visible { outline: 2px solid var(--brand-butter); outline-offset: 3px; }
 .desktop-nav a { white-space: nowrap; }
+
+/* No glow behind the arch photos in page heroes: it read as a pale square around the arch. */
+.chapter-hero-visual { box-shadow: none !important; }
