@@ -9,7 +9,7 @@ const JOIN_FORM_URL =
 
 export function CommunityPage() {
   return (
-    <div className="auradeck-page theme-community">
+    <div className="auradeck-page theme-community page-house">
       <section className="co-hero chapter-hero" aria-labelledby="community-title">
         <div className="page-width co-hero-grid chapter-hero-grid">
           <div className="chapter-hero-copy">

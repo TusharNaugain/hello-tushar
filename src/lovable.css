@@ -2263,3 +2263,13 @@ nav.footer-col .eyebrow { grid-column: 1 / -1; }
   }
   .home-hero-photo[src*="hero-armchair-hill"] { object-position: 70% 88% !important; }
 }
+
+/* House of Therapists and Professional Development sit on a deep plum (#3B263A) instead of the
+   wine; their heroes start on the same colour so there is no wine band at the top. */
+html:not([data-quiet="1"]) .auradeck-page.page-house,
+html:not([data-quiet="1"]) .auradeck-page.theme-learning { --page-base: #3B263A; background: #3B263A; }
+.page-house .co-hero, .theme-learning .le-hero {
+  background:
+    radial-gradient(ellipse 55% 60% at 78% 40%, color-mix(in oklab, var(--brand-lilac) 14%, transparent), transparent 72%),
+    #3B263A !important;
+}
