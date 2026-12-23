@@ -2251,3 +2251,15 @@ nav.footer-col .eyebrow { grid-column: 1 / -1; }
    House closing photo, so the crop keeps the hilltop and chair in view. */
 .chapter-hero-visual .le-hero-scene img.le-hero-photo { object-position: 38% 55% !important; }
 .theme-community .co-invite:not(.pm-invite) > img[src*="house-closing-chair"] { object-position: 50% 11% !important; }
+
+/* Homepage hero photo: the armchair on the hill sits right of centre; keep it and the horizon in view. */
+.home-hero-photo[src*="hero-armchair-hill"] { object-position: 62% 72% !important; }
+@media (width <= 800px) { .home-hero-photo[src*="hero-armchair-hill"] { object-position: 72% 75% !important; } }
+@media (width > 800px) {
+  .home-hero:has(.home-hero-photo[src*="hero-armchair-hill"]) .home-hero-shade {
+    background:
+      radial-gradient(ellipse 40% 42% at 50% 46%, rgb(25 12 35 / .42) 0%, rgb(25 12 35 / .2) 55%, transparent 100%),
+      linear-gradient(180deg, rgb(25 12 35 / .35) 0%, transparent 18%, transparent 80%, var(--home-base, #743c69) 100%);
+  }
+  .home-hero-photo[src*="hero-armchair-hill"] { object-position: 70% 88% !important; }
+}

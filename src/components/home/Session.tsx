@@ -7,7 +7,7 @@ export function Session() {
     <section className="home-hero" aria-labelledby="hero-title">
       <img
         className="home-hero-photo"
-        src="/images/hero-room.webp"
+        src="/images/hero-armchair-hill.webp"
         width={1672}
         height={941}
         alt=""
