@@ -19,7 +19,7 @@ const headerLinks: HeaderLink[] = [
   { to: "/", label: "Home" },
   { to: "/practice-management", label: "Practice Management" },
   { to: "/house-of-therapists", label: "House of Therapists" },
-  { to: "/clinical-supervision", label: "Clinical Supervision" },
+  { to: "/clinical-supervision", label: "Professional Development" },
   { to: "/about", label: "About" },
 ];
 

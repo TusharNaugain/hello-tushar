@@ -24,7 +24,7 @@ export function SiteFooter() {
             <Link to="/">Home</Link>
             <Link to="/practice-management">Practice</Link>
             <Link to="/house-of-therapists">Community</Link>
-            <Link to="/clinical-supervision">Learning</Link>
+            <Link to="/clinical-supervision">Professional Development</Link>
             <Link to="/about">About</Link>
           </nav>
           <FooterNewsletter />

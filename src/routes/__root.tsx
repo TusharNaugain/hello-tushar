@@ -90,11 +90,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Auradeck — For the work behind the work" },
+      { title: "Auradeck | For the work behind the work" },
       { name: "description", content: "Auradeck is an ecosystem for therapists: practice management, a professional community and professional development." },
       { name: "author", content: "Auradeck" },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Auradeck — For the work behind the work" },
+      { property: "og:title", content: "Auradeck | For the work behind the work" },
       { property: "og:description", content: "An ecosystem for therapists. Technology. Connection. Growth." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

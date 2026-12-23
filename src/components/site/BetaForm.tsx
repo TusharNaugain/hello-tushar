@@ -23,7 +23,7 @@ async function submit(_: unknown) {
 export function BetaForm({ kind = "beta", className }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const interests = ["Practice Management", "House of Therapists", "Clinical Supervision"];
+  const interests = ["Practice Management", "House of Therapists", "Professional Development"];
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

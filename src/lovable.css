@@ -2023,3 +2023,15 @@ a.review-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
   background: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--card-bg) 70%, transparent) 30%, color-mix(in oklab, var(--card-bg) 94%, transparent) 55%, var(--card-bg) 100%);
 }
 @media (prefers-reduced-motion: reduce) { .pmx-card .pmx-card-photo { transition: none; transform: none !important; } }
+
+/* Secondary button ("Schedule a demo"): a light frosted fill and a clear cream border, so it reads
+   as a button on the wine background, not as an outline you might miss. */
+.pill.pill-glass {
+  color: var(--brand-cream);
+  background: color-mix(in oklab, var(--brand-cream) 16%, transparent);
+  border: 1.5px solid color-mix(in oklab, var(--brand-cream) 72%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.pill.pill-glass:hover { background: color-mix(in oklab, var(--brand-cream) 28%, transparent); border-color: var(--brand-cream); }
+.pill.pill-glass:focus-visible { outline: 2px solid var(--brand-butter); outline-offset: 3px; }
+.desktop-nav a { white-space: nowrap; }
