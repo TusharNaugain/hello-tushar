@@ -2100,3 +2100,18 @@ figure.house-photo:hover img { transform: none; }
 .eyebrow, .free-note, .footer-col .eyebrow { color: color-mix(in oklab, var(--brand-butter) 78%, white); }
 /* PHQ-9 card: rose instead of the retired butter yellow. */
 .pmx-card:nth-child(6n+4) { --card-bg: var(--brand-rose); background: var(--brand-rose); }
+
+/* Founder note, shorter: on laptops the note is wider and the letter flows in two columns, so it is
+   about half as tall. The opening paragraph and the sign-off run across both columns. Phones keep
+   one column. */
+@media (width >= 900px) {
+  .abx-letter-scene .abx-letter { max-width: 1040px; }
+  .abx-letter-scene .abx-sheet { column-count: 2; column-gap: 56px; column-rule: 1px solid rgb(35 31 28 / .1); padding-inline: clamp(40px, 4.5vw, 64px); }
+  .abx-letter-scene .abx-sheet > p:first-child { column-span: all; margin-bottom: 26px; }
+  .abx-letter-scene .abx-sheet p { font-size: 16px; line-height: 1.7; break-inside: avoid; }
+  .abx-letter-scene .abx-sheet .ab-letter-turn { font-size: clamp(26px, 2.2vw, 32px); margin: 20px 0; break-inside: avoid; }
+  .abx-letter-scene .abx-sheet .abx-founder { column-span: all; margin-top: 28px; }
+}
+@media (width >= 900px) {
+  .abx-letter-scene .abx-sheet > p:first-child { font-size: clamp(21px, 1.8vw, 25px); line-height: 1.4; }
+}
