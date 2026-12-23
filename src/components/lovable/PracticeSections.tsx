@@ -292,6 +292,7 @@ const FEATURES = [
     title: "Clients and calendar",
     short: "Clients and calendar",
     text: "Every client and session in one place, with your Google Calendar laid over the top. Meet links go out on booking.",
+    photo: "/images/pm-feature-calendar.webp",
   },
   {
     icon: Lock,
