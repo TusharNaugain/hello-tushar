@@ -2161,3 +2161,29 @@ figure.house-photo:hover img { transform: none; }
 .footer-news-fine { margin-top: 6px; }
 .footer-bottom { padding-top: 18px; margin-top: 4px; border-top: 1px solid color-mix(in oklab, var(--brand-cream) 12%, transparent); }
 @media (width <= 700px) { .footer-col a { padding: 8px 0; } }
+
+/* "The session ends": pinned while you scroll; tasks light up one by one, then strike through. */
+.work-behind { padding: 0; height: 320vh; position: relative; }
+.work-behind-pin { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; padding: 96px 0 56px; }
+.work-behind-list li { opacity: .16; transition: opacity .6s ease, transform .6s ease; }
+.work-behind-list li[data-on] { opacity: 1; }
+.work-behind-list li[data-now] { transform: translateX(8px); }
+.work-behind-list li[data-now] .work-behind-label { color: var(--brand-cream); }
+.work-behind-label { position: relative; transition: color .6s ease; }
+.work-behind-label::after { content: ""; position: absolute; left: 0; top: 54%; height: 1.5px; width: 100%; background: var(--brand-butter); transform: scaleX(0); transform-origin: left; transition: transform .7s ease; }
+.work-behind.is-end .work-behind-list li { opacity: .4; }
+.work-behind.is-end .work-behind-label::after { transform: scaleX(1); }
+.work-behind h2 em, .work-behind-lede { transition: opacity .5s ease; }
+@media (width <= 860px) {
+  .work-behind { height: 280vh; }
+  .work-behind-pin { align-items: flex-start; padding: 88px 0 32px; }
+  .work-behind h2 { font-size: clamp(36px, 10vw, 48px); }
+  .work-behind-lede { margin-top: 16px; font-size: 15px; }
+  .work-behind-list li { padding-top: 9px; padding-bottom: 9px; }
+  .work-behind-label { font-size: 19px; }
+}
+/* Reduced motion: no pinning, everything visible, no strike-through. */
+.work-behind.is-still { height: auto; }
+.work-behind.is-still .work-behind-pin { position: static; min-height: 0; padding: clamp(64px, 7vw, 110px) 0; }
+.work-behind.is-still .work-behind-list li { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .work-behind-list li, .work-behind-label::after { transition: none; } }
