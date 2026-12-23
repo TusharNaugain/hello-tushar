@@ -2459,7 +2459,7 @@ html .auradeck-page.page-beige, html:not([data-quiet="1"]) .auradeck-page.page-b
    grows taller than the screen, so nothing is cut off on shorter laptops. */
 .page-beige .co-hero { padding-top: clamp(96px, 9vw, 118px); padding-bottom: clamp(24px, 3vw, 40px); }
 .page-beige .co-hero-grid { align-items: start; }
-.page-beige .co-hero .chapter-hero-visual { max-height: calc(100svh - 150px); width: auto; max-width: min(100%, 420px); aspect-ratio: 4 / 5; }
+.page-beige .co-hero .chapter-hero-visual { width: min(100%, 420px, calc((100svh - 150px) * .8)); margin-inline: auto; }
 /* Rooms: the intro sits right under the hero, not after a tall gap. */
 .page-beige .co-rooms { padding-top: clamp(28px, 3vw, 44px); }
 .page-beige .co-rooms .section-heading { align-items: start; }
@@ -2472,6 +2472,59 @@ html .auradeck-page.page-beige, html:not([data-quiet="1"]) .auradeck-page.page-b
    hero photo no taller than the screen. */
 .pm-hero, .le-hero { padding-top: clamp(96px, 9vw, 120px) !important; padding-bottom: clamp(32px, 4vw, 56px) !important; }
 .pm-hero-grid, .le-hero-grid { align-items: start !important; }
-.pm-hero .pm-scene, .le-hero .chapter-hero-visual { max-height: calc(100svh - 150px); }
+/* Hero arches shrink in width (never cropped) so the whole arch fits on short screens. */
+.le-hero .chapter-hero-visual { width: min(100%, calc((100svh - 150px) * .8)); margin-inline: auto; }
 .abn-hero { padding-top: clamp(100px, 9vw, 124px); }
-.pm-hero .pm-scene { max-height: calc(100svh - 175px); }
+.pm-hero .pm-scene { width: min(100%, 400px, calc((100svh - 160px) * .8)); }
+
+/* Practice hero: a "Free during early access" tag pinned to the arch, like a ticket stub. */
+.pm-free-tag {
+  position: absolute; left: -22px; bottom: 34px; z-index: 3; margin: 0;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 14px 22px 14px 20px; border-radius: 18px 18px 18px 4px;
+  background: #F7F1E8; color: var(--brand-wine);
+  font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  box-shadow: 0 18px 40px -18px rgb(20 8 24 / .6);
+  transform: rotate(-4deg);
+}
+.pm-free-tag-big { font-family: var(--font-serif); font-size: 34px; line-height: 1; font-style: italic; font-weight: 400; letter-spacing: 0; text-transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .pm-free-tag { animation: free-tag-in .7s var(--ease-out, ease-out) 1.2s both; }
+  @keyframes free-tag-in { from { opacity: 0; transform: rotate(-4deg) translateY(10px); } }
+}
+@media (max-width: 800px) { .pm-free-tag { left: 4px; bottom: 18px; padding: 10px 16px; } .pm-free-tag-big { font-size: 26px; } }
+
+/* Homepage hero "behind the work.": a deeper, bolder plum instead of the pale lilac shimmer. */
+.home-hero h1 em {
+  background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  color: #4A1D4C !important; -webkit-text-fill-color: #4A1D4C !important;
+  -webkit-text-stroke: .9px #4A1D4C; text-shadow: 0 1px 18px rgb(247 241 232 / .55) !important;
+  animation: none !important;
+}
+
+/* Less scrolling: one tighter rhythm for the space above and below every content section
+   (heroes, full-bleed photo closings and scroll-pinned scenes keep their own). */
+html .auradeck-page :is(
+  .pathways-section, .technology-section, .home-reviews, .home-rooms, .newsletter-section,
+  .abn-letter, .abn-why, .abn-doors,
+  .le-formats, .le-supervisors, .le-workshops,
+  .co-rooms,
+  .pm-practices, .pm-hold, .pm-how, .pm-india, .pm-private, .pm-faq
+) {
+  padding-top: clamp(40px, 4.5vw, 64px) !important;
+  padding-bottom: clamp(40px, 4.5vw, 64px) !important;
+}
+html .auradeck-page :is(.invitation, .abn-closing) {
+  margin-top: 0 !important;
+  padding-top: clamp(48px, 5vw, 72px) !important;
+  padding-bottom: clamp(48px, 5vw, 72px) !important;
+}
+/* The arch-open reveal clips its element, so run it on the arch itself and let the tag sit outside it. */
+.pm-hero .pm-scene { animation: none !important; clip-path: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .pm-hero .pm-scene-arch { animation: arch-open 1.4s var(--ease-out, ease-out) .25s both; }
+}
+/* About hero photo: a lower, wider arch so the heading and the photo fit together on a laptop screen. */
+@media (min-width: 801px) {
+  .abn-hero-arch { aspect-ratio: 21 / 9; margin-top: clamp(28px, 3vw, 44px); }
+}

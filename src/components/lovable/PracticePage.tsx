@@ -59,6 +59,10 @@ export function PracticePage() {
                 alt="A sunlit desk with a laptop, notebook and blossoms beside a rose arch open to the sea"
               />
             </div>
+            <p className="pm-free-tag">
+              <span className="pm-free-tag-big">Free</span>
+              <span>during early access</span>
+            </p>
           </div>
         </div>
       </section>
