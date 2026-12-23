@@ -7,7 +7,7 @@ import { CONTACT } from "@/lib/contact";
 
 export function LearningPage() {
   return (
-    <div className="auradeck-page theme-learning">
+    <div className="auradeck-page theme-learning page-beige">
       <section className="le-hero chapter-hero" aria-labelledby="learning-title">
         <div className="page-width le-hero-grid chapter-hero-grid">
           <div className="chapter-hero-copy">

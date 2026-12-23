@@ -2415,3 +2415,42 @@ html:not([data-quiet="1"]) .auradeck-page.theme-about { --page-base: #3B263A; ba
   .abn-letter-head { position: static; }
   .abn-founder { margin-top: 22px; padding-top: 18px; }
 }
+
+/* ======================================================================
+   Beige pages: House of Therapists and Professional Development sit on Oat (#EADFCF) with ink text
+   and wine accents. The page tokens are flipped here, so sections written for the dark pages read
+   correctly. Photo overlays (closing photos) keep cream text.
+   ====================================================================== */
+html .auradeck-page.page-beige, html:not([data-quiet="1"]) .auradeck-page.page-beige {
+  --page-base: var(--brand-oat); --landscape: var(--brand-oat); --mulberry: var(--brand-oat);
+  --rosewall: #F7F1E8; --rosewall-deep: var(--brand-oat); --rosewall-glow: var(--brand-sand);
+  --linen: var(--brand-ink); --brand-cream: var(--brand-ink);
+  --butter: var(--brand-wine); --brand-butter: var(--brand-wine); --clay: var(--brand-sand);
+  --ink-soft: color-mix(in oklab, var(--brand-ink) 78%, transparent);
+  --border: color-mix(in oklab, var(--brand-ink) 16%, transparent);
+  color: var(--brand-ink); background: var(--brand-oat);
+}
+.page-beige .co-hero, .page-beige .le-hero {
+  background: radial-gradient(ellipse 55% 60% at 78% 40%, color-mix(in oklab, var(--brand-wine) 8%, transparent), transparent 72%), var(--brand-oat) !important;
+}
+.page-beige .pill-light { background: var(--brand-wine); color: #F7F1E8; }
+.page-beige .pill-light:hover { background: color-mix(in oklab, var(--brand-wine) 82%, var(--brand-night)); }
+.page-beige .pill.pill-glass { color: var(--brand-ink); background: rgb(255 255 255 / .35); border-color: color-mix(in oklab, var(--brand-ink) 35%, transparent); }
+.page-beige h1 em, .page-beige h2 em { color: var(--brand-wine); background: none; -webkit-text-fill-color: currentColor; }
+/* Closing photos keep light text on the photo. */
+.page-beige .co-invite { --brand-cream: #F7F1E8; --linen: #F7F1E8; --brand-butter: #C9B3F4; --butter: #C9B3F4; color: #F7F1E8; }
+.page-beige .co-invite .pill-light { background: #F7F1E8; color: var(--brand-wine); }
+.page-beige .co-invite .pill.pill-glass { color: #F7F1E8; background: rgb(247 241 232 / .16); border-color: rgb(247 241 232 / .7); }
+.page-beige .co-invite > img[src*="house-closing-chair"] { object-position: 50% 11% !important; filter: none !important; }
+.page-beige .co-invite .co-invite-shade {
+  background:
+    radial-gradient(ellipse 52% 44% at 50% 50%, rgb(25 12 35 / .55) 0%, rgb(25 12 35 / .28) 55%, transparent 80%),
+    linear-gradient(180deg, var(--brand-oat) 0%, transparent 9%, transparent 90%, var(--brand-oat) 100%) !important;
+}
+.page-beige .co-invite h2 em { color: #E2D3FB; }
+/* Beige pages: the dark "supervisor invite" card keeps light text. */
+.page-beige .le-supervisor-invite { --brand-cream: #F7F1E8; --linen: #F7F1E8; --brand-butter: #C9B3F4; --butter: #C9B3F4; color: #F7F1E8; }
+.page-beige .le-supervisor-invite h3, .page-beige .le-supervisor-invite p { color: #F7F1E8 !important; }
+.page-beige .le-supervisor-invite h3 em { color: #E2D3FB !important; -webkit-text-fill-color: #E2D3FB !important; }
+.page-beige .le-supervisor-invite .pill-light { background: #F7F1E8; color: var(--brand-wine); }
+.page-beige .le-supervisor-invite { background: var(--brand-wine) !important; }

@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { QuietHourToggle } from "@/components/site/QuietHour";
 import { FooterNewsletter } from "@/components/site/FooterNewsletter";
 const themeFor = (p: string) =>
-  p.startsWith("/practice") ? "theme-community" : p.startsWith("/house") ? "theme-community" : p.startsWith("/clinical") ? "theme-learning" : p.startsWith("/about") ? "theme-about" : "theme-home";
+  p.startsWith("/practice") ? "theme-community" : p.startsWith("/house") ? "theme-practice" : p.startsWith("/clinical") ? "theme-practice" : p.startsWith("/about") ? "theme-about" : "theme-home";
 
 
 export function SiteFooter() {
