@@ -1,183 +1,178 @@
-// Markup ported from the Lovable preview of this project.
+// About page, rebuilt to follow the reference About (softflow-landing-echo /about):
+// hero, why we exist, the three doors, where it begins (Practice Management), and a closing invitation.
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { track } from "@/lib/newsletter";
 import { useEffect } from "react";
 import { ContactLink } from "@/components/site/ContactLink";
 
+const DOORS = [
+  {
+    to: "/practice-management",
+    n: "01",
+    title: "Practice Management",
+    line: "For the operational side of practice.",
+    img: "/images/lovable/practice-desk-640.webp",
+    tag: "The heart of Auradeck",
+  },
+  {
+    to: "/house-of-therapists",
+    n: "02",
+    title: "House of Therapists",
+    line: "For community and referrals.",
+    img: "/images/lovable/community-circle-900.webp",
+  },
+  {
+    to: "/clinical-supervision",
+    n: "03",
+    title: "Professional Development",
+    line: "For supervision and training.",
+    img: "/images/lovable/supervision-chairs-640.webp",
+  },
+] as const;
+
 export function AboutPage() {
   useEffect(() => {
     // The double opt-in email links back with ?confirmed=1.
     if (new URLSearchParams(window.location.search).get("confirmed") === "1") track("newsletter_confirmed");
   }, []);
+
   return (
-    <div className="auradeck-page theme-about">
-      <section className="ab-hero" aria-labelledby="about-title">
-        <div className="page-width">
+    <div className="auradeck-page theme-about abn">
+      <section className="abn-hero" aria-labelledby="about-title">
+        <div className="page-width abn-hero-copy">
           <p className="eyebrow">About Auradeck</p>
           <h1 id="about-title">
-            Where Auradeck
+            Built around
             <br />
-            <em>began.</em>
+            <em>the whole of it.</em>
           </h1>
-          <p className="lead">
-            We’re building Auradeck for the parts of a therapist’s working life that happen outside
-            the session.
+          <p className="abn-lede">
+            Auradeck is a technology-led ecosystem building the infrastructure that supports therapists throughout
+            their professional journeys.
           </p>
         </div>
-      </section>
-      <section className="ab-letter abx-letter-scene" aria-labelledby="letter-title">
-        {/* The sunlit room sits behind the founder's note, so the sheet rests on a scene. */}
-        <div className="abx-letter-bg" aria-hidden="true">
+        <div className="abn-hero-arch">
           <img
             src="/images/lovable/gathering-room.webp"
             srcSet="/images/lovable/gathering-room-900.webp 900w, /images/lovable/gathering-room.webp 1792w"
+            sizes="(max-width: 1300px) 92vw, 1200px"
             width={1792}
             height={1008}
-            sizes="100vw"
-            alt=""
-            loading="lazy"
-            decoding="async"
+            fetchPriority="high"
+            alt="Three chairs gathered around a low table in a sunlit room of rose arches open to the sea"
           />
         </div>
-        <div className="page-width ab-letter-grid abx-letter">
-          <div className="ab-letter-heading">
-            <h2 id="letter-title">
-              <span className="abx-letter-a">A</span>
-              {" note from our "}
-              <em>Founder.</em>
+      </section>
+
+      <section className="abn-why" aria-labelledby="why-title">
+        <div className="page-width abn-why-grid">
+          <div>
+            <p className="eyebrow">Why we exist</p>
+            <h2 id="why-title">
+              Therapists give their full attention <em>to others.</em>
             </h2>
           </div>
-          <div className="abx-note">
-            <span className="abx-pin" aria-hidden="true" />
-          <div className="ab-letter-body abx-sheet">
+          <div className="abn-why-copy">
             <p>
-              When I was training to become a psychologist, I spent years learning how to support
-              people. Very little of that training prepared me for what it meant to build a
-              practice, find the right supervision, navigate professional relationships or even
-              figure out how much to charge for a session.
+              The work around the work, the administration, the isolation, the search for supervision and learning,
+              too often falls to them alone.
             </p>
+            <p className="abn-why-turn">
+              Auradeck brings technology, connection and growth together so that a therapist’s professional life has
+              a home.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="abn-doors" aria-labelledby="doors-title">
+        <div className="page-width">
+          <p className="eyebrow">Three doors · One world</p>
+          <h2 id="doors-title">Technology. Connection. Growth.</h2>
+          <ul className="abn-door-list">
+            {DOORS.map((d) => (
+              <li key={d.to}>
+                <Link to={d.to} className="abn-door">
+                  <span className="abn-door-n">{d.n}</span>
+                  <span className="abn-door-img" aria-hidden="true">
+                    <img src={d.img} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span className="abn-door-copy">
+                    {"tag" in d && <span className="abn-door-tag">{d.tag}</span>}
+                    <span className="abn-door-title">{d.title}</span>
+                    <span className="abn-door-line">{d.line}</span>
+                  </span>
+                  <span className="abn-door-arrow" aria-hidden="true">
+                    <ArrowRight size={20} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="abn-heart" aria-labelledby="heart-title">
+        <div className="page-width abn-heart-grid">
+          <figure className="abn-heart-shot">
+            <figcaption>
+              <span>Auradeck · Practice workspace</span>
+              <span className="preview-badge">A glimpse inside</span>
+            </figcaption>
+            <img
+              src="/images/workspace-dashboard.png"
+              width={1920}
+              height={1080}
+              loading="lazy"
+              decoding="async"
+              alt="Preview of the Auradeck practice management workspace"
+            />
+          </figure>
+          <div className="abn-heart-copy">
+            <p className="eyebrow">Where it begins · Practice Management</p>
+            <h2 id="heart-title">
+              You’re a therapist.
+              <br />
+              <em>Not an admin.</em>
+            </h2>
             <p>
-              When I started practising, I realised how much of being a therapist involved figuring
-              things out on your own.
+              One calm workspace to run an independent therapy practice in India. Auradeck takes care of the work
+              behind the work, so you can stay focused on the work that matters.
             </p>
-            <p>
-              I began speaking to other therapists, at different stages of their careers, and found
-              that many of us were asking the same questions. We were managing our practices across
-              multiple tools, looking for referrals in scattered WhatsApp groups and relying on
-              personal connections to find meaningful learning opportunities.
-            </p>
-            <p>I kept wondering what it would look like if someone brought all of this together.</p>
-            <p className="ab-letter-turn">That’s where Auradeck began.</p>
-            <p>
-              I wanted to build something I wish I had when I was starting out, and something I
-              would continue to find valuable ten years into my practice. A place where therapists
-              could manage their work, find their people and continue learning from professionals
-              across the world.
-            </p>
-            <p>
-              My hope is that, wherever you are in your journey as a therapist, you feel a little
-              less alone in figuring it all out.
-            </p>
-            <div className="abx-founder">
-              <span className="abx-monogram" aria-hidden="true">KA</span>
-              <span>
-                <strong>Khushi Agarwal</strong>
-                <span>Psychologist and founder</span>
-              </span>
+            <div className="button-row">
+              <Link to="/practice-management" className="pill pill-light">
+                {"Explore Practice Management "}
+                <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+              <a className="text-link" href="https://app.getauradeck.com/request-access">
+                {"Get early access "}
+                <ArrowRight aria-hidden="true" size={16} />
+              </a>
             </div>
           </div>
-          </div>
         </div>
       </section>
-      <section className="ab-pillars" aria-labelledby="parts-title">
-        <div className="page-width">
-          <p className="eyebrow">Auradeck today</p>
-          <h2 id="parts-title">
-            {"What we’re "}
-            <em>building.</em>
-          </h2>
-          <div className="ab-pillar-list abx-pillars">
-            <Link to="/practice-management" className="ab-pillar">
-              <span className="ab-pillar-number">01</span>
-              <img
-                src="/images/lovable/door-practice.webp"
-                width={736}
-                height={1104}
-                loading="lazy"
-                alt=""
-              />
-              <span className="ab-pillar-copy">
-                <span className="ab-pillar-badge">Where we started</span>
-                <h3>Practice Management</h3>
-                <p>For the operational side of practice: clients, notes, invoices.</p>
-                <span className="abx-pillar-link">Explore Practice</span>
-              </span>
-              <span className="ab-pillar-arrow" aria-hidden="true">
-                <ArrowRight aria-hidden="true" size={19} />
-              </span>
-            </Link>
-            <Link to="/house-of-therapists" className="ab-pillar">
-              <span className="ab-pillar-number">02</span>
-              <img
-                src="/images/lovable/door-community.webp"
-                width={640}
-                height={1136}
-                loading="lazy"
-                alt=""
-              />
-              <span className="ab-pillar-copy">
-                <h3>House of Therapists</h3>
-                <p>For community and referrals, among people who get the work.</p>
-                <span className="abx-pillar-link">Visit the Community</span>
-              </span>
-              <span className="ab-pillar-arrow" aria-hidden="true">
-                <ArrowRight aria-hidden="true" size={19} />
-              </span>
-            </Link>
-            <Link to="/clinical-supervision" className="ab-pillar">
-              <span className="ab-pillar-number">03</span>
-              <img
-                src="/images/lovable/door-learning.webp"
-                width={736}
-                height={1307}
-                loading="lazy"
-                alt=""
-              />
-              <span className="ab-pillar-copy">
-                <h3>Professional Development</h3>
-                <p>For supervision and training, when you are ready to grow.</p>
-                <span className="abx-pillar-link">See Learning</span>
-              </span>
-              <span className="ab-pillar-arrow" aria-hidden="true">
-                <ArrowRight aria-hidden="true" size={19} />
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
-      <section
-        className="invitation invitation-dusk invitation-flowers"
-        aria-labelledby="about-closing-title"
-      >
+
+      <section className="invitation abn-closing" aria-labelledby="about-closing-title">
         <img
-          src="/images/lovable/closing-flowers.jpg"
-          width={555}
-          height={1200}
+          src="/images/lovable/closing-run.webp"
+          width={736}
+          height={1104}
           loading="lazy"
-          alt="Softly blurred pink and white flowers among deep green leaves"
+          alt="A person in white running across windswept grass under a deep blue sky"
         />
         <div className="invitation-shade" />
         <div className="page-width invitation-content">
+          <p className="eyebrow">Building Auradeck with therapists</p>
           <h2 id="about-closing-title">
-            {"Tell us what would "}
+            {"Have an idea, frustration, or "}
             <br />
-            <em>make the work lighter.</em>
+            <em>feature you wish existed?</em>
           </h2>
-          <p>We’re building Auradeck with therapists, and we read every message.</p>
           <div className="button-row">
-            <ContactLink className="pill pill-light" topic="general">
-              {"Write to us "}
+            <ContactLink className="pill pill-light" topic="idea">
+              {"Talk to our team "}
               <ArrowRight aria-hidden="true" size={16} />
             </ContactLink>
             <a className="pill pill-glass" href="https://app.getauradeck.com/request-access">

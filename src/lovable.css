@@ -2273,3 +2273,74 @@ html:not([data-quiet="1"]) .auradeck-page.theme-learning { --page-base: #3B263A;
     radial-gradient(ellipse 55% 60% at 78% 40%, color-mix(in oklab, var(--brand-lilac) 14%, transparent), transparent 72%),
     #3B263A !important;
 }
+
+/* ======================================================================
+   About (rebuilt after the reference About page): centred hero over a wide arch photo, a two-column
+   "Why we exist", the three doors as a list of rows, "Where it begins" with the workspace, and a closing.
+   ====================================================================== */
+.abn { color: var(--brand-cream); }
+.abn h1, .abn h2 { font-family: var(--font-display); font-weight: 400; margin: 0; }
+.abn h1 em, .abn h2 em { font-style: italic; color: var(--brand-butter); }
+
+.abn-hero { padding: clamp(130px, 14vw, 170px) 0 clamp(40px, 5vw, 70px); text-align: center;
+  background: radial-gradient(ellipse 60% 45% at 50% 30%, color-mix(in oklab, var(--brand-lilac) 14%, transparent), transparent 75%), var(--page-base); }
+.abn-hero-copy { max-width: 900px; }
+.abn-hero h1 { font-size: clamp(54px, 7.2vw, 112px); line-height: 1; }
+.abn-lede { max-width: 34em; margin: 26px auto 0; font-family: var(--font-display); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; color: color-mix(in oklab, var(--brand-cream) 86%, transparent); }
+.abn-hero-arch { width: min(1200px, calc(100% - 2 * var(--gutter, 6vw))); margin: clamp(40px, 5vw, 64px) auto 0; aspect-ratio: 16 / 9; border-radius: 600px 600px 28px 28px; overflow: hidden; box-shadow: 0 40px 80px -30px rgb(25 12 35 / .6); }
+.abn-hero-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+
+.abn-why { padding: clamp(60px, 7vw, 110px) 0; }
+.abn-why-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.abn-why h2 { font-size: clamp(38px, 4.4vw, 66px); line-height: 1.06; margin-top: 16px; }
+.abn-why-copy p { margin: 0; font-size: 17px; line-height: 1.7; color: color-mix(in oklab, var(--brand-cream) 82%, transparent); }
+.abn-why-copy .abn-why-turn { margin-top: 22px; font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 2vw, 28px); line-height: 1.35; color: var(--brand-butter); }
+
+.abn-doors { padding: clamp(40px, 5vw, 80px) 0 clamp(70px, 8vw, 120px); }
+.abn-doors h2 { font-size: clamp(38px, 4.4vw, 66px); line-height: 1.05; margin: 14px 0 clamp(28px, 3.4vw, 48px); }
+.abn-door-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.abn-door { display: grid; grid-template-columns: 48px 96px minmax(0, 1fr) 48px; align-items: center; gap: clamp(16px, 2.4vw, 32px);
+  padding: 16px clamp(18px, 2.4vw, 32px); border-radius: 22px; color: var(--brand-cream); text-decoration: none;
+  background: color-mix(in oklab, var(--brand-cream) 6%, transparent); border: 1px solid color-mix(in oklab, var(--brand-cream) 14%, transparent);
+  transition: background .3s, border-color .3s, transform .3s; }
+.abn-door:hover, .abn-door:focus-visible { background: color-mix(in oklab, var(--brand-cream) 11%, transparent); border-color: color-mix(in oklab, var(--brand-cream) 30%, transparent); transform: translateY(-2px); }
+.abn-door:focus-visible { outline: 2px solid var(--brand-butter); outline-offset: 3px; }
+.abn-door-n { font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: .1em; color: color-mix(in oklab, var(--brand-cream) 60%, transparent); }
+.abn-door-img { width: 96px; height: 112px; border-radius: 48px 48px 10px 10px; overflow: hidden; }
+.abn-door-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.abn-door-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.abn-door-tag { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--brand-cream); color: var(--brand-wine); }
+.abn-door-title { font-family: var(--font-display); font-size: clamp(28px, 3vw, 44px); line-height: 1.05; }
+.abn-door-line { font-size: 15px; color: color-mix(in oklab, var(--brand-cream) 72%, transparent); }
+.abn-door-arrow { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--brand-cream) 30%, transparent); transition: background .3s, color .3s; }
+.abn-door:hover .abn-door-arrow { background: var(--brand-cream); color: var(--brand-wine); }
+
+.abn-heart { padding: clamp(60px, 7vw, 110px) 0; background: linear-gradient(180deg, var(--page-base), color-mix(in oklab, var(--page-base) 80%, var(--brand-lilac))); }
+.abn-heart-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.abn-heart-shot { margin: 0; border-radius: 16px; overflow: hidden; background: var(--brand-night); box-shadow: 0 40px 80px -30px rgb(25 12 35 / .7); }
+.abn-heart-shot figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; font-size: 13px; color: color-mix(in oklab, var(--brand-cream) 80%, transparent); }
+.abn-heart-shot img { width: 100%; height: auto; display: block; }
+.abn-heart h2 { font-size: clamp(40px, 4.6vw, 70px); line-height: 1.02; margin: 14px 0 20px; }
+.abn-heart-copy > p:not(.eyebrow) { margin: 0 0 28px; font-size: 17px; line-height: 1.7; color: color-mix(in oklab, var(--brand-cream) 84%, transparent); max-width: 32em; }
+.abn-heart .button-row { align-items: center; gap: 14px 24px; }
+
+.abn-closing .eyebrow { margin-bottom: 18px; }
+
+@media (width <= 860px) {
+  .abn-why-grid, .abn-heart-grid { grid-template-columns: 1fr; }
+  .abn-hero-arch { border-radius: 300px 300px 20px 20px; aspect-ratio: 4 / 3; }
+  .abn-door { grid-template-columns: 64px minmax(0, 1fr) 40px; gap: 14px; padding: 14px; }
+  .abn-door-n { display: none; }
+  .abn-door-img { width: 64px; height: 76px; }
+  .abn-door-arrow { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .abn-door { transition: none; } .abn-door:hover { transform: none; } }
+/* About: "Where it begins" stays on the page colour, and the closing photo fades in from it (no pale band). */
+.abn-heart { background: var(--page-base); }
+.abn-closing { overflow: hidden; min-height: clamp(540px, 68vh, 720px); align-items: center; padding: clamp(80px, 8vw, 110px) 0; }
+.abn-closing .invitation-shade {
+  background:
+    radial-gradient(ellipse 50% 45% at 50% 58%, rgb(25 12 35 / .5), transparent 78%),
+    linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 55%, transparent) 10%, transparent 24%, transparent 78%, color-mix(in oklab, var(--page-base) 70%, transparent) 92%, var(--page-base) 100%);
+}
+.abn-closing > img { animation: none !important; }
