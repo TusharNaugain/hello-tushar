@@ -65,30 +65,28 @@ export function LearningPage() {
                   Icon: User,
                   n: "01",
                   title: "Individual supervision",
-                  text: "One-to-one supervision focused on your cases, your development and the particular demands of your practice.",
                   rows: [
                     ["Format", "One to one"],
                     ["Where", "Online or in person"],
                     ["Rhythm", "Regular or as needed"],
                   ],
                   cta: "Ask about individual supervision",
-                  pos: "62% 30%", img: "/images/le-individual-supervision.jpg",
+                  pos: "50% 45%", img: "/images/le-individual-arch.jpg",
                 },
                 {
                   Icon: Users,
                   n: "02",
                   title: "Group supervision",
-                  text: "Small groups that learn from each other’s work, guided by a supervisor. We’ll share what’s open as it becomes available.",
                   rows: [
                     ["Format", "Small group"],
                     ["Learning", "Peer and supervisor led"],
                     ["Places", "Opening soon"],
                   ],
                   cta: "Ask about group supervision",
-                  pos: "50% 40%", img: "/images/le-group-supervision.webp",
+                  pos: "50% 55%", img: "/images/le-group-arch.jpg",
                 },
               ] as const
-            ).map(({ Icon, n, title, text, rows, cta, pos, img }) => (
+            ).map(({ Icon, n, title, rows, cta, pos, img }) => (
               <li key={title}>
                 <div className="lex-way-media" aria-hidden="true">
                   <img
@@ -105,7 +103,6 @@ export function LearningPage() {
                 </div>
                 <div className="lex-way-body">
                   <h3>{title}</h3>
-                  <p>{text}</p>
                   <dl>
                     {rows.map(([k, v]) => (
                       <div key={k}>
