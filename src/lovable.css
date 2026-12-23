@@ -2074,3 +2074,14 @@ figure.house-photo:hover img { transform: none; }
       linear-gradient(180deg, color-mix(in oklab, var(--brand-night) 40%, transparent) 0%, transparent 20%, transparent 78%, var(--home-base, #743c69) 100%);
   }
 }
+
+/* House of Therapists closing ("There's a chair with your name on it."): a sharp photo, no purple
+   wash over it. Only thin fades at the very top and bottom blend it into the page, and a soft dark
+   glow sits behind the words so they read on the photo, the same way the Learning closing does. */
+.theme-community .co-invite:not(.pm-invite) > img { filter: none !important; inset: 0; width: 100%; height: 100%; object-position: 50% 60%; }
+.theme-community .co-invite:not(.pm-invite) .co-invite-shade {
+  background:
+    radial-gradient(ellipse 52% 44% at 50% 50%, rgb(25 12 35 / .58) 0%, rgb(25 12 35 / .3) 55%, transparent 80%),
+    linear-gradient(180deg, var(--page-base) 0%, transparent 9%, transparent 90%, var(--page-base) 100%);
+}
+.theme-community .co-invite:not(.pm-invite) h2 { text-shadow: 0 2px 22px rgb(25 12 35 / .6); }
