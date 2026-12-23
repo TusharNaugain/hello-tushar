@@ -65,11 +65,6 @@ export function LearningPage() {
                   Icon: User,
                   n: "01",
                   title: "Individual supervision",
-                  rows: [
-                    ["Format", "One to one"],
-                    ["Where", "Online or in person"],
-                    ["Rhythm", "Regular or as needed"],
-                  ],
                   cta: "Ask about individual supervision",
                   pos: "50% 45%", img: "/images/le-individual-arch.jpg",
                 },
@@ -77,16 +72,11 @@ export function LearningPage() {
                   Icon: Users,
                   n: "02",
                   title: "Group supervision",
-                  rows: [
-                    ["Format", "Small group"],
-                    ["Learning", "Peer and supervisor led"],
-                    ["Places", "Opening soon"],
-                  ],
                   cta: "Ask about group supervision",
                   pos: "50% 55%", img: "/images/le-group-arch.jpg",
                 },
               ] as const
-            ).map(({ Icon, n, title, rows, cta, pos, img }) => (
+            ).map(({ Icon, n, title, cta, pos, img }) => (
               <li key={title}>
                 <div className="lex-way-media" aria-hidden="true">
                   <img
@@ -103,14 +93,6 @@ export function LearningPage() {
                 </div>
                 <div className="lex-way-body">
                   <h3>{title}</h3>
-                  <dl>
-                    {rows.map(([k, v]) => (
-                      <div key={k}>
-                        <dt>{k}</dt>
-                        <dd>{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
                   <ContactLink className="text-link" template={{ subject: title, body: title.startsWith("Group") ? CONTACT.group.body : CONTACT.individual.body }}>
                     {cta}
                     <ArrowRight aria-hidden="true" size={16} />

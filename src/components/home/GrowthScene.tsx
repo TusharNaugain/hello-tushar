@@ -64,9 +64,9 @@ export function GrowthScene() {
   return (
     <section ref={ref} className="relative h-[220vh] text-ink" aria-labelledby="grow">
       <div
-        className="sticky top-0 h-[100svh] overflow-hidden grain"
+        className="sticky top-0 h-[100svh] overflow-hidden"
         style={{
-          background: `linear-gradient(180deg, var(--linen) 0%, color-mix(in oklab, var(--grow, var(--sage)) ${35 + progress * 45}%, var(--linen)) 70%, var(--grow, var(--sage)) 100%)`,
+          background: `linear-gradient(180deg, var(--linen) 0%, color-mix(in oklab, var(--grow, var(--sage)) 60%, var(--linen)) 70%, var(--grow, var(--sage)) 100%)`,
         }}
       >
         <div
@@ -74,13 +74,17 @@ export function GrowthScene() {
           className="growth-bars absolute inset-x-0 bottom-0 flex h-full items-end justify-center gap-[1.5vw] px-[6vw]"
         >
           {Array.from({ length: 9 }, (_, i) => {
-            const h = 8 + i * 7 * Math.min(1, progress * 1.6);
+            // Each bar has its full height and grows with a GPU transform (scaleY), not by changing its height.
+            const full = 8 + i * 7;
+            const h = 8 + i * 7 * grown;
             return (
               <span
                 key={i}
-                className="block flex-1 transition-[height] duration-300"
+                className="block flex-1 will-change-transform"
                 style={{
-                  height: `${h}%`,
+                  height: `${full}%`,
+                  transform: `scaleY(${(h / full).toFixed(4)})`,
+                  transformOrigin: "50% 100%",
                   background: `linear-gradient(180deg, color-mix(in oklab, ${BAR_COLORS[i % BAR_COLORS.length]} 88%, transparent) 0%, color-mix(in oklab, ${BAR_COLORS[i % BAR_COLORS.length]} 35%, transparent) 100%)`,
                   borderTop: "2px solid color-mix(in oklab, var(--brand-cream) 70%, transparent)",
                   borderRadius: "10px 10px 0 0",
@@ -146,7 +150,7 @@ export function GrowthScene() {
                 key={it.n}
                 to="/clinical-supervision"
                 {...(it.hash ? { hash: it.hash } : {})}
-                className="group border-t border-ink/25 bg-[color:var(--brand-cream)]/[.07] p-3 backdrop-blur-md sm:p-5 transition hover:bg-[color:var(--brand-cream)]/[.14]"
+                className="group border-t border-ink/25 bg-[color:var(--brand-cream)]/[.1] p-3 sm:p-5 transition-colors hover:bg-[color:var(--brand-cream)]/[.16]"
                 style={{
                   transform: `translateY(${Math.max(0, 60 - progress * 140 + i * 20)}px)`,
                   opacity: Math.min(1, progress * 2.4 - i * 0.2),
