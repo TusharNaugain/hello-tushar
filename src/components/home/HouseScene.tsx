@@ -34,11 +34,7 @@ export function HouseScene() {
                 loading="lazy"
               />
             </figure>
-            <p className="house-photo-caption">
-              Practice can be solitary.
-              <br />
-              <em>Understood.</em>
-            </p>
+            <p className="house-photo-caption">Practice can be solitary.</p>
           </Reveal>
         </div>
       </div>
