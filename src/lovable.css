@@ -2051,3 +2051,7 @@ a.review-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
 /* Keep the "Visit the House" badge clear of the chair: bottom-left corner. */
 .house-photo:has(img[src*="house-chair-hill"]) .house-photo-badge { left: 26px; transform: none; }
 .house-photo:has(img[src*="house-chair-hill"]):hover .house-photo-badge { transform: translateY(-4px); }
+/* The photo is no longer a link: no pointer, no hover zoom, and no figure margin. */
+figure.house-photo { margin: 0 0 0 auto; cursor: default; }
+figure.house-photo:hover img { transform: none; }
+#cross-cultural, #supervision, #workshops { scroll-margin-top: 110px; }

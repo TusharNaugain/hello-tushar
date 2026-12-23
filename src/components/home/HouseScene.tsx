@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { MaskedLines, Reveal } from "@/components/site/Reveal";
 
 export function HouseScene() {
@@ -25,7 +25,7 @@ export function HouseScene() {
             </div>
           </div>
           <Reveal className="relative">
-            <Link to="/house-of-therapists" className="house-photo" aria-label="Visit House of Therapists">
+            <figure className="house-photo">
               <img
                 src="/images/house-chair-hill.webp"
                 width={1672}
@@ -33,10 +33,7 @@ export function HouseScene() {
                 alt="An empty armchair with a blanket and a stack of books on a grassy hillside under a blue sky"
                 loading="lazy"
               />
-              <span className="house-photo-badge">
-                Visit the House <ArrowUpRight aria-hidden="true" size={16} />
-              </span>
-            </Link>
+            </figure>
             <p className="house-photo-caption">
               Practice can be solitary.
               <br />

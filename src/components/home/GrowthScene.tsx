@@ -6,7 +6,7 @@ const items = [
   {
     n: "Clinical supervision",
     d: "Individual and group supervision opportunities, where available.",
-    hash: undefined,
+    hash: "supervision",
   },
   {
     n: "Workshops & training",
@@ -16,7 +16,7 @@ const items = [
   {
     n: "Cross-cultural learning",
     d: "Professional exchange across contexts, traditions and cultures.",
-    hash: "workshops",
+    hash: "cross-cultural",
   },
 ] as const;
 

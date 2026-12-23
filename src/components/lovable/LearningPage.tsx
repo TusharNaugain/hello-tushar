@@ -192,7 +192,7 @@ export function LearningPage() {
               </h2>
             </div>
             <div className="pm-intro">
-              <p className="lead">New perspectives, shared across cultures.</p>
+              <p className="lead" id="cross-cultural">New perspectives, shared across cultures.</p>
               <ul className="le-intro-points">
                 <li>Practical workshops and peer exchange across diverse cultural and clinical contexts.</li>
               </ul>
