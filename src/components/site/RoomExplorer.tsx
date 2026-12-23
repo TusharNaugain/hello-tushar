@@ -21,13 +21,16 @@ const clip: Record<Circle["shape"], string> = {
   tall: "inset(0 round 18px 18px 0 0)",
 };
 
+/** The Referral Circle and The Roundtable are not shown on the homepage (team review); they stay on the House page. */
+const HIDDEN_ON_HOME = new Set(["referral", "roundtable"]);
+
 /** Five rooms of the House: each one is a real link that opens that room on the House of Therapists page. */
 export function RoomExplorer() {
   const { ref, inView } = useInView<HTMLUListElement>(0.35);
   return (
     <div>
       <ul ref={ref} className={cn("hr-grid", inView && "is-lit")}>
-        {circles.map((r, i) => (
+        {circles.map((r, i) => ({ r, i })).filter(({ r }) => !HIDDEN_ON_HOME.has(r.id)).map(({ r, i }) => (
           <li key={r.id}>
             <Link
               to="/house-of-therapists"

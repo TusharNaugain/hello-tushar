@@ -1,64 +1,38 @@
-import { useState } from "react";
+import { CalendarDays, MapPin } from "lucide-react";
+import { ContactLink } from "@/components/site/ContactLink";
 
-/**
- * Professional Development workshops: three real photographs side by side. The open panel is
- * wider and shows its line; hover, focus or tap opens another. On phones they simply stack.
- * The width change is a CSS transition, turned off under prefers-reduced-motion.
- */
+/** Workshops, as an "on the calendar" list (one for now). Dates and facilitators are still being confirmed. */
 const WORKSHOPS = [
-  {
-    n: "01",
-    format: "Online",
-    title: "From your own room",
-    text: "Live, small groups. Bring your questions.",
-    img: "/images/wk-online-home.jpg",
-    alt: "A therapist at her kitchen table with a laptop and a notebook",
-    pos: "50% 62%",
-  },
-  {
-    n: "02",
-    format: "In person",
-    title: "In a room together",
-    text: "Small meet-ups in your city.",
-    img: "/images/house-gathering.webp",
-    alt: "Colleagues laughing together in a warm, book-lined room",
-    pos: "40% 50%",
-  },
-  {
-    n: "03",
-    format: "Series",
-    title: "Over a few weeks",
-    text: "One theme, the same faces each week.",
-    img: "/images/le-group-supervision.webp",
-    alt: "A small group sitting in a circle in a sunlit living room",
-    pos: "50% 50%",
-  },
-] as const;
+  { title: "Workshop title", lead: "Led by — facilitator name", where: "Online" },
+];
 
+/** Workshops on the Professional Development page: one row per workshop with an arch date badge. */
 export function WorkshopCards() {
-  const [open, setOpen] = useState(0);
   return (
-    <ul className="wk-panels">
+    <ul className="wkl-list">
       {WORKSHOPS.map((w, i) => (
-        <li
-          key={w.n}
-          className={`wk-panel${open === i ? " is-open" : ""}`}
-          onMouseEnter={() => setOpen(i)}
-          onFocus={() => setOpen(i)}
-          onClick={() => setOpen(i)}
-          tabIndex={0}
-          aria-expanded={open === i}
-        >
-          <img src={w.img} alt={w.alt} loading="lazy" decoding="async" style={{ objectPosition: w.pos }} />
-          <div className="wk-panel-shade" aria-hidden="true" />
-          <div className="wk-panel-copy">
-            <p className="wk-panel-format">
-              <span>{w.n}</span>
-              {w.format}
-            </p>
+        <li className="wkl-row" key={i}>
+          <p className="wkl-date">
+            <strong>TBA</strong>
+            <span>Date</span>
+          </p>
+          <div className="wkl-copy">
             <h3>{w.title}</h3>
-            <p className="wk-panel-text">{w.text}</p>
+            <p>{w.lead}</p>
           </div>
+          <ul className="wkl-meta">
+            <li>
+              <MapPin aria-hidden="true" size={15} />
+              {w.where}
+            </li>
+            <li>
+              <CalendarDays aria-hidden="true" size={15} />
+              Duration and fee to be announced
+            </li>
+          </ul>
+          <ContactLink className="pill wkl-pill" topic="workshop">
+            Register interest
+          </ContactLink>
         </li>
       ))}
     </ul>

@@ -2646,3 +2646,255 @@ html body .abn-founder strong { font-size: 17px !important; font-weight: 600; }
   .pm-hero > .page-width, .co-hero > .page-width, .le-hero > .page-width { width: 100%; }
   .home-hero-photo { flex: 1 0 auto; min-height: 0; }
 }
+
+/* Professional Development workshops: the "on the calendar" list from the earlier Learning design.
+   Heading on the left, intro on the right, then one row per workshop: arch date badge, title and
+   facilitator, where and when, and a Register interest button. */
+.le-workshops .wkl-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: end; }
+.le-workshops .wkl-head h2 { margin: 14px 0 0; }
+.le-workshops .wkl-intro p { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.55; color: color-mix(in oklab, currentColor 78%, transparent); max-width: 34em; }
+.le-workshops .wkl-intro .wkl-lead { margin-bottom: 10px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; font-weight: 500; color: currentColor; }
+.wkl-list { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; gap: 14px; }
+.wkl-row {
+  display: grid; grid-template-columns: 96px minmax(0, 1.2fr) minmax(0, 1fr) auto; align-items: center;
+  gap: clamp(18px, 2.6vw, 34px); padding: 20px 28px 20px 20px; border-radius: 24px;
+  background: color-mix(in oklab, var(--rosewall, #F7F1E8) 72%, transparent);
+  border: 1px solid color-mix(in oklab, var(--brand-wine) 16%, transparent);
+  transition: background-color .3s ease, transform .3s ease;
+}
+.wkl-row:hover { background: var(--rosewall, #F7F1E8); }
+.wkl-date {
+  margin: 0; width: 96px; height: 112px; border-radius: 48px 48px 14px 14px;
+  background: var(--brand-wine); color: var(--rosewall, #F7F1E8);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.wkl-date strong { font-family: var(--font-serif); font-size: 32px; font-weight: 400; line-height: 1; }
+.wkl-date span { margin-top: 6px; font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+.wkl-copy h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; }
+.wkl-copy p { margin: 6px 0 0; font-family: var(--font-sans); font-size: 15px; color: color-mix(in oklab, currentColor 72%, transparent); }
+.wkl-meta { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-family: var(--font-sans); font-size: 14.5px; color: color-mix(in oklab, currentColor 82%, transparent); }
+.wkl-meta li { display: flex; align-items: center; gap: 9px; }
+.wkl-meta svg { flex-shrink: 0; color: var(--brand-wine); }
+.le-workshops .wkl-pill {
+  background: transparent; color: var(--brand-wine); border: 1px solid color-mix(in oklab, var(--brand-wine) 45%, transparent);
+  box-shadow: none !important; white-space: nowrap; min-height: 44px; padding: 0 22px; font-size: 14px;
+}
+.le-workshops .wkl-pill:hover { background: var(--brand-wine); color: var(--rosewall, #F7F1E8); }
+@media (width <= 1100px) {
+  .wkl-row { grid-template-columns: 96px minmax(0, 1fr) auto; }
+  .wkl-meta { grid-area: 2 / 2 / auto / -1; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .wkl-row .wkl-pill { grid-area: 1 / 3; }
+}
+@media (width <= 700px) {
+  .le-workshops .wkl-head { grid-template-columns: 1fr; gap: 16px; }
+  .wkl-row { grid-template-columns: 72px minmax(0, 1fr); gap: 16px 18px; padding: 18px; }
+  .wkl-date { width: 72px; height: 86px; border-radius: 36px 36px 14px 14px; }
+  .wkl-date strong { font-size: 24px; }
+  .wkl-meta, .wkl-row .wkl-pill { grid-area: auto / 1 / auto / -1; }
+  .wkl-row .wkl-pill { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { .wkl-row { transition: none; } }
+
+/* Homepage House section: the paragraph about the House sits under "Practice can be solitary."
+   below the photo (team review: "Entire text will be with practice can be solitary"). */
+.house-scene .house-lede.house-lede-under { max-width: 640px; margin: 12px 0 0 auto; text-align: center; }
+@media (width < 1024px) { .house-scene .house-lede.house-lede-under { margin-inline: auto; } }
+
+/* Homepage reviews as small frosted-glass cards (Prerna: "boxes too big", "explore glass morphism",
+   "to hold one sentence"). No speech-bubble tail or puffy peach finish; the quote is one line of
+   cream text on a soft translucent panel, with a compact name row. */
+.home-reviews .reviews-track { gap: 18px !important; padding: 6px 4px 12px !important; align-items: stretch; }
+.home-reviews .review-card { flex-basis: calc((100% - 36px) / 3) !important; }
+.home-reviews .review-card .review-bubble {
+  padding: 22px 24px 20px; gap: 16px; border-radius: 22px; text-align: left; color: var(--brand-cream);
+  background: linear-gradient(150deg, rgb(255 255 255 / .16), rgb(255 255 255 / .06));
+  border: 1px solid rgb(255 255 255 / .22);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 18px 40px -18px rgb(25 12 35 / .55), inset 0 1px 0 rgb(255 255 255 / .25);
+}
+.home-reviews .review-card .review-bubble::after { content: none; }
+.home-reviews .review-card:hover .review-bubble { transform: translateY(-3px); }
+.home-reviews .review-quote-close { display: none; }
+.home-reviews .review-quote-open { height: 26px; margin: 0; font-size: 56px; color: var(--brand-butter); text-shadow: none; }
+.home-reviews .review-card .review-bubble blockquote { display: block; padding: 0; }
+.home-reviews .review-card .review-bubble blockquote p {
+  font-family: var(--font-serif); font-weight: 400; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3;
+  color: var(--brand-cream); text-wrap: balance;
+}
+.home-reviews .review-card .review-bubble figcaption { justify-content: flex-start; gap: 10px; margin-top: 0; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .16); }
+.home-reviews .review-card .review-bubble .review-avatar { width: 34px; height: 34px; font-size: 15px; box-shadow: none; }
+.home-reviews .review-card .review-bubble .review-name { font-size: 15px; color: var(--brand-cream); }
+.home-reviews .review-card .review-bubble .review-meta { font-size: 12.5px; color: color-mix(in oklab, var(--brand-cream) 70%, transparent); }
+.home-reviews .review-in svg { width: 18px; height: 18px; }
+@media (max-width: 1024px) { .home-reviews .review-card { flex-basis: calc((100% - 18px) / 2) !important; } }
+@media (width <= 640px) {
+  .home-reviews .reviews-track { gap: 12px !important; padding: 0 !important; }
+  .home-reviews .review-card { flex-basis: auto !important; }
+  .home-reviews .review-card .review-bubble { padding: 18px 20px 16px; border-radius: 20px; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .home-reviews .review-card:hover .review-bubble { transform: none; } }
+
+/* Lilac on the wine sections was too faint to read (Prerna: "the purple is not readable").
+   Headline accents and small labels on the homepage's wine sections use a pale lilac instead. */
+.theme-home .pathways-section .section-heading :is(h2 em, .eyebrow) {
+  color: #E7DAFF !important; -webkit-text-fill-color: currentColor;
+}
+
+/* Phones: the homepage hero is one clear screen, the same idea as desktop. The armchair photo fills
+   the whole screen, the words sit straight and centred in the sky at the top, and the chair shows
+   in the grass below. A soft dark wash at the top keeps the words readable. */
+@media (width <= 800px) {
+  .home-hero { min-height: 100svh; padding: 104px 0 0 !important; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+  .home-hero .home-hero-photo,
+  .home-hero-photo[src*="hero-armchair-hill"] {
+    position: absolute !important; inset: 0; order: 0; width: 100%; height: 100% !important; margin: 0; aspect-ratio: auto;
+    object-fit: cover; object-position: 74% 100% !important;
+  }
+  .home-hero .home-hero-shade,
+  .home-hero:has(.home-hero-photo[src*="hero-armchair-hill"]) .home-hero-shade {
+    inset: 0 !important; top: 0 !important; height: 100% !important;
+    background: linear-gradient(180deg, rgb(25 12 35 / .62) 0%, rgb(25 12 35 / .42) 38%, rgb(25 12 35 / .08) 62%, transparent 80%) !important;
+  }
+  .home-hero-inner { order: 0; }
+  .home-hero .button-row { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px; }
+}
+.home-reviews .review-card .review-bubble blockquote, .home-reviews .review-card .review-bubble blockquote p { text-align: left; place-items: start; }
+/* Phones: "behind the work." is a crisp pale lilac with no glow (the cream glow around dark plum
+   blurred into a smudge on dark screens). */
+@media (width <= 800px) {
+  .home-hero h1 em { color: #E7DAFF !important; -webkit-text-fill-color: #E7DAFF !important; -webkit-text-stroke: 0 !important; text-shadow: 0 1px 2px rgb(25 12 35 / .35) !important; }
+}
+
+/* House rooms: each room card says who it is for, and the details panel clears the fixed header
+   when a tap on a phone scrolls down to it. */
+.co-house-room-for { display: block; margin-top: 10px; font-family: var(--font-sans); font-size: 13.5px; line-height: 1.45; opacity: .82; text-align: left; }
+.co-house-room-for strong { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; margin-right: 4px; }
+#co-room-detail { scroll-margin-top: 120px; }
+
+/* Phones: "Data privacy is taken care of!" proof points were a fan of overlapping papers with words
+   cut off. On small screens they become a tidy 2 x 2 grid of cards above the Clinical notes folder,
+   with nothing rotated or hidden. */
+@media (width <= 700px) {
+  .pmx-folder-wrap { padding-top: 28px !important; }
+  .pmx-folder { width: 100%; aspect-ratio: auto; perspective: none; display: grid; gap: 12px; }
+  .pmx-folder-back { display: none; }
+  .pmx-folder-papers { position: static; inset: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pmx-folder-papers li,
+  .pmx-folder[data-open] .pmx-folder-papers li,
+  .pmx-folder:not([data-open]) .pmx-folder-papers li:not(:first-child) {
+    position: static; width: auto; left: auto; top: auto; bottom: auto; transform: none !important; opacity: 1 !important;
+    padding: 16px 16px 14px; min-height: 0; transition: none;
+  }
+  .pmx-folder-papers strong { font-size: 22px; }
+  .pmx-folder-papers span { font-size: 12.5px; }
+  .pmx-folder-front, .pmx-folder[data-open] .pmx-folder-front { position: relative; inset: auto; transform: none; min-height: 120px; }
+}
+
+
+/* Mobile menu on the light (beige) pages: the current page shows in wine instead of a faint lilac. */
+.auradeck-scope.theme-practice #mobile-menu .mobile-link.active { color: var(--brand-wine) !important; }
+
+/* "Take what you learn back to your practice." was hard to read over the bright clouds: the photo is
+   dimmed behind the words and the italic line uses a paler lilac. */
+.le-invite > img { filter: brightness(.6) saturate(.9); }
+.le-invite h2 em { color: #E7DAFF !important; -webkit-text-fill-color: currentColor; }
+.le-invite .closing-note { color: var(--rosewall, #F7F1E8) !important; }
+.le-invite .co-invite-shade { background: radial-gradient(ellipse 75% 55% at 50% 45%, rgb(25 12 35 / .55), rgb(25 12 35 / .25) 70%, transparent 100%) !important; opacity: 1 !important; }
+
+/* Privacy papers (tablet and desktop): each card is partly covered on its right by the next card in
+   the fan, so the words stay inside the part that shows and wrap ("Your own / key") instead of
+   running under the next card. */
+@media (width > 700px) {
+  .pmx-folder-papers strong, .pmx-folder-papers span { max-width: 60%; overflow-wrap: break-word; }
+  .pmx-folder-papers li:last-child strong, .pmx-folder-papers li:last-child span { max-width: none; }
+  .pmx-folder-papers strong { font-size: clamp(20px, 1.8vw, 26px); }
+}
+
+/* Practice hero "Free during early access": no longer a tilted cream ticket hanging off the arch
+   (it looked odd). A small, straight frosted-glass pill sits inside the photo's lower-left corner. */
+.pm-hero .pm-free-tag {
+  left: 18px !important; right: auto; bottom: 18px !important; transform: none !important; rotate: none;
+  display: inline-flex; align-items: baseline; gap: 8px; flex-direction: row;
+  padding: 9px 16px 10px !important; border-radius: 999px;
+  background: rgb(35 22 34 / .42) !important; color: #FBF6EE !important;
+  border: 1px solid rgb(255 255 255 / .28);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: 0 10px 24px -12px rgb(25 12 35 / .6) !important;
+  font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+}
+.pm-hero .pm-free-tag .pm-free-tag-big { font-size: 20px !important; color: #FBF6EE; }
+@keyframes pm-free-pill-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) { .pm-hero .pm-free-tag { animation: pm-free-pill-in .6s ease-out 1s both !important; } }
+@media (prefers-reduced-motion: reduce) { .pm-hero .pm-free-tag { animation: none !important; } }
+@media (max-width: 800px) { .pm-hero .pm-free-tag { left: 12px !important; bottom: 12px !important; padding: 8px 13px 9px !important; font-size: 10.5px; } .pm-hero .pm-free-tag .pm-free-tag-big { font-size: 18px !important; } }
+
+/* Homepage rooms: three rooms now (The Referral Circle and The Roundtable are not shown here), so
+   they sit as an even row of three in the middle, a little larger, instead of a five-column grid
+   with gaps. Phones: three slim doors side by side would be too small, so each room becomes one
+   row with its door on the left and the words on the right. */
+.theme-home .hr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: clamp(18px, 2.4vw, 36px); max-width: 1040px; margin-inline: auto; }
+.theme-home .hr-grid .hr-shape { aspect-ratio: 5 / 6; }
+.theme-home .hr-grid .hr-name { font-size: clamp(24px, 2.2vw, 30px); }
+@media (width <= 640px) {
+  .theme-home .hr-grid { grid-template-columns: 1fr !important; gap: 14px; max-width: none; }
+  .theme-home .hr-grid .hr-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 18px; row-gap: 6px; align-items: start; padding: 12px; }
+  .theme-home .hr-grid .hr-shape { grid-row: 1 / span 3; aspect-ratio: 4 / 5; }
+  .theme-home .hr-grid .hr-name { font-size: 22px; margin-top: 4px; }
+  .theme-home .hr-grid .hr-short { font-size: 14.5px; }
+  .theme-home .hr-grid .hr-enter { font-size: 13.5px; align-self: end; }
+}
+
+/* About closing ("Have an idea, frustration, or feature you wish existed?") runs edge to edge of the
+   page: no side margins, rounded corners or gap under it. */
+.abn-closing { width: 100% !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.auradeck-page.abn { padding-bottom: 0 !important; }
+
+/* Join the House of Therapists form: the same calm, single-column layout as the beta request form
+   (rounded soft inputs, labels above, one clear button), on the House page's beige. */
+.hf-page { min-height: 100vh; }
+.hf-wrap { max-width: 640px; margin: 0 auto; padding: clamp(120px, 14vh, 160px) 22px clamp(64px, 8vw, 110px); color: var(--brand-ink); }
+.hf-wrap .eyebrow { color: var(--brand-wine); }
+.hf-wrap h1 { margin: 14px 0 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(38px, 5vw, 56px); line-height: 1.05; }
+.hf-intro { margin: 16px 0 0; font-family: var(--font-sans); font-size: 16.5px; line-height: 1.6; color: color-mix(in oklab, var(--brand-ink) 78%, transparent); }
+.hf-form { margin-top: 34px; display: grid; gap: 26px; font-family: var(--font-sans); }
+.hf-note { margin: 0; padding: 12px 16px; border-radius: 14px; font-size: 14.5px; font-weight: 600; color: var(--brand-wine); background: color-mix(in oklab, var(--brand-wine) 9%, transparent); }
+.hf-field { display: grid; gap: 8px; scroll-margin-top: 120px; }
+.hf-label { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.hf-label span { color: var(--brand-wine); }
+.hf-help { margin: -4px 0 0; font-size: 13.5px; line-height: 1.45; color: color-mix(in oklab, var(--brand-ink) 62%, transparent); }
+.hf-input {
+  width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 18px; border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--brand-ink) 14%, transparent);
+  background: color-mix(in oklab, var(--rosewall, #F7F1E8) 80%, white); color: var(--brand-ink);
+  font: inherit; font-size: 16px; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.hf-input:focus { border-color: var(--brand-wine); box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand-wine) 18%, transparent); }
+.hf-short { max-width: 160px; }
+.hf-other { margin-top: 4px; }
+.hf-choices { display: grid; gap: 8px; }
+.hf-choice {
+  display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: 14px; cursor: pointer;
+  border: 1px solid color-mix(in oklab, var(--brand-ink) 12%, transparent);
+  background: color-mix(in oklab, var(--rosewall, #F7F1E8) 70%, white);
+  font-size: 15px; line-height: 1.4; transition: border-color .2s, background-color .2s;
+}
+.hf-choice:hover { border-color: color-mix(in oklab, var(--brand-wine) 40%, transparent); }
+.hf-choice:has(input:checked) { border-color: var(--brand-wine); background: color-mix(in oklab, var(--brand-wine) 8%, white); }
+.hf-choice input { margin: 2px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--brand-wine); }
+.hf-choice:has(input:focus-visible) { outline: 2px solid var(--brand-wine); outline-offset: 2px; }
+.hf-error { margin: 0; font-size: 13.5px; font-weight: 600; color: #A23B3B; }
+.hf-room { margin: 0; padding: 22px 20px; border-radius: 22px; border: 1px solid color-mix(in oklab, var(--brand-wine) 22%, transparent); display: grid; gap: 20px; }
+.hf-room legend { padding: 0 8px; font-family: var(--font-serif); font-size: 26px; color: var(--brand-wine); }
+.hf-room-note { margin: -12px 0 0; font-size: 13px; color: color-mix(in oklab, var(--brand-ink) 60%, transparent); }
+.hf-submit {
+  justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px;
+  border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 600;
+  background: var(--brand-wine); color: var(--rosewall, #F7F1E8); transition: transform .2s, opacity .2s;
+}
+.hf-submit:hover { transform: translateY(-1px); }
+.hf-submit:disabled { opacity: .6; cursor: default; }
+.hf-done { margin-top: 34px; padding: 28px; border-radius: 22px; background: color-mix(in oklab, var(--brand-wine) 8%, white); font-family: var(--font-sans); }
+.hf-done h2 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 40px; color: var(--brand-wine); }
+.hf-done p { margin: 10px 0 0; font-size: 16px; line-height: 1.55; }
+.hf-done .hf-proto { font-size: 13.5px; opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .hf-submit, .hf-input, .hf-choice { transition: none; } .hf-submit:hover { transform: none; } }

@@ -1,11 +1,10 @@
 // Markup ported from the Lovable preview of this project.
+import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, MousePointerClick } from "lucide-react";
 import { HouseRooms } from "./HouseRooms";
 import { ContactLink } from "@/components/site/ContactLink";
 
-// Google Form for "Join House of Therapists" (Form Pack, form 01).
-const JOIN_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSeOeR-3nbjgkiH6PUAYZkOiMBWqI_W07J5GbPKWZhQccWmZ9w/viewform";
+// "Join House of Therapists" opens the site's own application form.
 
 export function CommunityPage() {
   return (
@@ -24,10 +23,10 @@ export function CommunityPage() {
               learning and belonging.
             </p>
             <div className="button-row hero-actions">
-              <a className="pill pill-light" href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer">
+              <Link className="pill pill-light" to="/house-of-therapists/join">
                 {"Join House of Therapists "}
                 <ArrowRight aria-hidden="true" size={16} />
-              </a>
+              </Link>
               <a className="text-link" href="#rooms">
                 {"Explore the five rooms "}
                 <ArrowDown aria-hidden="true" size={16} />
@@ -88,10 +87,10 @@ export function CommunityPage() {
             <em>with your name on it.</em>
           </h2>
           <div className="button-row">
-            <a className="pill pill-light" href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer">
+            <Link className="pill pill-light" to="/house-of-therapists/join">
               {"Join House of Therapists "}
               <ArrowRight aria-hidden="true" size={16} />
-            </a>
+            </Link>
             <ContactLink className="pill pill-glass" topic="community">
               Write to us
             </ContactLink>

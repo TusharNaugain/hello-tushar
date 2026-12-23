@@ -161,12 +161,17 @@ export function LearningPage() {
       </section>
       <section id="workshops" className="le-workshops" aria-labelledby="workshops-title">
         <div className="page-width">
-          <div className="wk-head">
-            <p className="eyebrow">Workshops</p>
-            <h2 id="workshops-title">
-              Learning <em>beyond textbooks.</em>
-            </h2>
-            <p className="wk-sub" id="cross-cultural">Practical workshops across cultures and clinical contexts.</p>
+          <div className="wkl-head">
+            <div>
+              <p className="eyebrow">Workshops</p>
+              <h2 id="workshops-title">
+                Learning <em>beyond textbooks.</em>
+              </h2>
+            </div>
+            <div className="wkl-intro">
+              <p className="wkl-lead" id="cross-cultural">Practical workshops across cultures and clinical contexts.</p>
+              <p>Dates are being confirmed. Register your interest and you&rsquo;ll hear first when places open.</p>
+            </div>
           </div>
           <WorkshopCards />
           <div className="wk-cta">

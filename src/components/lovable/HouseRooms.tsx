@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import {
   Armchair,
   ArrowRight,
@@ -8,9 +9,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-// Google Form for "Join House of Therapists" (Form Pack, form 01).
-const JOIN_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSeOeR-3nbjgkiH6PUAYZkOiMBWqI_W07J5GbPKWZhQccWmZ9w/viewform";
+// "Join House of Therapists" opens the site's own application form.
 
 const rooms = [
   {
@@ -19,7 +18,7 @@ const rooms = [
     icon: Handshake,
     offers:
       "A trusted space to refer clients to colleagues whose approach, availability and specialisms fit.",
-    forWho: "Therapists who want the right client to reach the right practitioner.",
+    forWho: "Practising therapists who need to refer a client or can receive referrals within their scope.",
     join: "Join House of Therapists, share your areas of practice and start receiving and making referrals.",
   },
   {
@@ -27,7 +26,7 @@ const rooms = [
     short: "Cases, ethics and practice, held in confidence.",
     icon: MessagesSquare,
     offers: "Peer conversations on cases, ethics and practice, held with care and confidentiality.",
-    forWho: "Practitioners who value thinking alongside peers.",
+    forWho: "Therapists who want to reflect on clinical work with peers across therapeutic orientations.",
     join: "Members can join scheduled roundtables or propose a theme.",
   },
   {
@@ -35,7 +34,7 @@ const rooms = [
     short: "Talks, gatherings and time together.",
     icon: CalendarDays,
     offers: "Gatherings, talks and community events, online and in person.",
-    forWho: "Anyone in the House who wants to meet, learn and connect.",
+    forWho: "Therapists and trainees looking for professional learning, and colleagues who organise it.",
     join: "Events are announced to members first; RSVP from your invitation.",
   },
   {
@@ -43,7 +42,7 @@ const rooms = [
     short: "Support for the first years of practice.",
     icon: Sprout,
     offers: "Guidance, community and practical support for the first years of practice.",
-    forWho: "Trainees and newly qualified therapists.",
+    forWho: "Trainees, recent graduates and therapists in the first few years of practice.",
     join: "Select ‘Early career’ when you join the House.",
   },
   {
@@ -51,7 +50,7 @@ const rooms = [
     short: "Rest, reflection and exchange.",
     icon: Armchair,
     offers: "A quieter room for experienced practitioners to rest, reflect and exchange.",
-    forWho: "Established therapists and private practice owners.",
+    forWho: "Experienced therapists, supervisors and practice leads who want to stay connected with peers.",
     join: "Open to members with established practices.",
   },
 ];
@@ -69,6 +68,19 @@ export function HouseRooms() {
   }, []);
   const Icon = room.icon;
 
+  // When the room details sit below the rooms (phones and tablets), tapping a room also takes you
+  // down to its details, so the tap visibly does something.
+  const open = (i: number) => {
+    setActive(i);
+    const detail = document.getElementById("co-room-detail");
+    const house = document.querySelector(".co-house");
+    if (!detail || !house) return;
+    const stacked = detail.getBoundingClientRect().top >= house.getBoundingClientRect().bottom - 4;
+    if (!stacked) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => detail.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }));
+  };
+
   return (
     <div className="co-house-layout" id="co-house">
       <div className="co-house" aria-label="Explore the five rooms of House of Therapists">
@@ -84,7 +96,7 @@ export function HouseRooms() {
                 aria-pressed={i === active}
                 aria-controls="co-room-detail"
                 aria-label={`Explore ${r.name}`}
-                onClick={() => setActive(i)}
+                onClick={() => open(i)}
               >
                 <span className="co-house-room-top">
                   <span>Room 0{i + 1}</span>
@@ -92,6 +104,9 @@ export function HouseRooms() {
                 </span>
                 <span className="co-house-room-name">{r.name}</span>
                 <span className="co-house-room-short">{r.short}</span>
+                <span className="co-house-room-for">
+                  <strong>For</strong> {r.forWho}
+                </span>
                 <span className="co-house-room-enter">
                   {i === active ? "You’re here" : `Step inside: ${r.name}`}
                   <ArrowRight aria-hidden="true" size={16} />
@@ -119,9 +134,9 @@ export function HouseRooms() {
             <dd>{room.join}</dd>
           </div>
         </dl>
-        <a className="pill pill-light" href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer">
+        <Link className="pill pill-light" to="/house-of-therapists/join">
           Join the House <ArrowRight aria-hidden="true" size={18} />
-        </a>
+        </Link>
       </aside>
     </div>
   );
