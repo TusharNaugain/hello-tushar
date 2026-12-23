@@ -2376,3 +2376,21 @@ html:not([data-quiet="1"]) .auradeck-page.theme-about { --page-base: #3B263A; ba
         var(--home-base, #743c69) 100%);
   }
 }
+
+/* Closing photo (homepage and About) as a framed card on the page colour: no fade from the wine into
+   the photo's dark sky, so no muddy band. The words sit on a soft dark glow inside the card. */
+.theme-home .invitation, .abn-closing {
+  width: min(1320px, calc(100% - 2 * var(--gutter, 6vw)));
+  margin: clamp(24px, 3vw, 40px) auto clamp(56px, 6vw, 90px);
+  border-radius: 32px; overflow: hidden; isolation: isolate;
+  min-height: clamp(460px, 56vh, 620px);
+  box-shadow: 0 40px 80px -36px rgb(25 12 35 / .6);
+}
+.theme-home .invitation::after { display: none; }
+.theme-home .invitation .invitation-shade, .abn-closing .invitation-shade {
+  background: radial-gradient(ellipse 58% 50% at 50% 55%, rgb(25 12 35 / .55), rgb(25 12 35 / .15) 70%, rgb(25 12 35 / .25) 100%) !important;
+}
+@media (width <= 700px) { .theme-home .invitation, .abn-closing { border-radius: 22px; min-height: 480px; } }
+/* Keep the gap under the closing card inside the page (a margin here leaked the body's beige). */
+.theme-home .invitation, .abn-closing { margin-bottom: 0; }
+.auradeck-page.theme-home, .auradeck-page.abn { padding-bottom: clamp(56px, 6vw, 90px); }
