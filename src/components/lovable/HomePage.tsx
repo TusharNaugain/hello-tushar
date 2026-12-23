@@ -8,7 +8,6 @@ import { HouseScene } from "@/components/home/HouseScene";
 import { Session } from "@/components/home/Session";
 import { Casement } from "./Casement";
 import { DoorLink } from "./DoorLink";
-import { HomeRooms } from "./HomeExtras";
 import { Reviews } from "./Reviews";
 import { DEMO_URL } from "@/lib/links";
 import { NewsletterBlock } from "@/components/site/NewsletterBlock";
@@ -162,7 +161,6 @@ export function HomePage() {
       <div className="home-scene">
         <HouseScene />
       </div>
-      <HomeRooms />
       <div className="home-scene">
         <GrowthScene />
       </div>

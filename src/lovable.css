@@ -2898,3 +2898,6 @@ html body .abn-founder strong { font-size: 17px !important; font-weight: 600; }
 .hf-done p { margin: 10px 0 0; font-size: 16px; line-height: 1.55; }
 .hf-done .hf-proto { font-size: 13.5px; opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .hf-submit, .hf-input, .hf-choice { transition: none; } .hf-submit:hover { transform: none; } }
+/* "Free" in the Practice pill reads as plain text, the same as "during early access". */
+.pm-hero .pm-free-tag .pm-free-tag-big { font-family: var(--font-sans) !important; font-style: normal !important; font-size: inherit !important; font-weight: inherit; letter-spacing: inherit; text-transform: inherit; line-height: inherit; }
+.pm-hero .pm-free-tag { align-items: center; gap: 6px; }
