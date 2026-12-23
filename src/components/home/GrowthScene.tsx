@@ -66,7 +66,8 @@ export function GrowthScene() {
       <div
         className="sticky top-0 h-[100svh] overflow-hidden"
         style={{
-          background: `linear-gradient(180deg, var(--linen) 0%, color-mix(in oklab, var(--grow, var(--sage)) 60%, var(--linen)) 70%, var(--grow, var(--sage)) 100%)`,
+          // Starts and ends on the page colour, so there is no line where the next section begins.
+          background: `linear-gradient(180deg, var(--linen) 0%, color-mix(in oklab, var(--grow, var(--sage)) 45%, var(--linen)) 55%, var(--linen) 100%)`,
         }}
       >
         <div

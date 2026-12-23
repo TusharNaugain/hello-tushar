@@ -2454,3 +2454,24 @@ html .auradeck-page.page-beige, html:not([data-quiet="1"]) .auradeck-page.page-b
 .page-beige .le-supervisor-invite h3 em { color: #E2D3FB !important; -webkit-text-fill-color: #E2D3FB !important; }
 .page-beige .le-supervisor-invite .pill-light { background: #F7F1E8; color: var(--brand-wine); }
 .page-beige .le-supervisor-invite { background: var(--brand-wine) !important; }
+
+/* House of Therapists hero: text starts near the top (no blank band above), and the arch photo never
+   grows taller than the screen, so nothing is cut off on shorter laptops. */
+.page-beige .co-hero { padding-top: clamp(96px, 9vw, 118px); padding-bottom: clamp(24px, 3vw, 40px); }
+.page-beige .co-hero-grid { align-items: start; }
+.page-beige .co-hero .chapter-hero-visual { max-height: calc(100svh - 150px); width: auto; max-width: min(100%, 420px); aspect-ratio: 4 / 5; }
+/* Rooms: the intro sits right under the hero, not after a tall gap. */
+.page-beige .co-rooms { padding-top: clamp(28px, 3vw, 44px); }
+.page-beige .co-rooms .section-heading { align-items: start; }
+/* "Click a room to step inside": cream text on the wine pill. */
+.page-beige .room-tap-hint { background: var(--brand-wine); color: #F7F1E8; }
+.page-beige .room-tap-icon { background: #F7F1E8; color: var(--brand-wine); }
+.page-beige .room-tap-icon::after { border-color: #F7F1E8; }
+
+/* All page heroes: start just under the header (no blank band), text aligned to the top, and the
+   hero photo no taller than the screen. */
+.pm-hero, .le-hero { padding-top: clamp(96px, 9vw, 120px) !important; padding-bottom: clamp(32px, 4vw, 56px) !important; }
+.pm-hero-grid, .le-hero-grid { align-items: start !important; }
+.pm-hero .pm-scene, .le-hero .chapter-hero-visual { max-height: calc(100svh - 150px); }
+.abn-hero { padding-top: clamp(100px, 9vw, 124px); }
+.pm-hero .pm-scene { max-height: calc(100svh - 175px); }
