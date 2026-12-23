@@ -2246,3 +2246,8 @@ nav.footer-col .eyebrow { grid-column: 1 / -1; }
 .pmx-feature-names button { border-radius: 999px; transition: background .2s, color .2s; }
 .pmx-feature-names button[aria-current] { background: var(--brand-cream); color: var(--brand-wine); border-color: var(--brand-cream); font-weight: 600; box-shadow: 0 6px 18px rgb(25 12 35 / .25); }
 .pmx-hold-photo img[src*="pm-hold-arches"] { object-position: 38% 72%; opacity: 1; filter: none; }
+
+/* New photos: the runner sits left of centre in the Learning arch; the chair sits high in the
+   House closing photo, so the crop keeps the hilltop and chair in view. */
+.chapter-hero-visual .le-hero-scene img.le-hero-photo { object-position: 38% 55% !important; }
+.theme-community .co-invite:not(.pm-invite) > img[src*="house-closing-chair"] { object-position: 50% 11% !important; }
