@@ -572,10 +572,6 @@ export function PracticeSections() {
               <br />
               <em>We’ll hold the rest.</em>
             </h2>
-            <p className="lead">
-              Stop bouncing between Google Meet, Forms, WhatsApp, Docs, and Payment apps. Everything you
-              need, all in one place.
-            </p>
             <ol className="pmx-phase-track" aria-hidden="true">
               {PHASES.map((p, i) => (
                 <li key={p.phase} data-on={i === phase || undefined} data-done={i < phase || undefined}>
@@ -584,7 +580,7 @@ export function PracticeSections() {
               ))}
             </ol>
             <div className="pmx-hold-photo" aria-hidden="true">
-              <img src="/images/pm-hold-session.webp" alt="" width={1478} height={830} loading="lazy" decoding="async" />
+              <img src="/images/pm-hold-arches.webp" alt="" width={1410} height={1115} loading="lazy" decoding="async" />
             </div>
           </div>
           <ol className="pmx-stack" ref={stackRef}>
