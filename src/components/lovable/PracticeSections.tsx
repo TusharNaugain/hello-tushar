@@ -457,10 +457,8 @@ function PrivateFolder() {
     <div className="pmx-width pmx-private-grid">
       <div>
         <p className="eyebrow">Your notes stay yours</p>
-        <h2 id="pm-private-title">
-          Data privacy is
-          <br />
-          <em>taken care of!</em>
+        <h2 id="pm-private-title" className="pmx-one-line">
+          Data privacy is <em>taken care of!</em>
         </h2>
         <p className="body-copy">
           Clinical notes are encrypted at rest with AES-256-GCM, under a key of their own for every
@@ -604,10 +602,8 @@ export function PracticeSections() {
       <section id="how-it-works" className="pm-how pmx-how" aria-labelledby="pm-how-title">
         <div className="pmx-width">
           <p className="eyebrow">Three steps</p>
-          <h2 id="pm-how-title">
-            The how to’s
-            <br />
-            <em>of Auradeck.</em>
+          <h2 id="pm-how-title" className="pmx-one-line">
+            The how to’s <em>of Auradeck.</em>
           </h2>
           <ol
             className="pmx-path"
@@ -656,10 +652,8 @@ export function PracticeSections() {
         <div className="pmx-width pmx-india-head">
           <div>
             <p className="eyebrow">Live today</p>
-            <h2 id="pm-india-title">
-              Built for
-              <br />
-              <em>practice.</em>
+            <h2 id="pm-india-title" className="pmx-one-line">
+              Built for <em>practice.</em>
             </h2>
           </div>
         </div>

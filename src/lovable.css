@@ -2528,3 +2528,9 @@ html .auradeck-page :is(.invitation, .abn-closing) {
 @media (min-width: 801px) {
   .abn-hero-arch { aspect-ratio: 21 / 9; margin-top: clamp(28px, 3vw, 44px); }
 }
+
+/* Practice headings kept on a single line ("Built for practice.", "The how to's of Auradeck.",
+   "Data privacy is taken care of!"); on phones they may wrap. */
+@media (min-width: 801px) {
+  .pmx-one-line { white-space: nowrap; max-width: none !important; font-size: clamp(36px, 4.2vw, 64px) !important; }
+}
