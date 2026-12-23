@@ -4,7 +4,7 @@ import { EMAIL_RE, PRIVACY_URL, rateLimited, subscribe, track } from "@/lib/news
 
 type State = "idle" | "sending" | "done" | "duplicate" | "error";
 
-/** Small email-only newsletter box in the footer, next to the Explore links. */
+/** Small email-only newsletter box in the footer, under the Get started links. */
 export function FooterNewsletter() {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
@@ -34,7 +34,7 @@ export function FooterNewsletter() {
   }
 
   return (
-    <div className="footer-col footer-news">
+    <div className="footer-news">
       <p className="eyebrow" id="footer-news-title">Newsletter</p>
       <div className="footer-news-box">
         <p className="footer-news-lede">A short note, every Tuesday.</p>

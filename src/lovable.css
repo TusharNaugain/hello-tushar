@@ -2085,3 +2085,11 @@ figure.house-photo:hover img { transform: none; }
     linear-gradient(180deg, var(--page-base) 0%, transparent 9%, transparent 90%, var(--page-base) 100%);
 }
 .theme-community .co-invite:not(.pm-invite) h2 { text-shadow: 0 2px 22px rgb(25 12 35 / .6); }
+
+/* Footer: the newsletter box now sits inside "Get started", under its links, so the footer is back
+   to three columns. */
+.site-footer-grid { grid-template-columns: 1.5fr 1fr minmax(260px, 1.1fr); }
+.footer-news { width: 100%; margin-top: 22px; }
+.footer-news .eyebrow { color: var(--butter); margin: 0 0 10px; }
+@media (width <= 1000px) { .site-footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (width <= 700px) { .footer-news { grid-column: auto; } .site-footer-grid > .footer-col:last-of-type { grid-column: 1 / -1; } }

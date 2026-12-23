@@ -27,13 +27,13 @@ export function SiteFooter() {
             <Link to="/clinical-supervision">Professional Development</Link>
             <Link to="/about">About</Link>
           </nav>
-          <FooterNewsletter />
           <div className="footer-col">
             <p className="eyebrow">Get started</p>
             <a href="https://app.getauradeck.com/request-access">Get early access</a>
             <a href="https://app.getauradeck.com/sign-in">Sign in</a>
             <a href="mailto:hello@getauradeck.com">hello@getauradeck.com</a>
             <a href="https://wa.me/918595909933">WhatsApp +91 85959 09933</a>
+            <FooterNewsletter />
           </div>
           <div className="footer-bottom">
             <span>© 2026 Auradeck</span>
