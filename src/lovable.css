@@ -2006,3 +2006,20 @@ a.review-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
 /* Hero photo: keep the right side (curtain, desk, flowers) whole; any crop comes off the left,
    which sits under the text shade anyway. Phones keep their own framing below. */
 @media (width > 800px) { .home-hero-photo { object-position: 100% 50%; } }
+
+/* Practice feature cards with photos: the photo fills the card and fades into the card's own
+   colour behind the text, so the text stays dark on light. */
+.pmx-card { --card-bg: #F7F1E8; background: var(--card-bg); }
+.pmx-card:nth-child(6n+1) { --card-bg: #F7F1E8; }
+.pmx-card:nth-child(6n+2) { --card-bg: #C9B3F4; }
+.pmx-card:nth-child(6n+3) { --card-bg: #BFD6A6; }
+.pmx-card:nth-child(6n+4) { --card-bg: #EAD88C; }
+.pmx-card:nth-child(6n+5) { --card-bg: #8DA9C4; }
+.pmx-card:nth-child(6n+6) { --card-bg: #EADFCF; }
+.pmx-card .pmx-card-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 1.2s var(--ease, ease); }
+.pmx-card[data-active] .pmx-card-photo { transform: scale(1.04); }
+.pmx-card.has-photo .pmx-card-body {
+  padding-top: 90px;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--card-bg) 70%, transparent) 30%, color-mix(in oklab, var(--card-bg) 94%, transparent) 55%, var(--card-bg) 100%);
+}
+@media (prefers-reduced-motion: reduce) { .pmx-card .pmx-card-photo { transition: none; transform: none !important; } }

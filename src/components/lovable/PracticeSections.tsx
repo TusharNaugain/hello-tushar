@@ -298,30 +298,35 @@ const FEATURES = [
     title: "Encrypted notes",
     short: "Encrypted notes",
     text: "AES-256-GCM at rest, under a key of their own for every practice. Draft as long as you need.",
+    photo: "/images/pm-feature-notes.webp",
   },
   {
     icon: FileText,
     title: "Worksheets and intake",
     short: "Worksheets and intake",
     text: "Sent as links. Clients open them on their phone with no account, and every link expires on its own.",
+    photo: "/images/pm-feature-intake.webp",
   },
   {
     icon: TrendingUp,
     title: "PHQ-9 and GAD-7",
     short: "PHQ-9 and GAD-7",
     text: "Scored on submit, filed on the right client’s chart, and plotted over time.",
+    photo: "/images/pm-feature-assessments.webp",
   },
   {
     icon: IndianRupee,
     title: "GST and UPI",
     short: "GST and UPI",
     text: "GST worked out to the paisa at the rate you set, with a UPI QR on every invoice. Record the payment when it lands.",
+    photo: "/images/pm-feature-gst.webp",
   },
   {
     icon: MessageCircle,
     title: "Scheduling and reminders, handled.",
     short: "Reminders",
     text: "Bookings land in your calendar. Each WhatsApp reminder is written for you, waiting in your hand.",
+    photo: "/images/pm-feature-reminders.webp",
   },
 ];
 
@@ -362,7 +367,7 @@ function FeatureCarousel() {
           return (
             <li
               key={f.title}
-              className="pmx-card"
+              className={"photo" in f && f.photo ? "pmx-card has-photo" : "pmx-card"}
               data-active={offset === 0 || undefined}
               aria-hidden={abs > 0}
               style={
@@ -375,9 +380,13 @@ function FeatureCarousel() {
               }
               onClick={() => offset !== 0 && go(i)}
             >
-              <span className="pmx-card-mark" aria-hidden="true">
-                <Icon size={148} strokeWidth={1.1} />
-              </span>
+              {"photo" in f && f.photo ? (
+                <img className="pmx-card-photo" src={f.photo} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <span className="pmx-card-mark" aria-hidden="true">
+                  <Icon size={148} strokeWidth={1.1} />
+                </span>
+              )}
               <div className="pmx-card-body">
                 <span className="pmx-card-icon" aria-hidden="true">
                   <Icon size={19} />
