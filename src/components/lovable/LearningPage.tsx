@@ -1,6 +1,6 @@
 import type React from "react";
 // Markup ported from the Lovable preview of this project.
-import { ArrowDown, ArrowRight, CalendarDays, CalendarRange, MapPin, Monitor, User, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, User, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { ContactLink } from "@/components/site/ContactLink";
 import { CONTACT } from "@/lib/contact";
@@ -198,33 +198,27 @@ export function LearningPage() {
               </ul>
             </div>
           </div>
-          <div className="lex-workshops">
-            <ol className="lex-timeline">
+          <div className="wk-programme">
+            <ul className="wk-list">
               {([
-                [Monitor, "Online workshops", "Live sessions you can join from anywhere, with time to ask and practise."],
-                [MapPin, "In person", "Small rooms, held in your city, for work that needs the room."],
-                [CalendarRange, "Online series", "A few weeks, one theme, the same group learning together."],
-              ] as const).map(([Icon, title, text], i) => (
-                <li key={title}>
-                  <span className="lex-tl-dot" aria-hidden="true" />
-                  <span className="pm-feature-icon lex-tl-icon" aria-hidden="true">
-                    <Icon size={20} aria-hidden="true" />
-                  </span>
-                  <div className="lex-tl-copy">
-                    <p className="eyebrow">{`Format 0${i + 1} · Date to be announced`}</p>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
+                ["Online workshops", "From your own room", "Live, small and unhurried, with time to ask the question you actually came with."],
+                ["In person", "In a room together", "A few chairs in your city, for the parts of the work that are better face to face."],
+                ["Online series", "Over a few weeks", "One theme and the same faces each week, so the learning has time to settle."],
+              ] as const).map(([format, title, text]) => (
+                <li key={format}>
+                  <p className="wk-format">{format}</p>
+                  <h3>{title}</h3>
+                  <p className="wk-text">{text}</p>
+                  <p className="wk-soon">Dates soon</p>
                 </li>
               ))}
-            </ol>
-            <div className="lex-workshops-cta">
+            </ul>
+            <div className="wk-note">
               <p>
-                <CalendarDays aria-hidden="true" size={16} />
-                Dates, facilitators and fees are being confirmed.
+                We’re still settling dates, facilitators and fees. <em>Want to hear first?</em>
               </p>
               <ContactLink className="pill pill-light" topic="workshop">
-                {"Notify me when places open "}
+                {"Tell me when places open "}
                 <ArrowRight aria-hidden="true" size={16} />
               </ContactLink>
             </div>
