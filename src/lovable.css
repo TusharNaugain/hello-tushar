@@ -2901,3 +2901,15 @@ html body .abn-founder strong { font-size: 17px !important; font-weight: 600; }
 /* "Free" in the Practice pill reads as plain text, the same as "during early access". */
 .pm-hero .pm-free-tag .pm-free-tag-big { font-family: var(--font-sans) !important; font-style: normal !important; font-size: inherit !important; font-weight: inherit; letter-spacing: inherit; text-transform: inherit; line-height: inherit; }
 .pm-hero .pm-free-tag { align-items: center; gap: 6px; }
+
+/* Beige pages (House of Therapists, Professional Development): the "Sign in" button in the header
+   and the phone menu was cream on cream and could not be seen. It gets dark text and a visible
+   outline there. */
+.auradeck-scope.theme-practice :is(.header-actions, #mobile-menu) .pill-glass {
+  color: var(--brand-ink) !important; -webkit-text-fill-color: currentColor;
+  background: transparent !important;
+  border: 1px solid color-mix(in oklab, var(--brand-ink) 35%, transparent) !important;
+}
+.auradeck-scope.theme-practice :is(.header-actions, #mobile-menu) .pill-glass:hover {
+  background: color-mix(in oklab, var(--brand-ink) 8%, transparent) !important;
+}
