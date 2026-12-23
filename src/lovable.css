@@ -2093,3 +2093,10 @@ figure.house-photo:hover img { transform: none; }
 .footer-news .eyebrow { color: var(--butter); margin: 0 0 10px; }
 @media (width <= 1000px) { .site-footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (width <= 700px) { .footer-news { grid-column: auto; } .site-footer-grid > .footer-col:last-of-type { grid-column: 1 / -1; } }
+
+/* Accent colour: lilac instead of the old golden butter. The page scopes set --butter to a yellow
+   of their own, so it is reset here for every theme. Small lilac text gets a lighter tint for contrast. */
+.auradeck-page, .auradeck-scope, .auradeck-page[class*="theme-"], .auradeck-scope[class*="theme-"] { --butter: var(--brand-butter); }
+.eyebrow, .free-note, .footer-col .eyebrow { color: color-mix(in oklab, var(--brand-butter) 78%, white); }
+/* PHQ-9 card: rose instead of the retired butter yellow. */
+.pmx-card:nth-child(6n+4) { --card-bg: var(--brand-rose); background: var(--brand-rose); }
