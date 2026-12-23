@@ -2361,3 +2361,18 @@ html:not([data-quiet="1"]) .auradeck-page.theme-about { --page-base: #3B263A; ba
     radial-gradient(ellipse 55% 60% at 78% 40%, color-mix(in oklab, var(--brand-lilac) 14%, transparent), transparent 72%),
     #3B263A !important;
 }
+
+/* Homepage hero: the bottom of the photo eases into the page colour over a short, smooth ramp
+   (no purple wash over the grass, no hard band). */
+@media (width > 800px) {
+  .home-hero:has(.home-hero-photo[src*="hero-armchair-hill"]) .home-hero-shade {
+    background:
+      radial-gradient(ellipse 40% 42% at 50% 46%, rgb(25 12 35 / .42) 0%, rgb(25 12 35 / .2) 55%, transparent 100%),
+      linear-gradient(180deg, rgb(25 12 35 / .35) 0%, transparent 18%),
+      linear-gradient(180deg, transparent 84%,
+        color-mix(in oklab, var(--home-base, #743c69) 8%, transparent) 88%,
+        color-mix(in oklab, var(--home-base, #743c69) 28%, transparent) 92%,
+        color-mix(in oklab, var(--home-base, #743c69) 62%, transparent) 96%,
+        var(--home-base, #743c69) 100%);
+  }
+}
