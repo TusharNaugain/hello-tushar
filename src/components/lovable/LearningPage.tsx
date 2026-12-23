@@ -3,6 +3,7 @@ import type React from "react";
 import { ArrowDown, ArrowRight, User, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { ContactLink } from "@/components/site/ContactLink";
+import { WorkshopCards } from "@/components/site/WorkshopCards";
 import { CONTACT } from "@/lib/contact";
 
 export function LearningPage() {
@@ -160,46 +161,20 @@ export function LearningPage() {
       </section>
       <section id="workshops" className="le-workshops" aria-labelledby="workshops-title">
         <div className="page-width">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Workshops · Learning beyond textbooks</p>
-              <h2 id="workshops-title">
-                Learning
-                <br />
-                <em>beyond textbooks.</em>
-              </h2>
-            </div>
-            <div className="pm-intro">
-              <p className="lead" id="cross-cultural">New perspectives, shared across cultures.</p>
-              <ul className="le-intro-points">
-                <li>Practical workshops and peer exchange across diverse cultural and clinical contexts.</li>
-              </ul>
-            </div>
+          <div className="wk-head">
+            <p className="eyebrow">Workshops</p>
+            <h2 id="workshops-title">
+              Learning <em>beyond textbooks.</em>
+            </h2>
+            <p className="wk-sub" id="cross-cultural">Practical workshops across cultures and clinical contexts.</p>
           </div>
-          <div className="wk-programme">
-            <ul className="wk-list">
-              {([
-                ["Online workshops", "From your own room", "Live, small and unhurried, with time to ask the question you actually came with."],
-                ["In person", "In a room together", "A few chairs in your city, for the parts of the work that are better face to face."],
-                ["Online series", "Over a few weeks", "One theme and the same faces each week, so the learning has time to settle."],
-              ] as const).map(([format, title, text]) => (
-                <li key={format}>
-                  <p className="wk-format">{format}</p>
-                  <h3>{title}</h3>
-                  <p className="wk-text">{text}</p>
-                  <p className="wk-soon">Dates soon</p>
-                </li>
-              ))}
-            </ul>
-            <div className="wk-note">
-              <p>
-                We’re still settling dates, facilitators and fees. <em>Want to hear first?</em>
-              </p>
-              <ContactLink className="pill pill-light" topic="workshop">
-                {"Tell me when places open "}
-                <ArrowRight aria-hidden="true" size={16} />
-              </ContactLink>
-            </div>
+          <WorkshopCards />
+          <div className="wk-cta">
+            <p>Dates coming soon. Want to hear first?</p>
+            <ContactLink className="pill pill-light" topic="workshop">
+              {"Tell me when places open "}
+              <ArrowRight aria-hidden="true" size={16} />
+            </ContactLink>
           </div>
         </div>
       </section>
@@ -230,7 +205,7 @@ export function LearningPage() {
               <ArrowRight aria-hidden="true" size={16} />
             </Link>
             <Link to="/house-of-therapists" className="pill pill-glass">
-              Visit the Community
+              Visit House of Therapists
             </Link>
           </div>
         </div>

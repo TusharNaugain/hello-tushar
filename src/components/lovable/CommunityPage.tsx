@@ -13,7 +13,7 @@ export function CommunityPage() {
       <section className="co-hero chapter-hero" aria-labelledby="community-title">
         <div className="page-width co-hero-grid chapter-hero-grid">
           <div className="chapter-hero-copy">
-            <p className="eyebrow">Community · House of Therapists</p>
+            <p className="eyebrow">House of Therapists</p>
             <h1 id="community-title">
               Good work grows
               <br />

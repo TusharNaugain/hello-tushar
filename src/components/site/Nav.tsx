@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 
 export const navLinks = [
   { to: "/", label: "Home" },
-  { to: "/practice-management", label: "Practice" },
-  { to: "/house-of-therapists", label: "Community" },
-  { to: "/clinical-supervision", label: "Learning" },
+  { to: "/practice-management", label: "Practice Management" },
+  { to: "/house-of-therapists", label: "House of Therapists" },
+  { to: "/clinical-supervision", label: "Professional Development" },
   { to: "/about", label: "About" },
 ] as const;
 

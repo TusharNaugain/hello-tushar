@@ -29,11 +29,12 @@
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
-/* Two typefaces only: Instrument Serif (voice, headlines; regular and italic) and Work Sans
-   (interface, reading; 400, 500, 600). Self-hosted from @fontsource, so no third-party font requests are made. */
-@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../node_modules/@fontsource/work-sans/files/work-sans-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../node_modules/@fontsource/work-sans/files/work-sans-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../node_modules/@fontsource/work-sans/files/work-sans-latin-600-normal.woff2") format("woff2"); }
+/* Two typefaces only: Instrument Serif (voice, headlines; regular and italic) and Figtree
+   (body text, UI, captions, buttons; 400, 500, 600, 700). Self-hosted from @fontsource, so no third-party font requests are made. */
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 400; font-display: swap; src: url("../node_modules/@fontsource/figtree/files/figtree-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 500; font-display: swap; src: url("../node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 600; font-display: swap; src: url("../node_modules/@fontsource/figtree/files/figtree-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 700; font-display: swap; src: url("../node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2") format("woff2"); }
 
@@ -89,7 +90,7 @@
   --color-clay: var(--clay);
   --color-forest: var(--forest);
   --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Work Sans", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
 }
 
 :root {

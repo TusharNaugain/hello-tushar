@@ -564,7 +564,6 @@ export function PracticeSections() {
       <section className="pm-hold pmx-hold" aria-labelledby="pm-hold-title">
         <div className="pmx-width pmx-hold-grid">
           <div className="pmx-hold-intro">
-            <p className="eyebrow">Schedule · Forms · Notes · Invoice · Get paid</p>
             <h2 id="pm-hold-title">
               You hold the difficult conversations.
               <br />
