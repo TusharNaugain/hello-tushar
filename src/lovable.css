@@ -2344,3 +2344,11 @@ html:not([data-quiet="1"]) .auradeck-page.theme-learning { --page-base: #3B263A;
     linear-gradient(var(--page-base) 0%, color-mix(in oklab, var(--page-base) 55%, transparent) 10%, transparent 24%, transparent 78%, color-mix(in oklab, var(--page-base) 70%, transparent) 92%, var(--page-base) 100%);
 }
 .abn-closing > img { animation: none !important; }
+
+/* Supervision cards: show the whole arch photo, not a slice. The frame is taller, the photo is
+   contained (no crop, no zoom) and the space around it takes the colour of the photo's own edges. */
+.lex-way-media { height: clamp(340px, 30vw, 460px); }
+.lex-way-media img, .lex-ways > li:hover .lex-way-media img { object-fit: contain !important; transform: none !important; }
+.lex-ways > li:nth-child(1) .lex-way-media { background: #8f2015; }
+.lex-ways > li:nth-child(2) .lex-way-media { background: #2b1315; }
+.lex-way-media::after { display: none; }

@@ -1,5 +1,5 @@
 // About page, rebuilt to follow the reference About (softflow-landing-echo /about):
-// hero, why we exist, the three doors, where it begins (Practice Management), and a closing invitation.
+// hero, why we exist, the three doors, and a closing invitation.
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { track } from "@/lib/newsletter";
@@ -113,46 +113,6 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="abn-heart" aria-labelledby="heart-title">
-        <div className="page-width abn-heart-grid">
-          <figure className="abn-heart-shot">
-            <figcaption>
-              <span>Auradeck · Practice workspace</span>
-              <span className="preview-badge">A glimpse inside</span>
-            </figcaption>
-            <img
-              src="/images/workspace-dashboard.png"
-              width={1920}
-              height={1080}
-              loading="lazy"
-              decoding="async"
-              alt="Preview of the Auradeck practice management workspace"
-            />
-          </figure>
-          <div className="abn-heart-copy">
-            <p className="eyebrow">Where it begins · Practice Management</p>
-            <h2 id="heart-title">
-              You’re a therapist.
-              <br />
-              <em>Not an admin.</em>
-            </h2>
-            <p>
-              One calm workspace to run an independent therapy practice in India. Auradeck takes care of the work
-              behind the work, so you can stay focused on the work that matters.
-            </p>
-            <div className="button-row">
-              <Link to="/practice-management" className="pill pill-light">
-                {"Explore Practice Management "}
-                <ArrowRight aria-hidden="true" size={16} />
-              </Link>
-              <a className="text-link" href="https://app.getauradeck.com/request-access">
-                {"Get early access "}
-                <ArrowRight aria-hidden="true" size={16} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="invitation abn-closing" aria-labelledby="about-closing-title">
         <img
