@@ -2394,3 +2394,24 @@ html:not([data-quiet="1"]) .auradeck-page.theme-about { --page-base: #3B263A; ba
 /* Keep the gap under the closing card inside the page (a margin here leaked the body's beige). */
 .theme-home .invitation, .abn-closing { margin-bottom: 0; }
 .auradeck-page.theme-home, .auradeck-page.abn { padding-bottom: clamp(56px, 6vw, 90px); }
+
+/* About: the founder's note as an editorial letter (no sticky note). Heading and signature on the
+   left, which stay in view while the letter is read on the right. */
+.abn-letter { padding: clamp(64px, 7vw, 120px) 0 clamp(40px, 5vw, 80px); }
+.abn-letter-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: clamp(36px, 6vw, 120px); align-items: start; }
+.abn-letter-head { position: sticky; top: 120px; }
+.abn-letter h2 { font-size: clamp(42px, 4.6vw, 72px); line-height: 1.02; margin-top: 18px; }
+.abn-founder { display: flex; align-items: center; gap: 14px; margin-top: 32px; padding-top: 24px; border-top: 1px solid color-mix(in oklab, var(--brand-cream) 16%, transparent); }
+.abn-monogram { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--brand-butter); color: var(--brand-ink); font-family: var(--font-sans); font-weight: 600; font-size: 15px; letter-spacing: .04em; }
+.abn-founder > span:last-child { display: grid; gap: 2px; }
+.abn-founder strong { font-family: var(--font-display); font-weight: 400; font-size: 22px; color: var(--brand-cream); }
+.abn-founder > span:last-child > span { font-size: 14px; color: color-mix(in oklab, var(--brand-cream) 66%, transparent); }
+.abn-letter-body p { margin: 0 0 22px; max-width: 38em; font-size: 17px; line-height: 1.85; color: color-mix(in oklab, var(--brand-cream) 82%, transparent); }
+.abn-letter-body .abn-letter-open { font-family: var(--font-display); font-size: clamp(24px, 2.1vw, 32px); line-height: 1.4; color: var(--brand-cream); margin-bottom: 32px; }
+.abn-letter-body .abn-letter-turn { font-family: var(--font-display); font-style: italic; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.2; color: var(--brand-butter); margin: 36px 0; padding-left: 22px; border-left: 2px solid color-mix(in oklab, var(--brand-butter) 60%, transparent); }
+.abn-letter-body .abn-letter-sign { margin-top: 30px; font-family: var(--font-display); font-style: italic; font-size: 30px; color: var(--brand-cream); }
+@media (width <= 860px) {
+  .abn-letter-grid { grid-template-columns: 1fr; }
+  .abn-letter-head { position: static; }
+  .abn-founder { margin-top: 22px; padding-top: 18px; }
+}

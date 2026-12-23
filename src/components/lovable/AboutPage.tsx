@@ -1,5 +1,5 @@
 // About page, rebuilt to follow the reference About (softflow-landing-echo /about):
-// hero, why we exist, the founder's note, the three doors, and a closing invitation.
+// hero, the founder's note, why we exist, the three doors, and a closing invitation.
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { track } from "@/lib/newsletter";
@@ -65,6 +65,50 @@ export function AboutPage() {
         </div>
       </section>
 
+      <section className="abn-letter" aria-labelledby="letter-title">
+        <div className="page-width abn-letter-grid">
+          <div className="abn-letter-head">
+            <p className="eyebrow">A note from our founder</p>
+            <h2 id="letter-title">
+              Where Auradeck <em>began.</em>
+            </h2>
+            <div className="abn-founder">
+              <span className="abn-monogram" aria-hidden="true">KA</span>
+              <span>
+                <strong>Khushi Agarwal</strong>
+                <span>Psychologist and founder</span>
+              </span>
+            </div>
+          </div>
+          <div className="abn-letter-body">
+            <p className="abn-letter-open">
+              When I was training to become a psychologist, I spent years learning how to support people. Very little
+              of that training prepared me for what it meant to build a practice, find the right supervision, navigate
+              professional relationships or even figure out how much to charge for a session.
+            </p>
+            <p>When I started practising, I realised how much of being a therapist involved figuring things out on your own.</p>
+            <p>
+              I began speaking to other therapists, at different stages of their careers, and found that many of us
+              were asking the same questions. We were managing our practices across multiple tools, looking for
+              referrals in scattered WhatsApp groups and relying on personal connections to find meaningful learning
+              opportunities.
+            </p>
+            <p>I kept wondering what it would look like if someone brought all of this together.</p>
+            <p className="abn-letter-turn">That’s where Auradeck began.</p>
+            <p>
+              I wanted to build something I wish I had when I was starting out, and something I would continue to find
+              valuable ten years into my practice. A place where therapists could manage their work, find their people
+              and continue learning from professionals across the world.
+            </p>
+            <p>
+              My hope is that, wherever you are in your journey as a therapist, you feel a little less alone in
+              figuring it all out.
+            </p>
+            <p className="abn-letter-sign">Khushi</p>
+          </div>
+        </div>
+      </section>
+
       <section className="abn-why" aria-labelledby="why-title">
         <div className="page-width abn-why-grid">
           <div>
@@ -86,57 +130,6 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="ab-letter abx-letter-scene" aria-labelledby="letter-title">
-        <div className="page-width ab-letter-grid abx-letter">
-          <div className="ab-letter-heading">
-            <h2 id="letter-title">
-              <span className="abx-letter-a">A</span>
-              {" note from our "}
-              <em>Founder.</em>
-            </h2>
-          </div>
-          <div className="abx-note">
-            <span className="abx-pin" aria-hidden="true" />
-          <div className="ab-letter-body abx-sheet">
-            <p>
-              When I was training to become a psychologist, I spent years learning how to support
-              people. Very little of that training prepared me for what it meant to build a
-              practice, find the right supervision, navigate professional relationships or even
-              figure out how much to charge for a session.
-            </p>
-            <p>
-              When I started practising, I realised how much of being a therapist involved figuring
-              things out on your own.
-            </p>
-            <p>
-              I began speaking to other therapists, at different stages of their careers, and found
-              that many of us were asking the same questions. We were managing our practices across
-              multiple tools, looking for referrals in scattered WhatsApp groups and relying on
-              personal connections to find meaningful learning opportunities.
-            </p>
-            <p>I kept wondering what it would look like if someone brought all of this together.</p>
-            <p className="ab-letter-turn">That’s where Auradeck began.</p>
-            <p>
-              I wanted to build something I wish I had when I was starting out, and something I
-              would continue to find valuable ten years into my practice. A place where therapists
-              could manage their work, find their people and continue learning from professionals
-              across the world.
-            </p>
-            <p>
-              My hope is that, wherever you are in your journey as a therapist, you feel a little
-              less alone in figuring it all out.
-            </p>
-            <div className="abx-founder">
-              <span className="abx-monogram" aria-hidden="true">KA</span>
-              <span>
-                <strong>Khushi Agarwal</strong>
-                <span>Psychologist and founder</span>
-              </span>
-            </div>
-          </div>
-          </div>
-        </div>
-      </section>
       <section className="abn-doors" aria-labelledby="doors-title">
         <div className="page-width">
           <p className="eyebrow">Three doors · One world</p>
