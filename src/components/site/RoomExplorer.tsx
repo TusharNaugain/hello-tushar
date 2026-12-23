@@ -15,7 +15,7 @@ const short: Record<string, string> = {
 const clip: Record<Circle["shape"], string> = {
   arch: "inset(0 round 999px 999px 0 0)",
   slab: "inset(0)",
-  round: "circle(closest-side at 50% 50%)",
+  round: "polygon(26% 0, 74% 0, 100% 20%, 100% 100%, 0 100%, 0 20%)",
   dome: "inset(0 round 46% 46% 18px 18px)",
   pointed: "polygon(50% 0, 100% 22%, 100% 100%, 0 100%, 0 22%)",
   tall: "inset(0 round 18px 18px 0 0)",
