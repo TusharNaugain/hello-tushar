@@ -117,7 +117,7 @@ export function HouseRooms() {
         </ol>
         <div className="co-house-foundation" aria-hidden="true"></div>
       </div>
-      <aside id="co-room-detail" className="co-room-detail" aria-live="polite" aria-atomic="true">
+      <aside id="co-room-detail" className="co-room-detail" data-room={active + 1} aria-live="polite" aria-atomic="true">
         <p className="eyebrow">Now entering · Room 0{active + 1}</p>
         <span className="co-room-detail-icon" aria-hidden="true">
           <Icon size={24} />

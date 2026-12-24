@@ -8,33 +8,32 @@ export function HouseScene() {
       <div className="page-width pt-24 pb-10 sm:pt-32">
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <p className="eyebrow mb-6 text-butter">Door 02 · Connection · House of Therapists</p>
+            <p className="eyebrow mb-6 text-butter">02 · Space for connection</p>
             <MaskedLines
               lines={["A place", "to belong."]}
               className="font-display text-[clamp(3.2rem,9vw,9rem)]"
             />
             <p className="house-lede">
-              The House is a professional community built around
-              referrals, peer learning and the simple relief of being among people who understand
-              the work.
+              Practice can be solitary. The House is a professional community built around referrals,
+              peer learning and the simple relief of being among people who understand the work.
             </p>
+            <p className="house-tags">The Referral Circle · Peer learning · Shared perspectives</p>
             <div className="house-actions">
-              <Link to="/house-of-therapists" className="pill pill-light">
-                Enter the House <ArrowRight aria-hidden="true" size={18} />
+              <Link to="/house-of-therapists/join" className="pill pill-light">
+                Join House of Therapists <ArrowRight aria-hidden="true" size={18} />
               </Link>
             </div>
           </div>
-          <Reveal className="relative">
+          <Reveal className="relative order-first">
             <figure className="house-photo">
               <img
-                src="/images/house-chair-hill.webp"
-                width={1672}
-                height={941}
-                alt="An empty armchair with a blanket and a stack of books on a grassy hillside under a blue sky"
+                src="/images/house-of-therapists.jpg"
+                width={1200}
+                height={2134}
+                alt="A tall arched window in a terracotta wall, looking out on the sea under a half moon, with a single wooden chair beside it"
                 loading="lazy"
               />
             </figure>
-            <p className="house-photo-caption">Practice can be solitary.</p>
           </Reveal>
         </div>
       </div>

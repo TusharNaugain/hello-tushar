@@ -429,7 +429,7 @@ function FeatureCarousel() {
 const STATS = [
   { value: "Locked", label: "Your notes are stored in a secret code" },
   { value: "Your key", label: "Only your practice can open them" },
-  { value: "Client says yes", label: "Nothing is shared without it" },
+  { value: "Client consent", label: "Nothing is shared without it" },
   { value: "No logins", label: "Your clients never need an account" },
 ];
 

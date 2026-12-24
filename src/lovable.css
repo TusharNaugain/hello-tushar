@@ -2968,3 +2968,114 @@ html body .abn-founder strong { font-size: 17px !important; font-weight: 600; }
    the words so they read over the bright highlights. */
 .abn-closing > img[src*="about-closing-swirl"] { object-fit: cover; object-position: 55% 50%; }
 .abn-closing .invitation-shade { background: radial-gradient(ellipse 58% 55% at 50% 52%, rgb(0 0 0 / .55), rgb(0 0 0 / .25) 70%, rgb(0 0 0 / .15) 100%) !important; }
+
+/* House rooms: the details panel on the right takes the colour of the room you picked (the same as
+   that room's card), with a thin dark outline like the house frame, so a click shows a clear change. */
+.co-room-detail { border: 2px solid var(--brand-ink); transition: background-color .35s ease, color .35s ease; }
+.co-room-detail[data-room="1"] { background: var(--brand-sage); }
+.co-room-detail[data-room="2"] { background: var(--brand-apricot); }
+.co-room-detail[data-room="3"] { background: var(--brand-butter); }
+.co-room-detail[data-room="4"] { background: var(--brand-dusty-blue); }
+.co-room-detail[data-room="5"] { background: var(--brand-rose); }
+.co-room-detail { color: var(--brand-ink); }
+.co-room-detail :is(.eyebrow, h3, .co-room-offers, dt, dd) { color: inherit !important; -webkit-text-fill-color: currentColor; }
+.co-room-detail :is(.eyebrow, dt) { opacity: .75; }
+.co-room-detail dl > div { border-color: color-mix(in oklab, currentColor 28%, transparent) !important; }
+.co-room-detail-icon { background: var(--brand-ink) !important; color: #F7F1E8 !important; }
+.co-room-detail .pill-light { background: var(--brand-ink) !important; color: #F7F1E8 !important; border-color: var(--brand-ink) !important; }
+/* Room 03 is the wine colour on this page, so its panel text goes light. */
+.page-beige .co-room-detail[data-room="3"] { color: #F7F1E8; border-color: var(--brand-ink); }
+.page-beige .co-room-detail[data-room="3"] .co-room-detail-icon { background: #F7F1E8 !important; color: var(--brand-wine) !important; }
+.page-beige .co-room-detail[data-room="3"] .pill-light { background: #F7F1E8 !important; color: var(--brand-wine) !important; border-color: #F7F1E8 !important; }
+@media (prefers-reduced-motion: reduce) { .co-room-detail { transition: none; } }
+
+/* Homepage closing: "Auradeck is free during early access." was a small, faded line over the photo.
+   It is now full cream, larger and semi-bold with a soft shadow, so it can be read. */
+.theme-home .invitation-content > p:not(.eyebrow) {
+  color: var(--brand-cream) !important; -webkit-text-fill-color: currentColor;
+  font-size: clamp(17px, 1.5vw, 20px); font-weight: 600; letter-spacing: .01em;
+  text-shadow: 0 1px 14px rgb(0 0 0 / .75), 0 0 2px rgb(0 0 0 / .5);
+}
+
+/* Homepage "A place to belong." as in the Lovable phone design: on phones the photo comes first, then
+   the label, the heading with an italic second line, one paragraph that opens with "Practice can be
+   solitary.", a small line of what is inside, and the Join button. */
+.house-scene .line-mask:last-child { font-style: italic; color: var(--brand-butter); }
+.house-scene .house-tags { margin: 18px 0 0; font-family: var(--font-sans); font-size: 13.5px; letter-spacing: .02em; color: color-mix(in oklab, var(--brand-cream) 78%, transparent); }
+.house-scene .house-actions { margin-top: 26px; }
+@media (width < 1024px) { .house-scene .house-photo { margin-inline: auto; } }
+
+/* Homepage hero: "Free during early access" sat in pale lilac on the red chair and blanket and could
+   not be read. It is now full cream, semi-bold, with a dark soft shadow (and a cream dot). */
+.home-hero .free-note {
+  color: var(--brand-cream) !important; -webkit-text-fill-color: currentColor;
+  font-weight: 700; font-size: 16px;
+  text-shadow: 0 1px 12px rgb(20 8 24 / .85), 0 0 3px rgb(20 8 24 / .7);
+}
+.home-hero .free-note::before { background: var(--brand-cream) !important; box-shadow: 0 0 0 4px rgb(255 255 255 / .25), 0 0 10px rgb(20 8 24 / .6) !important; }
+
+/* About closing ("Building Auradeck with therapists / Have an idea, frustration, or feature you wish
+   existed?"): the small label and the italic line were faint lilac over the bright ribbons. The label
+   is cream and bold, the italic line a bright pale lilac, both with a dark shadow, over a stronger
+   dark glow. */
+.abn-closing .eyebrow { color: var(--brand-cream) !important; -webkit-text-fill-color: currentColor; font-weight: 700; font-size: 12.5px; text-shadow: 0 1px 12px rgb(0 0 0 / .85); }
+.abn-closing h2 { text-shadow: 0 2px 22px rgb(0 0 0 / .8), 0 0 3px rgb(0 0 0 / .5); }
+.abn-closing h2 em { color: #F1E8FF !important; -webkit-text-fill-color: currentColor; }
+.abn-closing .invitation-shade { background: radial-gradient(ellipse 70% 62% at 50% 50%, rgb(0 0 0 / .68), rgb(0 0 0 / .38) 65%, rgb(0 0 0 / .2) 100%) !important; }
+
+/* Laptop: photo on the left and the words on the right, as in the Lovable design. */
+@media (width >= 1024px) {
+  .house-scene .house-photo { margin-inline: 0 auto; }
+}
+
+/* "A place to belong." as in the Lovable design (tall arched doorway photo, plum-lilac italic second
+   line, a Join button), on the homepage's own wine colour so it matches the sections around it. */
+.house-scene { background: transparent !important; color: var(--brand-cream); }
+.house-scene > .page-width { padding-top: 96px !important; padding-bottom: 96px !important; }
+.house-scene .eyebrow { color: color-mix(in oklab, var(--brand-butter) 78%, white) !important; -webkit-text-fill-color: currentColor; }
+.house-scene .line-mask { color: var(--brand-cream); }
+.house-scene .line-mask:last-child { color: var(--brand-butter) !important; font-style: italic; }
+.house-scene .house-lede { color: color-mix(in oklab, var(--brand-cream) 86%, transparent) !important; opacity: 1 !important; }
+.house-scene .house-tags { color: color-mix(in oklab, var(--brand-cream) 68%, transparent); }
+.house-scene .house-photo { aspect-ratio: 4 / 5; max-width: 440px; width: 100%; border-radius: 999px 999px 28px 28px; overflow: hidden; }
+.house-scene .house-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52% !important; }
+@media (width < 1024px) { .house-scene .house-photo { margin-inline: auto; max-width: 380px; } }
+
+/* About closing as glassmorphism: the label, heading and buttons sit in a frosted glass panel (blurred,
+   translucent, thin light border) over the glossy ribbons, which stay vivid around it. */
+.abn-closing .invitation-shade { background: radial-gradient(ellipse 80% 70% at 50% 50%, rgb(0 0 0 / .12), rgb(0 0 0 / .28) 100%) !important; }
+.abn-closing .invitation-content {
+  width: min(780px, calc(100% - 2 * var(--gutter, 24px))); max-width: none; margin-inline: auto;
+  padding: clamp(28px, 4vw, 52px) clamp(22px, 4vw, 56px); border-radius: 30px; text-align: center;
+  background: linear-gradient(150deg, rgb(255 255 255 / .20), rgb(255 255 255 / .07));
+  border: 1px solid rgb(255 255 255 / .34);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35); backdrop-filter: blur(20px) saturate(1.35);
+  box-shadow: 0 30px 70px -28px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .4);
+}
+.abn-closing .invitation-content .button-row { justify-content: center; }
+.abn-closing .invitation-content .pill-glass { background: rgb(255 255 255 / .14); border-color: rgb(255 255 255 / .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.abn-closing h2, .abn-closing .eyebrow { text-shadow: 0 1px 14px rgb(0 0 0 / .55); }
+@media (width <= 700px) { .abn-closing .invitation-content { width: calc(100% - 32px); border-radius: 24px; } }
+@media (prefers-reduced-transparency: reduce) { .abn-closing .invitation-content { background: rgb(30 12 24 / .82); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* Room details panel, more polished: a soft light-to-colour gradient, a bigger icon with a ring, a larger title, and "Who it's for" / "How to take part" each in
+   its own frosted card instead of plain lines. It still takes the colour of the room you picked. */
+.co-room-detail { position: relative; overflow: hidden; --dcard: rgb(255 255 255 / .42); --dline: rgb(35 31 28 / .22); }
+.page-beige .co-room-detail[data-room="3"] { --dcard: rgb(255 255 255 / .12); --dline: rgb(247 241 232 / .3); }
+.co-room-detail::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 90% 45% at 50% 0%, rgb(255 255 255 / .55), transparent 70%);
+}
+.co-room-detail > * { position: relative; z-index: 1; }
+.co-room-detail .eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--dcard); opacity: 1 !important; font-weight: 700; letter-spacing: .16em; }
+.co-room-detail-icon { width: 64px !important; height: 64px !important; box-shadow: 0 0 0 7px rgb(255 255 255 / .38), 0 14px 26px -10px rgb(0 0 0 / .45); }
+.co-room-detail-icon svg { width: 26px; height: 26px; }
+.co-room-detail h3 { font-size: clamp(30px, 2.6vw, 38px) !important; line-height: 1.05; margin-top: 6px; }
+.co-room-detail .co-room-offers { font-size: 16px; line-height: 1.55; max-width: 24em; margin-inline: auto; }
+.co-room-detail dl { display: grid; gap: 12px; width: 100%; margin-top: 8px; }
+.co-room-detail dl > div { border: 0 !important; padding: 14px 16px !important; border-radius: 18px; background: var(--dcard); text-align: left; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
+.co-room-detail dt { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-weight: 700; letter-spacing: .14em; opacity: .8; }
+.co-room-detail dt::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: currentColor; opacity: .7; }
+.co-room-detail dd { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.co-room-detail .pill-light { box-shadow: 0 14px 26px -12px rgb(0 0 0 / .55) !important; }
+.co-room-detail .eyebrow { width: fit-content; max-width: 100%; margin-inline: auto; }
