@@ -29,8 +29,8 @@ export function LearningPage() {
                 {"Clinical supervision "}
                 <ArrowDown aria-hidden="true" size={16} />
               </a>
-              <a className="text-link" href="#workshops">
-                {"Learning beyond textbooks "}
+              <a className="pill pill-light" href="#workshops">
+                {"Learning beyond borders "}
                 <ArrowDown aria-hidden="true" size={16} />
               </a>
             </div>
@@ -59,46 +59,34 @@ export function LearningPage() {
             <br />
             <em>to be held.</em>
           </h2>
-          <ul className="lex-ways">
+          <p className="le-why">Supervision gives you a steady place to think through your cases, so you never carry the work alone.</p>
+          <ul className="lex-ways lex-ways-text">
             {(
               [
                 {
                   Icon: User,
-                  n: "01",
                   title: "Individual supervision",
+                  text: "One-to-one supervision focused on your cases, your development and the particular demands of your practice.",
                   cta: "Ask about individual supervision",
-                  pos: "50% 45%", img: "/images/le-individual-arch.jpg",
                 },
                 {
                   Icon: Users,
-                  n: "02",
                   title: "Group supervision",
+                  text: "Small groups that learn from each other’s work, guided by a supervisor. Formats and availability will vary; we’ll share what’s open as it becomes available.",
                   cta: "Ask about group supervision",
-                  pos: "50% 55%", img: "/images/le-group-arch.jpg",
                 },
               ] as const
-            ).map(({ Icon, n, title, cta, pos, img }) => (
+            ).map(({ Icon, title, text, cta }) => (
               <li key={title}>
-                <div className="lex-way-media" aria-hidden="true">
-                  <img
-                    src={img}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: pos, transformOrigin: pos }}
-                  />
-                  <span className="lex-way-badge">
-                    <Icon size={18} aria-hidden="true" />
-                    {n}
-                  </span>
-                </div>
-                <div className="lex-way-body">
-                  <h3>{title}</h3>
-                  <ContactLink className="text-link" template={{ subject: title, body: title.startsWith("Group") ? CONTACT.group.body : CONTACT.individual.body }}>
-                    {cta}
-                    <ArrowRight aria-hidden="true" size={16} />
-                  </ContactLink>
-                </div>
+                <span className="lex-way-icon" aria-hidden="true">
+                  <Icon size={18} />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <ContactLink className="text-link" template={{ subject: title, body: title.startsWith("Group") ? CONTACT.group.body : CONTACT.individual.body }}>
+                  {cta}
+                  <ArrowRight aria-hidden="true" size={16} />
+                </ContactLink>
               </li>
             ))}
           </ul>
@@ -165,11 +153,11 @@ export function LearningPage() {
             <div>
               <p className="eyebrow">Workshops</p>
               <h2 id="workshops-title">
-                Learning <em>beyond textbooks.</em>
+                Learning <em>beyond borders.</em>
               </h2>
             </div>
             <div className="wkl-intro">
-              <p className="wkl-lead" id="cross-cultural">Practical workshops across cultures and clinical contexts.</p>
+              <p className="wkl-lead" id="cross-cultural">Your clients bring cultures and contexts no textbook covers. These practical workshops help you meet them well.</p>
               <p>Dates are being confirmed. Register your interest and you&rsquo;ll hear first when places open.</p>
             </div>
           </div>

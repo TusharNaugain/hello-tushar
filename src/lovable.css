@@ -2913,3 +2913,42 @@ html body .abn-founder strong { font-size: 17px !important; font-weight: 600; }
 .auradeck-scope.theme-practice :is(.header-actions, #mobile-menu) .pill-glass:hover {
   background: color-mix(in oklab, var(--brand-ink) 8%, transparent) !important;
 }
+
+/* "The session ends. Auradeck holds the rest.": the small labels were a faint light purple. The
+   eyebrow, the times and the paragraph are now full cream so the small letters can be read. */
+.theme-home .work-behind :is(.eyebrow, .work-behind-time) { color: var(--brand-cream) !important; -webkit-text-fill-color: currentColor; }
+.theme-home .work-behind .work-behind-lede { color: var(--brand-cream) !important; -webkit-text-fill-color: currentColor; }
+
+/* Reviews: smaller cards that fit their one sentence (no tall, half-empty boxes), centred as a row. */
+.home-reviews .reviews-track { justify-content: center; align-items: flex-start !important; gap: 16px !important; }
+.home-reviews .review-card { flex: 0 1 300px !important; }
+.home-reviews .review-card .review-bubble { height: auto; padding: 16px 18px 14px; gap: 10px; border-radius: 18px; }
+.home-reviews .review-quote-open { height: 18px; font-size: 40px; }
+.home-reviews .review-card .review-bubble blockquote p { font-size: clamp(17px, 1.35vw, 19px); }
+.home-reviews .review-card .review-bubble figcaption { padding-top: 10px; }
+@media (width <= 640px) { .home-reviews .review-card { flex: none !important; width: 100%; } }
+
+/* Homepage closing ("There is more to your work."): runs edge to edge, not a framed box. */
+.theme-home .invitation { width: 100% !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.auradeck-page.theme-home { padding-bottom: 0 !important; }
+
+/* House page Room 03 sits on wine on the beige page: its words go light so they can be read. */
+.page-beige .co-house-room-wrap:nth-child(3) .co-house-room { color: var(--rosewall, #F7F1E8); }
+
+/* Professional Development: a simple one-line "why" under "Two ways to be held." */
+.le-formats .le-why { margin: 14px 0 0; max-width: 36em; font-family: var(--font-sans); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; font-weight: 500; color: color-mix(in oklab, var(--brand-ink) 80%, transparent); }
+
+/* "Two ways to be held.": two calm text cards as in the earlier Lovable Learning page (no photos):
+   a small round icon, the title, one or two lines on what it is, and the ask-about link. */
+.le-formats .lex-ways.lex-ways-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: clamp(28px, 3.4vw, 44px); padding: 0; list-style: none; }
+.lex-ways-text > li {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(24px, 2.6vw, 34px);
+  border-radius: 26px; background: color-mix(in oklab, var(--rosewall, #F7F1E8) 72%, transparent);
+  border: 1px solid color-mix(in oklab, var(--brand-wine) 16%, transparent); overflow: visible;
+}
+.lex-ways-text > li:last-child { border-top-right-radius: 90px; }
+.lex-ways-text .lex-way-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand-wine); color: var(--rosewall, #F7F1E8); }
+.lex-ways-text h3 { margin: 4px 0 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; }
+.lex-ways-text p { margin: 0; max-width: 34em; font-family: var(--font-sans); font-size: 15.5px; line-height: 1.6; color: color-mix(in oklab, var(--brand-ink) 78%, transparent); }
+.lex-ways-text .text-link { margin-top: 6px; }
+@media (width <= 700px) { .le-formats .lex-ways.lex-ways-text { grid-template-columns: 1fr; } .lex-ways-text > li:last-child { border-top-right-radius: 60px; } }
