@@ -427,10 +427,10 @@ function FeatureCarousel() {
 /* ---------------- 5. Private by design: notes folder ---------------- */
 
 const STATS = [
-  { value: "AES-256", label: "GCM, at rest" },
-  { value: "Your own key", label: "One per practice" },
-  { value: "DPDP", label: "Consent first" },
-  { value: "0", label: "Client accounts" },
+  { value: "Locked", label: "Your notes are stored in a secret code" },
+  { value: "Your key", label: "Only your practice can open them" },
+  { value: "Client says yes", label: "Nothing is shared without it" },
+  { value: "No logins", label: "Your clients never need an account" },
 ];
 
 function PrivateFolder() {
@@ -505,7 +505,7 @@ function PrivateFolder() {
               <Lock size={18} />
             </span>
             <span className="pmx-folder-label">Clinical notes</span>
-            <span className="pmx-folder-meta">Encrypted with your practice key</span>
+            <span className="pmx-folder-meta">Locked with your own key</span>
             <span className="pmx-sr">{open ? "Close the folder" : "Open the folder"}</span>
           </button>
         </div>

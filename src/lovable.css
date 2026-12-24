@@ -2695,10 +2695,6 @@ html body .abn-founder strong { font-size: 17px !important; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { .wkl-row { transition: none; } }
 
-/* Homepage House section: the paragraph about the House sits under "Practice can be solitary."
-   below the photo (team review: "Entire text will be with practice can be solitary"). */
-.house-scene .house-lede.house-lede-under { max-width: 640px; margin: 12px 0 0 auto; text-align: center; }
-@media (width < 1024px) { .house-scene .house-lede.house-lede-under { margin-inline: auto; } }
 
 /* Homepage reviews as small frosted-glass cards (Prerna: "boxes too big", "explore glass morphism",
    "to hold one sentence"). No speech-bubble tail or puffy peach finish; the quote is one line of
@@ -2805,7 +2801,7 @@ html body .abn-founder strong { font-size: 17px !important; font-weight: 600; }
    the fan, so the words stay inside the part that shows and wrap ("Your own / key") instead of
    running under the next card. */
 @media (width > 700px) {
-  .pmx-folder-papers strong, .pmx-folder-papers span { max-width: 60%; overflow-wrap: break-word; }
+  .pmx-folder-papers strong, .pmx-folder-papers span { max-width: 54%; overflow-wrap: break-word; }
   .pmx-folder-papers li:last-child strong, .pmx-folder-papers li:last-child span { max-width: none; }
   .pmx-folder-papers strong { font-size: clamp(20px, 1.8vw, 26px); }
 }
@@ -2952,3 +2948,23 @@ html body .abn-founder strong { font-size: 17px !important; font-weight: 600; }
 .lex-ways-text p { margin: 0; max-width: 34em; font-family: var(--font-sans); font-size: 15.5px; line-height: 1.6; color: color-mix(in oklab, var(--brand-ink) 78%, transparent); }
 .lex-ways-text .text-link { margin-top: 6px; }
 @media (width <= 700px) { .le-formats .lex-ways.lex-ways-text { grid-template-columns: 1fr; } .lex-ways-text > li:last-child { border-top-right-radius: 60px; } }
+
+/* Workshops heading and intro: both columns start on the same line (the intro's first line lines up
+   with the top of "Learning beyond borders.") instead of the heading hanging lower than the text. */
+.le-workshops .wkl-head { align-items: start !important; }
+.le-workshops .wkl-intro { padding-top: 0; }
+@media (width > 700px) { .le-workshops .wkl-intro { margin-top: var(--wkl-offset, 0px); } }
+
+/* "Two ways to be held.": the two cards get a soft lilac so they stand out from the beige page
+   (cream on beige blended in and nothing drew the eye). */
+.lex-ways-text > li {
+  background: color-mix(in oklab, var(--brand-lilac, #C9B3F4) 42%, #FBF7F0) !important;
+  border-color: color-mix(in oklab, var(--brand-lilac, #C9B3F4) 70%, var(--brand-wine)) !important;
+  box-shadow: 0 18px 36px -24px color-mix(in oklab, var(--brand-wine) 45%, transparent);
+}
+.lex-ways-text p { color: color-mix(in oklab, var(--brand-ink) 86%, transparent); }
+
+/* About closing uses the glossy ribbon image: keep the ribbons in view, and a soft dark glow behind
+   the words so they read over the bright highlights. */
+.abn-closing > img[src*="about-closing-swirl"] { object-fit: cover; object-position: 55% 50%; }
+.abn-closing .invitation-shade { background: radial-gradient(ellipse 58% 55% at 50% 52%, rgb(0 0 0 / .55), rgb(0 0 0 / .25) 70%, rgb(0 0 0 / .15) 100%) !important; }

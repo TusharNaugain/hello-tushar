@@ -13,6 +13,11 @@ export function HouseScene() {
               lines={["A place", "to belong."]}
               className="font-display text-[clamp(3.2rem,9vw,9rem)]"
             />
+            <p className="house-lede">
+              The House is a professional community built around
+              referrals, peer learning and the simple relief of being among people who understand
+              the work.
+            </p>
             <div className="house-actions">
               <Link to="/house-of-therapists" className="pill pill-light">
                 Enter the House <ArrowRight aria-hidden="true" size={18} />
@@ -30,11 +35,6 @@ export function HouseScene() {
               />
             </figure>
             <p className="house-photo-caption">Practice can be solitary.</p>
-            <p className="house-lede house-lede-under">
-              The House is a professional community built around
-              referrals, peer learning and the simple relief of being among people who understand
-              the work.
-            </p>
           </Reveal>
         </div>
       </div>
