@@ -3223,3 +3223,8 @@ html .auradeck-scope .site-footer { background: #4A1D4C !important; color: var(-
   box-shadow: 0 22px 46px -24px rgb(35 31 28 / .45), inset 0 1px 0 rgb(255 255 255 / 1), inset 0 -1px 0 rgb(255 255 255 / .35) !important;
 }
 @media (hover: none), (width <= 800px) { .lex-ways-text > li { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); } }
+
+/* Supervision cards: no shadow below or at the corners. The soft light behind the glass stays inside the
+   two cards (nothing spills below them), and the cards carry only a bright inner edge, no outer shadow. */
+.le-formats .lex-ways-text::before { inset: 0 !important; }
+.lex-ways-text > li { box-shadow: inset 0 1px 0 rgb(255 255 255 / 1), inset 0 -1px 0 rgb(255 255 255 / .35) !important; }
