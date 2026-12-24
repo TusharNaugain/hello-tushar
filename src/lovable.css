@@ -3174,3 +3174,34 @@ html .auradeck-scope .site-footer { background: #4A1D4C !important; color: var(-
 .house-scene .line-mask:first-child { margin-right: .26em; }
 @media (width >= 1024px) { .house-scene h2 { font-size: clamp(2.6rem, 4.3vw, 4.8rem) !important; } }
 .le-supervisors .section-heading .eyebrow { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; }
+
+/* ===== Phones and touch screens: lighter on the processor =====
+   Measured while scrolling the homepage: the long, always-running photo and glow animations were the
+   biggest cost, then the many blurred glass layers. On phones the slow background loops stop (the
+   small tap hints keep going) and the glass blur is smaller or off. */
+@media (hover: none), (width <= 800px) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; }
+  .room-tap-icon::after, .room-tap-icon svg, .co-house-room:not(.is-active) .co-house-room-enter svg,
+  .growth-tip, .hr-hint svg { animation-iteration-count: infinite !important; }
+  .opening-image, .ab-hero-scene img, .invitation > img, .pm-invite > img { will-change: auto !important; }
+  /* big glass cards: a smaller blur; small chips and badges: none */
+  .home-reviews .review-card .review-bubble, .co-room-detail dl > div, .lex-ways-text > li,
+  .co-invite .pill-glass, .session-hero .pill-glass, .pill-glass, .pmx-folder-front {
+    -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important;
+  }
+  .pmx-bands::before, .pmx-card-icon, .lex-way-badge, .abx-pillars .ab-pillar-number, .abx-letter-scene .abx-sheet {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+}
+
+/* Phones: the biggest soft shadows (60-80px blur on the three doors, the dashboard preview, the review
+   cards and the House photo) cost the most while scrolling, so they use a smaller blur there. Same
+   colours, slightly tighter. */
+@media (hover: none), (width <= 800px) {
+  .portal { box-shadow: 0 0 0 1px rgb(201 179 244 / .35), 0 14px 28px -10px rgb(25 12 35 / .5) !important; }
+  .casement-sash { box-shadow: 0 0 0 1px inset rgb(60 25 55 / .35), 0 6px 14px 0 rgb(60 25 55 / .5) !important; }
+  .casement-frame { box-shadow: 0 0 10px 0 inset rgb(60 25 55 / .55) !important; }
+  .workspace-preview { box-shadow: 0 14px 30px -12px rgb(10 25 18 / .4) !important; }
+  .home-reviews .review-card .review-bubble { box-shadow: 0 8px 18px -10px rgb(25 12 35 / .55), 0 1px 0 0 inset rgb(255 255 255 / .25) !important; }
+  .house-scene .house-photo { box-shadow: 0 14px 30px -14px rgb(60 25 55 / .4) !important; }
+}

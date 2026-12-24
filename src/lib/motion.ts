@@ -35,18 +35,25 @@ export function useInView<T extends HTMLElement>(threshold = 0.2) {
 }
 
 /** Progress 0..1 of an element passing through the viewport. */
-export function useScrollProgress<T extends HTMLElement>() {
+export function useScrollProgress<T extends HTMLElement>(step = 0.015) {
   const ref = useRef<T>(null);
   const [p, setP] = useState(0);
   useEffect(() => {
     let raf = 0;
+    let last = -1;
     const tick = () => {
       const el = ref.current;
       if (el) {
         const r = el.getBoundingClientRect();
+        // Far above or below the viewport: nothing to update (saves a re-render on every scroll frame).
+        if (r.bottom < -window.innerHeight || r.top > window.innerHeight * 2) return;
         const total = r.height - window.innerHeight;
-        const v = total > 0 ? -r.top / total : 0;
-        setP(Math.min(1, Math.max(0, v)));
+        const v = Math.min(1, Math.max(0, total > 0 ? -r.top / total : 0));
+        // Re-render only when the value moved by a visible step (or reached either end).
+        if (Math.abs(v - last) >= step || ((v === 0 || v === 1) && v !== last)) {
+          last = v;
+          setP(v);
+        }
       }
     };
     const on = () => {
@@ -183,17 +190,21 @@ function setup(): () => void {
 
     // 2. Parallax (uses the independent `translate` property so hover transforms keep working).
     const para: Array<[HTMLElement, number]> = [];
-    for (const [sel, f] of PARALLAX) for (const el of document.querySelectorAll<HTMLElement>(`main ${sel}`)) para.push([el, f]);
+    // Touch screens skip the parallax: it makes the page work on every scroll frame and feels laggy there.
+    if (fine) for (const [sel, f] of PARALLAX) for (const el of document.querySelectorAll<HTMLElement>(`main ${sel}`)) para.push([el, f]);
     let raf = 0;
     const paint = () => {
       raf = 0;
       const vh = window.innerHeight;
+      // Read every position first, then write, so the browser lays the page out once per frame.
+      const writes: Array<[HTMLElement, string]> = [];
       for (const [el, f] of para) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > vh + 200) continue;
         const dy = r.top + r.height / 2 - vh / 2;
-        el.style.translate = `0 ${(-dy * f).toFixed(1)}px`;
+        writes.push([el, `0 ${(-dy * f).toFixed(1)}px`]);
       }
+      for (const [el, v] of writes) el.style.translate = v;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(paint);

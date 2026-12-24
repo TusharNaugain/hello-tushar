@@ -42,7 +42,7 @@ const VERIFY = [
   "Degree certificate or CV (shared privately with an admin)",
 ];
 
-type Errors = Partial<Record<"name" | "whatsapp" | "qualification" | "role" | "years" | "rooms" | "rules" | "visibility", string>>;
+type Errors = Partial<Record<"name" | "whatsapp" | "qualification" | "role" | "years" | "rooms" | "visibility", string>>;
 
 function Choice({
   type,
@@ -129,7 +129,6 @@ export function HouseJoinForm() {
     else if (role.startsWith("Other") && !text("roleOther")) errs.role = "Please tell us your role.";
     if (!/^\d{1,2}$/.test(text("years"))) errs.years = "Please enter completed years as a number (0 if you’re just starting out).";
     if (rooms.length === 0) errs.rooms = "Please choose at least one room.";
-    if (!fd.get("rules")) errs.rules = "Please confirm you’ve read and agree to the House Rules.";
     if (!fd.get("visibility")) errs.visibility = "Please confirm this to continue.";
     setErrors(errs);
     const first = Object.keys(errs)[0];
@@ -356,15 +355,6 @@ export function HouseJoinForm() {
           </Field>
         </fieldset>
       )}
-
-      <div className="hf-field" id="field-rules">
-        <Choice type="checkbox" name="rules" value="yes" label="I’ve read the House Rules and Community Privacy Notice and agree to follow the House Rules." />
-        {errors.rules && (
-          <p className="hf-error" role="alert">
-            {errors.rules}
-          </p>
-        )}
-      </div>
 
       <Field id="visibility" label="Phone number visibility" required error={errors.visibility}>
         <Choice type="checkbox" name="visibility" value="yes" label="I understand that my phone number may be visible to other members in WhatsApp groups I join." />
