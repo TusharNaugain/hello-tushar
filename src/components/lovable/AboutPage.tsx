@@ -179,7 +179,7 @@ export function AboutPage() {
               {"Talk to our team "}
               <ArrowRight aria-hidden="true" size={16} />
             </ContactLink>
-            <a className="pill pill-glass" href="https://app.getauradeck.com/request-access">
+            <a className="pill pill-light" href="https://app.getauradeck.com/request-access">
               Get early access
             </a>
           </div>

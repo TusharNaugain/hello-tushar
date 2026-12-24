@@ -197,7 +197,7 @@ export function LearningPage() {
               {"Explore Practice Management "}
               <ArrowRight aria-hidden="true" size={16} />
             </Link>
-            <Link to="/house-of-therapists" className="pill pill-glass">
+            <Link to="/house-of-therapists" className="pill pill-light">
               Visit House of Therapists
             </Link>
           </div>
