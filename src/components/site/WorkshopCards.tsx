@@ -3,7 +3,7 @@ import { ContactLink } from "@/components/site/ContactLink";
 
 /** Workshops, as an "on the calendar" list (one for now). Dates and facilitators are still being confirmed. */
 const WORKSHOPS = [
-  { title: "Workshop title", lead: "Led by — facilitator name", where: "Online" },
+  { title: "Workshop title", lead: "Led by facilitator name", where: "Online" },
 ];
 
 /** Workshops on the Professional Development page: one row per workshop with an arch date badge. */

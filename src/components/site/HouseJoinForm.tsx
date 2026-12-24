@@ -357,15 +357,14 @@ export function HouseJoinForm() {
         </fieldset>
       )}
 
-      <Field
-        id="rules"
-        label="House Rules and Community Privacy Notice"
-        required
-        help="Please review the official House Rules and Community Privacy Notice before proceeding."
-        error={errors.rules}
-      >
+      <div className="hf-field" id="field-rules">
         <Choice type="checkbox" name="rules" value="yes" label="I’ve read the House Rules and Community Privacy Notice and agree to follow the House Rules." />
-      </Field>
+        {errors.rules && (
+          <p className="hf-error" role="alert">
+            {errors.rules}
+          </p>
+        )}
+      </div>
 
       <Field id="visibility" label="Phone number visibility" required error={errors.visibility}>
         <Choice type="checkbox" name="visibility" value="yes" label="I understand that my phone number may be visible to other members in WhatsApp groups I join." />

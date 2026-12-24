@@ -82,9 +82,9 @@ export function AboutPage() {
           </div>
           <div className="abn-letter-body">
             <p className="abn-letter-open">
-              When I was training to become a psychologist, I spent years learning how to support people. Very little
+              {"\u201C"}When I was training to become a psychologist, I spent years learning how to support people. Very little
               of that training prepared me for what it meant to build a practice, find the right supervision, navigate
-              professional relationships or even figure out how much to charge for a session.
+              professional relationships or even figure out how much to charge for a session.{"\u201D"}
             </p>
             <p>When I started practising, I realised how much of being a therapist involved figuring things out on your own.</p>
             <p>
@@ -160,11 +160,11 @@ export function AboutPage() {
 
       <section className="invitation abn-closing" aria-labelledby="about-closing-title">
         <img
-          src="/images/about-closing-swirl.jpg"
-          width={980}
-          height={549}
+          src="/images/lovable/closing-run.webp"
+          width={736}
+          height={1104}
           loading="lazy"
-          alt="Ribbons of glossy dark red, green and cream flowing against a black background"
+          alt="A person in white running across windswept grass under a deep blue sky"
         />
         <div className="invitation-shade" />
         <div className="page-width invitation-content">

@@ -58,16 +58,8 @@ export function Reviews() {
   };
 
   return (
-    <section className="home-reviews" aria-labelledby="reviews-title">
+    <section className="home-reviews" aria-label="What clinicians say about Auradeck">
       <div className="page-width">
-        <div className="reviews-heading">
-          <p className="eyebrow">From early access</p>
-          <h2 id="reviews-title">
-            What real clinicians
-            <br />
-            <em>are saying.</em>
-          </h2>
-        </div>
         <div className="reviews-carousel">
           <button
             type="button"

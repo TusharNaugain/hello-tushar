@@ -461,9 +461,10 @@ function PrivateFolder() {
           Data privacy is <em>taken care of!</em>
         </h2>
         <p className="body-copy">
-          Clinical notes are encrypted at rest with AES-256-GCM, under a key of their own for every
-          practice. Referrals share only basic details and your handoff note, and only after your
-          client says yes. Your private notes never travel.
+          Clinical notes are protected with bank-grade encryption (AES-256-GCM, the same standard
+          banks use), under a key of their own for every practice. Referrals share only basic
+          details and your handoff note, and only after your client says yes. Your private notes
+          never travel.
         </p>
         <a className="text-link" href="#faq">
           {"How notes are protected "}

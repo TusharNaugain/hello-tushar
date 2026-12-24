@@ -6,6 +6,12 @@ import { ContactLink } from "@/components/site/ContactLink";
 import { WorkshopCards } from "@/components/site/WorkshopCards";
 import { CONTACT } from "@/lib/contact";
 
+/** The supervisor profile shown on this page. Add `photo` (a path under /images) when her photo is ready. */
+const PRERNA: { name: string; linkedin: string; photo?: string } = {
+  name: "Prerna Yadav",
+  linkedin: "https://www.linkedin.com/in/prerna-yadav-6b017220b/",
+};
+
 export function LearningPage() {
   return (
     <div className="auradeck-page theme-learning page-beige">
@@ -55,8 +61,7 @@ export function LearningPage() {
         <div className="page-width">
           <p className="eyebrow">Clinical supervision</p>
           <h2 id="formats-title">
-            Two ways
-            <br />
+            {"Two ways "}
             <em>to be held.</em>
           </h2>
           <p className="le-why">Supervision gives you a steady place to think through your cases, so you never carry the work alone.</p>
@@ -98,8 +103,7 @@ export function LearningPage() {
             <div>
               <p className="eyebrow">In collaboration with Auradeck</p>
               <h2 id="supervisors-title">
-                The supervisors
-                <br />
+                {"The supervisors "}
                 <em>beside you.</em>
               </h2>
             </div>
@@ -112,22 +116,23 @@ export function LearningPage() {
             </div>
           </div>
           <ul className="lex-supervisors">
-            <li className="lex-soon">
-              <div className="lex-avatars" aria-hidden="true">
-                <span><User size={20} strokeWidth={1.4} /></span>
-                <span><User size={20} strokeWidth={1.4} /></span>
-                <span><User size={20} strokeWidth={1.4} /></span>
+            <li className="le-supervisor le-supervisor-profile">
+              <div className="lsp-photo">
+                {PRERNA.photo ? (
+                  <img src={PRERNA.photo} alt={PRERNA.name} loading="lazy" decoding="async" />
+                ) : (
+                  <span className="lsp-initials" aria-hidden="true">PY</span>
+                )}
               </div>
-              <p className="eyebrow">Profiles coming soon</p>
-              <h3>Supervisors are joining now.</h3>
-              <p className="le-focus">
-                Each profile will show credentials, approach and whether they offer individual or
-                group supervision. Tell us what you need and we’ll introduce you as places open.
-              </p>
-              <ContactLink className="pill pill-light" topic="supervision">
-                {"Tell us what you need "}
-                <ArrowRight aria-hidden="true" size={16} />
-              </ContactLink>
+              <div className="lsp-body">
+                <p className="eyebrow">Supervisor</p>
+                <h3>{PRERNA.name}</h3>
+                <p className="le-focus">Supervising with Auradeck.</p>
+                <a className="text-link" href={PRERNA.linkedin} target="_blank" rel="noopener noreferrer">
+                  View on LinkedIn
+                  <ArrowRight aria-hidden="true" size={16} />
+                </a>
+              </div>
             </li>
             <li className="le-supervisor le-supervisor-invite">
               <p className="eyebrow">For supervisors</p>
