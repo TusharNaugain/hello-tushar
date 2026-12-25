@@ -37,6 +37,10 @@ export const CONTACT = {
     subject: "Supervising with Auradeck",
     body: `${hi}I would like to supervise with Auradeck.\n\nName:\nProfession and registration number:\nYears of supervising:\nApproach / modalities:\nIndividual, group or both:\nLink to a profile (LinkedIn or website):\nAvailability:\n`,
   },
+  trainee: {
+    subject: "Supervision for trainees",
+    body: `${hi}I am a trainee and would like to ask about supervision.\n\nName:\nCourse or programme and year:\nOnline or in person (and city):\nLanguage(s):\nWhat I would like help with:\nPreferred days and times:\n`,
+  },
   workshop: {
     subject: "Workshop interest",
     body: `${hi}Please let me know when workshop places open.\n\nName:\nProfession:\nFormat I am interested in (online workshop, in person, online series):\nCity (for in person):\nTopics I would like:\n`,

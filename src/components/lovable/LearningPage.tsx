@@ -144,20 +144,20 @@ export function LearningPage() {
                 <li>Group</li>
               </ul>
             </li>
-            <li className="le-supervisor">
-              <div className="le-portrait" aria-hidden="true">
-                <User aria-hidden="true" size={38} strokeWidth={1.3} />
-              </div>
+            <li className="le-supervisor le-supervisor-invite">
               <p className="eyebrow">For trainees</p>
-              <h3>Still in training?</h3>
-              <p className="le-credentials">Students, interns and early-career therapists</p>
+              <h3>
+                {"Grow with "}
+                <em>Auradeck.</em>
+              </h3>
               <p className="le-focus">
-                Bring your first cases, your doubts and the questions you’re afraid to ask. A steady
-                place to build your confidence while you learn.
+                If you are a student or an early-career therapist looking for supervision, tell us
+                what you need and we’ll introduce you as places open.
               </p>
-              <ul className="le-tags">
-                <li>Trainees</li>
-              </ul>
+              <ContactLink className="pill pill-dark" topic="trainee">
+                {"Get in touch "}
+                <ArrowRight aria-hidden="true" size={16} />
+              </ContactLink>
             </li>
             <li className="le-supervisor le-supervisor-invite">
               <p className="eyebrow">For supervisors</p>
