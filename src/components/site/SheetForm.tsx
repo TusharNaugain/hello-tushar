@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { sendForm, type FormValue } from "@/lib/forms";
+import { useFormTracking } from "@/lib/useFormTracking";
 
 /**
  * A form described as data: each field has a question, a sheet column title and a kind.
@@ -44,6 +45,7 @@ function check(f: FieldDef, values: string[]): string | undefined {
 export function SheetForm({ tab, fields, note, doneTitle, doneText }: Props) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "failed">("idle");
+  const track = useFormTracking(tab);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -57,6 +59,7 @@ export function SheetForm({ tab, fields, note, doneTitle, doneText }: Props) {
     setErrors(errs);
     const first = fields.find((f) => errs[f.id]);
     if (first) {
+      track.validationError(fields.filter((f) => errs[f.id]).map((f) => f.id));
       document.getElementById(`field-${first.id}`)?.scrollIntoView({ block: "center" });
       return;
     }
@@ -68,6 +71,8 @@ export function SheetForm({ tab, fields, note, doneTitle, doneText }: Props) {
     }
     const sent = await sendForm(tab, data, String(fd.get("website") ?? ""));
     setState(sent ? "done" : "failed");
+    if (sent) track.submitted();
+    else track.failed();
   }
 
   if (state === "done")
@@ -79,7 +84,7 @@ export function SheetForm({ tab, fields, note, doneTitle, doneText }: Props) {
     );
 
   return (
-    <form className="hf-form" onSubmit={onSubmit} noValidate>
+    <form className="hf-form" onSubmit={onSubmit} onFocus={track.onFocus} noValidate data-clarity-mask="True">
       {note && <p className="hf-note">{note}</p>}
       {fields.map((f) => {
         const err = errors[f.id];

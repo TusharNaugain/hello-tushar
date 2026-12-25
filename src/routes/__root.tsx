@@ -1,4 +1,5 @@
 import { AnalyticsConsent } from "@/components/site/AnalyticsConsent";
+import { trackEvent } from "@/lib/analytics";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -24,6 +25,9 @@ import { QuietHourBanner } from "@/components/site/QuietHour";
 import { PortalProvider } from "@/components/site/Portal";
 
 function NotFoundComponent() {
+  useEffect(() => {
+    trackEvent("page_not_found", { page_path: window.location.pathname });
+  }, []);
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">

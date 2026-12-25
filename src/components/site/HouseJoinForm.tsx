@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { sendForm, type FormValue } from "@/lib/forms";
+import { useFormTracking } from "@/lib/useFormTracking";
 
 /**
  * "Join the House of Therapists" application, from the team's doc
@@ -137,6 +138,7 @@ export function HouseJoinForm() {
   const [role, setRole] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "failed">("idle");
+  const track = useFormTracking(FORM_NAME);
 
   const has = (id: string) => rooms.includes(id);
   const toggleRoom = (id: string, on: boolean) =>
@@ -159,6 +161,7 @@ export function HouseJoinForm() {
     setErrors(errs);
     const first = Object.keys(errs)[0];
     if (first) {
+      track.validationError(Object.keys(errs));
       document.getElementById(`field-${first}`)?.scrollIntoView({ block: "center" });
       return;
     }
@@ -170,6 +173,8 @@ export function HouseJoinForm() {
     }
     const sent = await sendForm(FORM_NAME, data, text("website"));
     setState(sent ? "done" : "failed");
+    if (sent) track.submitted();
+    else track.failed();
   }
 
   if (state === "done")
@@ -183,7 +188,7 @@ export function HouseJoinForm() {
     );
 
   return (
-    <form className="hf-form" onSubmit={onSubmit} noValidate>
+    <form className="hf-form" onSubmit={onSubmit} onFocus={track.onFocus} noValidate data-clarity-mask="True">
       <p className="hf-note">Please do not share any client information.</p>
 
       <Field id="name" label="What’s your full name?" required error={errors.name}>
