@@ -3291,3 +3291,29 @@ html .auradeck-scope:is(.theme-community, .theme-about) .site-header:is(.is-soli
 
 /* "Clinical supervision" label above "Two ways to be held." is much bigger. */
 .le-formats .page-width > .eyebrow { font-size: clamp(18px, 2vw, 26px); letter-spacing: .14em; margin-bottom: 10px; }
+
+/* Learning closing ("Take what you learn back to your practice."): no pale fades at the top and bottom. */
+.page-beige .le-invite .co-invite-shade {
+  background: radial-gradient(ellipse 75% 55% at 50% 45%, rgb(25 12 35 / .55), rgb(25 12 35 / .25) 70%, transparent 100%) !important;
+}
+.theme-learning .le-invite::after { content: none !important; }
+
+/* Practice closing ("Have an idea, frustration, or feature you wish existed?"): the swirl photo runs edge to edge,
+   with a full-width frosted-glass band behind the words (glassmorphism, no box). */
+html .auradeck-page .pm-invite { min-height: min(80svh, 720px); background: #000; }
+html .auradeck-page .pm-invite > img { filter: none !important; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: none; animation: none !important; }
+html .auradeck-page .pm-invite .co-invite-shade { background: none !important; }
+html .auradeck-page .pm-invite::after { content: none !important; }
+html .auradeck-page .pm-invite .co-invite-content {
+  max-width: none; width: 100%; padding-block: clamp(48px, 9vh, 96px);
+  background: linear-gradient(180deg, rgb(255 255 255 / .16), rgb(255 255 255 / .07));
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  border-block: 1px solid rgb(255 255 255 / .28);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22);
+}
+html .auradeck-page .pm-invite h2, html .auradeck-page .pm-invite .eyebrow { color: #F7F1E8; text-shadow: 0 2px 22px rgb(0 0 0 / .45); }
+html .auradeck-page .pm-invite h2 em { color: #E2D3FB; -webkit-text-fill-color: currentColor; }
+@media (width <= 800px) { html .auradeck-page .pm-invite .co-invite-content { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); } }
+
+/* About: founder's LinkedIn link under the name */
+.abn-founder a { display: inline-block; margin-top: 2px; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }

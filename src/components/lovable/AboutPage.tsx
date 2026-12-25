@@ -76,7 +76,10 @@ export function AboutPage() {
               <span className="abn-monogram" aria-hidden="true">KA</span>
               <span>
                 <strong>Khushi Agarwal</strong>
-                <span>Psychologist and founder</span>
+                <span>Founder</span>
+                <a href="https://www.linkedin.com/in/khushi-agarwal-4242661aa/" target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
               </span>
             </div>
           </div>

@@ -150,7 +150,7 @@ export function PracticePage() {
         </div>
       </section>
       <section className="co-invite pm-invite" aria-labelledby="pm-closing-title">
-        <img src="/images/lovable/aurora.webp" width={736} height={1308} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <img src="/images/about-closing-swirl.jpg" width={980} height={549} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div className="co-invite-shade" aria-hidden="true" />
         <div className="page-width co-invite-content">
           <p className="eyebrow">Building Auradeck with therapists</p>
