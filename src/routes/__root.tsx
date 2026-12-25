@@ -104,6 +104,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: lovableCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
+    // Vercel Web Analytics: cookieless page-view counting (no personal data, no consent banner needed).
+    // The script only exists on Vercel; on localhost it 404s harmlessly. Page changes are tracked via history.
+    scripts: [
+      {
+        children:
+          "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};",
+      },
+      { src: "/_vercel/insights/script.js", defer: true },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
