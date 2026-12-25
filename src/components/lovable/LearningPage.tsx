@@ -123,7 +123,6 @@ export function LearningPage() {
                   <User aria-hidden="true" size={38} strokeWidth={1.3} />
                 )}
               </div>
-              <p className="eyebrow">Profile coming soon</p>
               <h3>{PRERNA.name}</h3>
               <p className="le-credentials">Credentials and registration</p>
               <p className="le-focus">Approach and areas of focus will appear here.</p>
@@ -149,12 +148,15 @@ export function LearningPage() {
               <div className="le-portrait" aria-hidden="true">
                 <User aria-hidden="true" size={38} strokeWidth={1.3} />
               </div>
-              <p className="eyebrow">Profile coming soon</p>
-              <h3>To be announced</h3>
-              <p className="le-credentials">Credentials and registration</p>
-              <p className="le-focus">Approach and areas of focus will appear here.</p>
+              <p className="eyebrow">For trainees</p>
+              <h3>Still in training?</h3>
+              <p className="le-credentials">Students, interns and early-career therapists</p>
+              <p className="le-focus">
+                Bring your first cases, your doubts and the questions you’re afraid to ask. A steady
+                place to build your confidence while you learn.
+              </p>
               <ul className="le-tags">
-                <li>Group</li>
+                <li>Trainees</li>
               </ul>
             </li>
             <li className="le-supervisor le-supervisor-invite">
