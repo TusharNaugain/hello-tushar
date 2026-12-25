@@ -3260,3 +3260,9 @@ html .auradeck-scope .site-footer { background: #4A1D4C !important; color: var(-
   .legal-table-wrap td { border: 0; padding: 4px 16px; }
   .legal-table-wrap td::before { content: attr(data-label); display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-wine); }
 }
+
+/* Footer: the Explore links stand in one tidy column (they were split into two uneven columns). */
+nav.footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+nav.footer-col .eyebrow { margin-bottom: 10px; }
+.site-footer .footer-col p.footer-news-fine { font-size: 13px; line-height: 1.5; }
+.site-footer .footer-col .footer-news-fine a { font-size: 13px; }

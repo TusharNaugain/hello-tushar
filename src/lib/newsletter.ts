@@ -12,7 +12,7 @@ export const notesRoles: NotesRole[] = ["Therapist", "Counsellor", "Student or t
 export type NotesSignup = { email: string; firstName?: string | undefined; role?: NotesRole | undefined; consent: boolean; website?: string | undefined };
 export type SubscribeResult = "ok" | "duplicate" | "server-error" | "spam";
 
-export const PRIVACY_URL = "https://www.getauradeck.com/privacy";
+export const PRIVACY_URL = "/privacy";
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const RATE_KEY = "auradeck-notes-attempts";
