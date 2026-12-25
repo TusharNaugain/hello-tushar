@@ -1,3 +1,4 @@
+import { AnalyticsConsent } from "@/components/site/AnalyticsConsent";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -150,6 +151,7 @@ function RootComponent() {
         </main>
         <SiteFooter />
         <NewsletterPopup />
+        <AnalyticsConsent />
         <CursorLight />
       </PortalProvider>
     </QueryClientProvider>

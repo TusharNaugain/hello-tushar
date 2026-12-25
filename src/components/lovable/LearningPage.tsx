@@ -6,10 +6,9 @@ import { ContactLink } from "@/components/site/ContactLink";
 import { WorkshopCards } from "@/components/site/WorkshopCards";
 import { CONTACT } from "@/lib/contact";
 
-/** The supervisor profile shown on this page. Add `photo` (a path under /images) when her photo is ready. */
-const PRERNA: { name: string; linkedin: string; photo?: string } = {
+/** The supervisor profile shown first on this page. Add `photo` (a path under /images) when her photo is ready. */
+const PRERNA: { name: string; photo?: string } = {
   name: "Prerna Yadav",
-  linkedin: "https://www.linkedin.com/in/prerna-yadav-6b017220b/",
 };
 
 export function LearningPage() {
@@ -115,24 +114,48 @@ export function LearningPage() {
               </p>
             </div>
           </div>
-          <ul className="lex-supervisors">
-            <li className="le-supervisor le-supervisor-profile">
-              <div className="lsp-photo">
+          <ul className="le-supervisor-list">
+            <li className="le-supervisor">
+              <div className="le-portrait" aria-hidden={PRERNA.photo ? undefined : true}>
                 {PRERNA.photo ? (
                   <img src={PRERNA.photo} alt={PRERNA.name} loading="lazy" decoding="async" />
                 ) : (
-                  <span className="lsp-initials" aria-hidden="true">PY</span>
+                  <User aria-hidden="true" size={38} strokeWidth={1.3} />
                 )}
               </div>
-              <div className="lsp-body">
-                <p className="eyebrow">Supervisor</p>
-                <h3>{PRERNA.name}</h3>
-                <p className="le-focus">Supervising with Auradeck.</p>
-                <a className="text-link" href={PRERNA.linkedin} target="_blank" rel="noopener noreferrer">
-                  View on LinkedIn
-                  <ArrowRight aria-hidden="true" size={16} />
-                </a>
+              <p className="eyebrow">Profile coming soon</p>
+              <h3>{PRERNA.name}</h3>
+              <p className="le-credentials">Credentials and registration</p>
+              <p className="le-focus">Approach and areas of focus will appear here.</p>
+              <ul className="le-tags">
+                <li>Individual</li>
+                <li>Group</li>
+              </ul>
+            </li>
+            <li className="le-supervisor">
+              <div className="le-portrait" aria-hidden="true">
+                <User aria-hidden="true" size={38} strokeWidth={1.3} />
               </div>
+              <p className="eyebrow">Profile coming soon</p>
+              <h3>To be announced</h3>
+              <p className="le-credentials">Credentials and registration</p>
+              <p className="le-focus">Approach and areas of focus will appear here.</p>
+              <ul className="le-tags">
+                <li>Individual</li>
+                <li>Group</li>
+              </ul>
+            </li>
+            <li className="le-supervisor">
+              <div className="le-portrait" aria-hidden="true">
+                <User aria-hidden="true" size={38} strokeWidth={1.3} />
+              </div>
+              <p className="eyebrow">Profile coming soon</p>
+              <h3>To be announced</h3>
+              <p className="le-credentials">Credentials and registration</p>
+              <p className="le-focus">Approach and areas of focus will appear here.</p>
+              <ul className="le-tags">
+                <li>Group</li>
+              </ul>
             </li>
             <li className="le-supervisor le-supervisor-invite">
               <p className="eyebrow">For supervisors</p>

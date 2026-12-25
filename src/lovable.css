@@ -3118,25 +3118,6 @@ html .auradeck-scope .site-footer { background: #4A1D4C !important; color: var(-
 .theme-home .pathway-grid { align-items: start; }
 .theme-home .pathway.pathway-0, .theme-home .pathway.pathway-1, .theme-home .pathway.pathway-2 { margin-top: 0 !important; transform: none; }
 
-/* Supervisors: one profile card, as in the Lovable design (an arched photo on top, then the name and a
-   link), next to the "Supervise with Auradeck" card. The photo area shows initials until a photo is added. */
-.lex-supervisors { grid-template-columns: minmax(0, 360px) minmax(0, 360px); justify-content: start; align-items: stretch; }
-.le-supervisor.le-supervisor-profile {
-  display: flex; flex-direction: column; gap: 18px; padding: 14px 14px 26px; text-align: left; overflow: hidden;
-  border-radius: 999px 999px 28px 28px; background: color-mix(in oklab, var(--rosewall, #F7F1E8) 78%, var(--brand-oat)) !important;
-  border: 1px solid color-mix(in oklab, var(--brand-wine) 14%, transparent);
-}
-.lsp-photo { position: relative; aspect-ratio: 4 / 4.4; border-radius: 999px 999px 18px 18px; overflow: hidden;
-  background: linear-gradient(165deg, var(--brand-wine), #3B1A3A); display: grid; place-items: center; }
-.lsp-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.lsp-initials { font-family: var(--font-serif); font-size: clamp(64px, 7vw, 96px); color: var(--brand-cream, #F7F1E8); opacity: .9; letter-spacing: .02em; }
-.lsp-body { display: grid; gap: 8px; padding: 0 14px; }
-.lsp-body .eyebrow { margin: 0; color: var(--brand-wine); }
-.lsp-body h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(28px, 2.4vw, 34px); line-height: 1.1; color: var(--brand-ink); }
-.lsp-body .le-focus { margin: 0; font-size: 15.5px; color: color-mix(in oklab, var(--brand-ink) 72%, transparent); }
-.lsp-body .text-link { justify-self: start; margin-top: 6px; }
-@media (width <= 760px) { .lex-supervisors { grid-template-columns: 1fr; } .le-supervisor.le-supervisor-profile { max-width: 380px; } }
-
 /* Homepage header over the pale hero photo (before scrolling): links, the current page, the brand and
    Sign in are dark mulberry so they can be seen. Once the header turns solid, it goes back to light. */
 .auradeck-scope.theme-home .site-header:not(.is-solid) :is(.desktop-nav a, .brand span) { color: #4A1D4C !important; text-shadow: none; }
@@ -3266,3 +3247,47 @@ nav.footer-col { display: flex; flex-direction: column; align-items: flex-start;
 nav.footer-col .eyebrow { margin-bottom: 10px; }
 .site-footer .footer-col p.footer-news-fine { font-size: 13px; line-height: 1.5; }
 .site-footer .footer-col .footer-news-fine a { font-size: 13px; }
+
+/* Analytics consent card (live site only, until the visitor chooses) */
+.consent-card {
+  position: fixed; z-index: 70; left: 20px; bottom: 20px; max-width: 420px;
+  padding: 16px 18px; border-radius: 18px;
+  background: #F7F1E8; color: var(--brand-ink); font-family: var(--font-sans);
+  font-size: 14px; line-height: 1.5;
+  border: 1px solid color-mix(in oklab, var(--brand-ink) 16%, transparent);
+  box-shadow: 0 8px 24px rgb(35 31 28 / .18);
+}
+.consent-card p { margin: 0 0 12px; }
+.consent-card a { color: var(--brand-wine); text-decoration: underline; text-underline-offset: 2px; }
+.consent-actions { display: flex; gap: 10px; }
+.consent-btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 999px; cursor: pointer; border: 1px solid var(--brand-wine); }
+.consent-accept { background: var(--brand-wine); color: #F7F1E8; }
+.consent-decline { background: transparent; color: var(--brand-wine); }
+@media (width <= 560px) { .consent-card { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
+
+/* Supervisors: three arched profile cards plus the "Supervise with Auradeck" card, as in the reference.
+   The beige page flips the cream token to ink, so the card colours are set here explicitly. */
+.page-beige .le-supervisor-list .le-supervisor { background: #F4ECDF; color: var(--brand-ink); }
+.page-beige .le-supervisor-list .le-supervisor h3 { color: var(--brand-ink); }
+.page-beige .le-supervisor-list .le-supervisor .eyebrow { color: var(--brand-wine); }
+.page-beige .le-supervisor-list .le-supervisor .le-credentials { color: var(--brand-ink); }
+.page-beige .le-supervisor-list .le-supervisor .le-focus { color: color-mix(in oklab, var(--brand-ink) 72%, transparent); }
+.page-beige .le-supervisor-list .le-portrait { color: #F7F1E8; }
+.page-beige .le-supervisor-list .le-supervisor .le-tags li { border-color: color-mix(in oklab, var(--brand-ink) 22%, transparent); color: var(--brand-ink); }
+.page-beige .le-supervisor-list .le-supervisor-invite { background: #EFE5BC !important; color: var(--brand-ink) !important; }
+.page-beige .le-supervisor-list .le-supervisor-invite h3, .page-beige .le-supervisor-list .le-supervisor-invite p { color: var(--brand-ink) !important; }
+.page-beige .le-supervisor-list .le-supervisor-invite .eyebrow { color: var(--brand-wine) !important; }
+.page-beige .le-supervisor-list .le-supervisor-invite h3 em { color: var(--brand-wine) !important; -webkit-text-fill-color: var(--brand-wine) !important; }
+.page-beige .le-supervisor-list .le-supervisor-invite .pill-dark { background: var(--brand-wine); color: #F7F1E8; }
+
+/* Supervisors heading: title on the left, the short intro on the right, as in the reference (laptop). */
+@media (width >= 1000px) {
+  .theme-learning .le-supervisors .section-heading { grid-template-columns: auto minmax(280px, 400px) !important; justify-content: space-between; align-items: end !important; gap: 40px; }
+  .theme-learning .le-supervisors .section-heading .pm-intro { margin-top: 0 !important; }
+}
+
+/* Header (once solid) and footer are the same mulberry on the dark pages. */
+html .auradeck-scope:is(.theme-community, .theme-about) .site-header:is(.is-solid, .is-open) { background: #4A1D4C; }
+
+/* "Clinical supervision" label above "Two ways to be held." is much bigger. */
+.le-formats .page-width > .eyebrow { font-size: clamp(18px, 2vw, 26px); letter-spacing: .14em; margin-bottom: 10px; }
