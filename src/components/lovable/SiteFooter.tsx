@@ -39,8 +39,8 @@ export function SiteFooter() {
             <span>© 2026 Auradeck</span>
             <QuietHourToggle />
             <div>
-              <a href="https://www.getauradeck.com/privacy">Privacy Policy</a>
-              <a href="https://www.getauradeck.com/terms">Terms and Conditions</a>
+              <Link to="/privacy">Privacy Policy</Link>
+              <Link to="/terms">Terms and Conditions</Link>
             </div>
           </div>
         </div>
