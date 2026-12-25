@@ -124,8 +124,9 @@ export function LearningPage() {
                 )}
               </div>
               <h3>{PRERNA.name}</h3>
-              <p className="le-credentials">Credentials and registration</p>
-              <p className="le-focus">Approach and areas of focus will appear here.</p>
+              <p className="le-credentials">Founder, Raah · Est. 2022</p>
+              <p className="le-focus">Supervision, training &amp; career guidance</p>
+              <p className="le-focus">Psychosocial, trauma-informed &amp; queer-affirmative practice</p>
               <ul className="le-tags">
                 <li>Individual</li>
                 <li>Group</li>
@@ -135,10 +136,9 @@ export function LearningPage() {
               <div className="le-portrait" aria-hidden="true">
                 <User aria-hidden="true" size={38} strokeWidth={1.3} />
               </div>
-              <p className="eyebrow">Profile coming soon</p>
-              <h3>To be announced</h3>
-              <p className="le-credentials">Credentials and registration</p>
-              <p className="le-focus">Approach and areas of focus will appear here.</p>
+              <p className="eyebrow">More profiles coming soon</p>
+              <h3>More supervisors, more perspectives</h3>
+              <p className="le-focus">We’re growing our community. New supervisor profiles will be added here soon.</p>
               <ul className="le-tags">
                 <li>Individual</li>
                 <li>Group</li>
