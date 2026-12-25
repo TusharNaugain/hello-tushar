@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
-import { sendForm, type FormValue } from "@/lib/forms";
+import { newSubmissionId, sendForm, type FormValue } from "@/lib/forms";
 import { useFormTracking } from "@/lib/useFormTracking";
 
 /**
@@ -45,6 +45,7 @@ function check(f: FieldDef, values: string[]): string | undefined {
 export function SheetForm({ tab, fields, note, doneTitle, doneText }: Props) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "failed">("idle");
+  const submissionId = useRef(newSubmissionId());
   const track = useFormTracking(tab);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -69,7 +70,7 @@ export function SheetForm({ tab, fields, note, doneTitle, doneText }: Props) {
       const all = answers(f.id);
       data[f.title] = f.kind === "checkbox" && all.length !== 1 ? all : (all[0] ?? "");
     }
-    const sent = await sendForm(tab, data, String(fd.get("website") ?? ""));
+    const sent = await sendForm(tab, data, String(fd.get("website") ?? ""), submissionId.current);
     setState(sent ? "done" : "failed");
     if (sent) track.submitted();
     else track.failed();

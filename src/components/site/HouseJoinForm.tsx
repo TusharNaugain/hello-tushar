@@ -1,6 +1,6 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
-import { sendForm, type FormValue } from "@/lib/forms";
+import { newSubmissionId, sendForm, type FormValue } from "@/lib/forms";
 import { useFormTracking } from "@/lib/useFormTracking";
 
 /**
@@ -138,6 +138,7 @@ export function HouseJoinForm() {
   const [role, setRole] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "failed">("idle");
+  const submissionId = useRef(newSubmissionId());
   const track = useFormTracking(FORM_NAME);
 
   const has = (id: string) => rooms.includes(id);
@@ -171,7 +172,7 @@ export function HouseJoinForm() {
       const all = fd.getAll(field).map((v) => String(v).trim()).filter(Boolean);
       data[title] = field === "rooms" || all.length > 1 ? all : (all[0] ?? "");
     }
-    const sent = await sendForm(FORM_NAME, data, text("website"));
+    const sent = await sendForm(FORM_NAME, data, text("website"), submissionId.current);
     setState(sent ? "done" : "failed");
     if (sent) track.submitted();
     else track.failed();

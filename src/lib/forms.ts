@@ -6,12 +6,21 @@
 export type FormValue = string | string[];
 
 /** Returns true only when the answers were really written to the sheet. */
-export async function sendForm(form: string, data: Record<string, FormValue>, website = ""): Promise<boolean> {
+export function newSubmissionId(): string {
+  try {
+    return crypto.randomUUID();
+  } catch {
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
+
+/** `id` makes a retry or a double click safe: the server stores one submission per id. */
+export async function sendForm(form: string, data: Record<string, FormValue>, website = "", id = newSubmissionId()): Promise<boolean> {
   try {
     const res = await fetch("/api/forms", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ form, data, website }),
+      body: JSON.stringify({ form, data, website, id }),
     });
     if (!res.ok) return false;
     const json = (await res.json()) as { ok?: boolean };

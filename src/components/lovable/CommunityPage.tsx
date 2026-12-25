@@ -73,7 +73,7 @@ export function CommunityPage() {
       </section>
       <section className="co-invite" aria-labelledby="co-closing-title">
         <img
-          src="/images/house-closing-chair.jpg"
+          src="/images/house-closing-chair.webp"
           width={1500}
           height={2000}
           alt="A single chair on top of a grassy hill scattered with white flowers"

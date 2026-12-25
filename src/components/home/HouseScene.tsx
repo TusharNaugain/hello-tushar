@@ -27,7 +27,7 @@ export function HouseScene() {
           <Reveal className="relative order-first">
             <figure className="house-photo">
               <img
-                src="/images/house-of-therapists.jpg"
+                src="/images/house-of-therapists.webp"
                 width={1200}
                 height={2134}
                 alt="A tall arched window in a terracotta wall, looking out on the sea under a half moon, with a single wooden chair beside it"

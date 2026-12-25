@@ -147,7 +147,7 @@ export function HomePage() {
               <span className="preview-badge">A glimpse inside</span>
             </figcaption>
             <img
-              src="/images/workspace-dashboard.png"
+              src="/images/workspace-dashboard.webp"
               alt="The Auradeck practice workspace: today's sessions, reminders and recent activity."
               width={1920}
               height={1080}

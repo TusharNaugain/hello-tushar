@@ -54,7 +54,7 @@ export function HeroVideo() {
           <video
             ref={video}
             src="/videos/auradeck-hero.mp4"
-            poster="/videos/auradeck-hero-poster.jpg"
+            poster="/videos/auradeck-hero-poster.webp"
             width={848}
             height={480}
             autoPlay

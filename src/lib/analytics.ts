@@ -10,6 +10,7 @@
  *     section_view   each section of a page the first time it comes into view
  *     page_exit      seconds spent and the furthest scroll, when the visitor leaves a page or hides the tab
  *     page_not_found a 404
+ *     web_vital      LCP, FCP, CLS, INP and TTFB (how fast the page felt) with a good / needs-improvement / poor rating
  *     form_*         see src/lib/useFormTracking.ts
  *   and forwards the site's own `auradeck:track` events (newsletter) to GA4.
  * The Measurement ID and Clarity id are public by design (they are visible in any page source).
@@ -215,10 +216,83 @@ function startAutoTracking(): void {
     }
   });
   window.addEventListener("pagehide", pageExit);
+  startVitals();
   window.addEventListener("auradeck:track", (e) => {
     const { event, ...rest } = (e as CustomEvent<Record<string, unknown>>).detail ?? {};
     if (typeof event === "string") trackEvent(event, rest);
   });
+}
+
+/* ---------- speed (Core Web Vitals) ---------- */
+
+const LIMITS: Record<string, [good: number, poor: number]> = {
+  LCP: [2500, 4000],
+  FCP: [1800, 3000],
+  CLS: [0.1, 0.25],
+  INP: [200, 500],
+  TTFB: [800, 1800],
+};
+
+function rate(name: string, value: number): string {
+  const l = LIMITS[name];
+  if (!l) return "";
+  return value <= l[0] ? "good" : value <= l[1] ? "needs-improvement" : "poor";
+}
+
+/** Collects the speed numbers for this page load and sends them once, when the visitor leaves or hides the tab. */
+function startVitals(): void {
+  if (typeof PerformanceObserver === "undefined") return;
+  const v: Record<string, number> = {};
+  const watch = (type: string, cb: (e: PerformanceEntry) => void, extra: Record<string, unknown> = {}) => {
+    try {
+      new PerformanceObserver((list) => list.getEntries().forEach(cb)).observe({ type, buffered: true, ...extra } as PerformanceObserverInit);
+    } catch {
+      /* this browser does not report it */
+    }
+  };
+  watch("largest-contentful-paint", (e) => {
+    v["LCP"] = e.startTime;
+  });
+  watch("paint", (e) => {
+    if (e.name === "first-contentful-paint") v["FCP"] = e.startTime;
+  });
+  let cls = 0;
+  watch("layout-shift", (e) => {
+    const ls = e as unknown as { value: number; hadRecentInput: boolean };
+    if (!ls.hadRecentInput) {
+      cls += ls.value;
+      v["CLS"] = cls;
+    }
+  });
+  watch(
+    "event",
+    (e) => {
+      const ev = e as PerformanceEntry & { interactionId?: number };
+      if (ev.interactionId) v["INP"] = Math.max(v["INP"] ?? 0, e.duration);
+    },
+    { durationThreshold: 40 },
+  );
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  if (nav) v["TTFB"] = nav.responseStart;
+  let sent = false;
+  const send = () => {
+    if (sent) return;
+    sent = true;
+    for (const [name, value] of Object.entries(v)) {
+      const rounded = name === "CLS" ? Math.round(value * 1000) / 1000 : Math.round(value);
+      trackEvent("web_vital", {
+        metric_name: name,
+        metric_value: rounded,
+        rating: rate(name, value),
+        page_path: window.location.pathname,
+        transport_type: "beacon",
+      });
+    }
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") send();
+  });
+  window.addEventListener("pagehide", send);
 }
 
 function loadClarity(): void {
