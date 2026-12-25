@@ -162,13 +162,7 @@ export function AboutPage() {
 
 
       <section className="invitation abn-closing" aria-labelledby="about-closing-title">
-        <img
-          src="/images/lovable/closing-run.webp"
-          width={736}
-          height={1104}
-          loading="lazy"
-          alt="A person in white running across windswept grass under a deep blue sky"
-        />
+        <img src="/images/about-closing-swirl.jpg" width={980} height={549} loading="lazy" alt="" aria-hidden="true" />
         <div className="invitation-shade" />
         <div className="page-width invitation-content">
           <p className="eyebrow">Building Auradeck with therapists</p>

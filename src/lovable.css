@@ -3320,3 +3320,22 @@ html .auradeck-page .pm-invite h2 em { color: #E2D3FB; -webkit-text-fill-color: 
 
 /* Spam trap field on the join form: kept off screen, never shown */
 .hf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Long-answer boxes on the supervision forms */
+textarea.hf-input.hf-area { min-height: 110px; resize: vertical; font: inherit; line-height: 1.5; }
+
+/* About closing: the same swirl photo edge to edge with a full-width frosted-glass band behind the words. */
+html .auradeck-scope .abn-closing, html .auradeck-page .abn-closing { background: #000; }
+html .abn-closing > img { filter: none !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 50%; transform: none !important; animation: none !important; }
+html .abn-closing .invitation-shade { background: none !important; }
+html .abn-closing::after, html .abn-closing::before { content: none !important; }
+html .abn-closing .invitation-content {
+  max-width: none; width: 100%; padding-block: clamp(48px, 9vh, 96px);
+  background: linear-gradient(180deg, rgb(255 255 255 / .16), rgb(255 255 255 / .07));
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  border-block: 1px solid rgb(255 255 255 / .28);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22);
+}
+html .abn-closing :is(h2, .eyebrow) { color: #F7F1E8; text-shadow: 0 2px 22px rgb(0 0 0 / .45); }
+html .abn-closing h2 em { color: #E2D3FB; -webkit-text-fill-color: currentColor; }
+@media (width <= 800px) { html .abn-closing .invitation-content { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); } }

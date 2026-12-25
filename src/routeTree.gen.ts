@@ -19,6 +19,8 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiFormsRouteImport } from './routes/api.forms'
+import { Route as ClinicalSupervisionFindASupervisorRouteImport } from './routes/clinical-supervision_.find-a-supervisor'
+import { Route as ClinicalSupervisionSuperviseRouteImport } from './routes/clinical-supervision_.supervise'
 import { Route as HouseOfTherapistsJoinRouteImport } from './routes/house-of-therapists_.join'
 
 const IndexRoute = IndexRouteImport.update({
@@ -71,6 +73,18 @@ const ApiFormsRoute = ApiFormsRouteImport.update({
   path: '/api/forms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClinicalSupervisionFindASupervisorRoute =
+  ClinicalSupervisionFindASupervisorRouteImport.update({
+    id: '/clinical-supervision_/find-a-supervisor',
+    path: '/clinical-supervision/find-a-supervisor',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ClinicalSupervisionSuperviseRoute =
+  ClinicalSupervisionSuperviseRouteImport.update({
+    id: '/clinical-supervision_/supervise',
+    path: '/clinical-supervision/supervise',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const HouseOfTherapistsJoinRoute = HouseOfTherapistsJoinRouteImport.update({
   id: '/house-of-therapists_/join',
   path: '/house-of-therapists/join',
@@ -88,6 +102,8 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
   '/api/forms': typeof ApiFormsRoute
+  '/clinical-supervision/find-a-supervisor': typeof ClinicalSupervisionFindASupervisorRoute
+  '/clinical-supervision/supervise': typeof ClinicalSupervisionSuperviseRoute
   '/house-of-therapists/join': typeof HouseOfTherapistsJoinRoute
 }
 export interface FileRoutesByTo {
@@ -101,6 +117,8 @@ export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
   '/api/forms': typeof ApiFormsRoute
+  '/clinical-supervision/find-a-supervisor': typeof ClinicalSupervisionFindASupervisorRoute
+  '/clinical-supervision/supervise': typeof ClinicalSupervisionSuperviseRoute
   '/house-of-therapists/join': typeof HouseOfTherapistsJoinRoute
 }
 export interface FileRoutesById {
@@ -115,6 +133,8 @@ export interface FileRoutesById {
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
   '/api/forms': typeof ApiFormsRoute
+  '/clinical-supervision_/find-a-supervisor': typeof ClinicalSupervisionFindASupervisorRoute
+  '/clinical-supervision_/supervise': typeof ClinicalSupervisionSuperviseRoute
   '/house-of-therapists_/join': typeof HouseOfTherapistsJoinRoute
 }
 export interface FileRouteTypes {
@@ -130,6 +150,8 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/terms'
     | '/api/forms'
+    | '/clinical-supervision/find-a-supervisor'
+    | '/clinical-supervision/supervise'
     | '/house-of-therapists/join'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -143,6 +165,8 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/terms'
     | '/api/forms'
+    | '/clinical-supervision/find-a-supervisor'
+    | '/clinical-supervision/supervise'
     | '/house-of-therapists/join'
   id:
     | '__root__'
@@ -156,6 +180,8 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/terms'
     | '/api/forms'
+    | '/clinical-supervision_/find-a-supervisor'
+    | '/clinical-supervision_/supervise'
     | '/house-of-therapists_/join'
   fileRoutesById: FileRoutesById
 }
@@ -170,6 +196,8 @@ export interface RootRouteChildren {
   SignInRoute: typeof SignInRoute
   TermsRoute: typeof TermsRoute
   ApiFormsRoute: typeof ApiFormsRoute
+  ClinicalSupervisionFindASupervisorRoute: typeof ClinicalSupervisionFindASupervisorRoute
+  ClinicalSupervisionSuperviseRoute: typeof ClinicalSupervisionSuperviseRoute
   HouseOfTherapistsJoinRoute: typeof HouseOfTherapistsJoinRoute
 }
 
@@ -245,6 +273,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiFormsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clinical-supervision_/find-a-supervisor': {
+      id: '/clinical-supervision_/find-a-supervisor'
+      path: '/clinical-supervision/find-a-supervisor'
+      fullPath: '/clinical-supervision/find-a-supervisor'
+      preLoaderRoute: typeof ClinicalSupervisionFindASupervisorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinical-supervision_/supervise': {
+      id: '/clinical-supervision_/supervise'
+      path: '/clinical-supervision/supervise'
+      fullPath: '/clinical-supervision/supervise'
+      preLoaderRoute: typeof ClinicalSupervisionSuperviseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/house-of-therapists_/join': {
       id: '/house-of-therapists_/join'
       path: '/house-of-therapists/join'
@@ -266,6 +308,9 @@ const rootRouteChildren: RootRouteChildren = {
   SignInRoute: SignInRoute,
   TermsRoute: TermsRoute,
   ApiFormsRoute: ApiFormsRoute,
+  ClinicalSupervisionFindASupervisorRoute:
+    ClinicalSupervisionFindASupervisorRoute,
+  ClinicalSupervisionSuperviseRoute: ClinicalSupervisionSuperviseRoute,
   HouseOfTherapistsJoinRoute: HouseOfTherapistsJoinRoute,
 }
 export const routeTree = rootRouteImport

@@ -154,10 +154,10 @@ export function LearningPage() {
                 If you are a student or an early-career therapist looking for supervision, tell us
                 what you need and we’ll introduce you as places open.
               </p>
-              <ContactLink className="pill pill-dark" topic="trainee">
+              <Link className="pill pill-dark" to="/clinical-supervision/find-a-supervisor">
                 {"Get in touch "}
                 <ArrowRight aria-hidden="true" size={16} />
-              </ContactLink>
+              </Link>
             </li>
             <li className="le-supervisor le-supervisor-invite">
               <p className="eyebrow">For supervisors</p>
@@ -169,10 +169,10 @@ export function LearningPage() {
                 If you hold supervision for other therapists and would like to collaborate, we’d
                 love to hear from you.
               </p>
-              <ContactLink className="pill pill-dark" topic="supervisor">
+              <Link className="pill pill-dark" to="/clinical-supervision/supervise">
                 {"Get in touch "}
                 <ArrowRight aria-hidden="true" size={16} />
-              </ContactLink>
+              </Link>
             </li>
           </ul>
         </div>
