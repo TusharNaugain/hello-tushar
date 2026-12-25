@@ -34,5 +34,5 @@ use the editor.
 - Motion is CSS + small hooks in src/lib/motion.ts (no GSAP/Framer) to keep bundles light; every effect must be disabled under prefers-reduced-motion.
 - Door clicks go through PortalProvider (src/components/site/Portal.tsx) for the clip-path "step through" transition; it skips straight to navigation for reduced motion.
 - Brand colours are tokens in src/styles.css (mulberry, sage, linen, ink, dusty, butter, clay, forest); never hard-code hex in components.
-- Forms are prototype placeholders (BetaForm `submit`) — no backend is connected; wire the real registration endpoint only with approval.
+- Forms: the House of Therapists join form writes to the shared Google Sheet "Auradeck Form Responses" (one tab per form name) through `src/lib/forms.ts` -> `src/routes/api.forms.ts` -> an Apps Script web app. The script address and secret are env vars (`FORMS_SCRIPT_URL`, `FORMS_SECRET`), never in the repo. To send a new form to the sheet, call `sendForm("<Tab name>", data)`; the tab and its headings are created automatically. BetaForm and the newsletter forms are still prototype placeholders (no backend); wire them only with approval.
 - Pages carry noindex in __root while this is a private review prototype.

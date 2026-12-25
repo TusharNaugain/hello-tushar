@@ -1,17 +1,43 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
+import { sendForm, type FormValue } from "@/lib/forms";
 
 /**
  * "Join the House of Therapists" application, from the team's doc
  * (House of Therapists - Application Form & Room-Specific Questions).
  * Part 1 is for everyone; Part 2 shows only the questions for the rooms the applicant picks.
  *
- * PROTOTYPE PLACEHOLDER: no backend is connected. Answers are checked and then discarded;
- * wire `submit` to the real endpoint only with approval.
+ * Answers go to the "House Join" tab of the shared Google Sheet (see src/lib/forms.ts). The sheet column
+ * titles come from COLUMNS below, in this order.
  */
-async function submit(_: Record<string, unknown>) {
-  await new Promise((r) => setTimeout(r, 700));
-}
+const FORM_NAME = "House Join";
+const COLUMNS: Array<[field: string, title: string]> = [
+  ["name", "Full name"],
+  ["whatsapp", "WhatsApp"],
+  ["qualification", "Highest qualification"],
+  ["qualificationOther", "Qualification (other)"],
+  ["role", "Current role"],
+  ["roleOther", "Role (other)"],
+  ["years", "Years of experience"],
+  ["rooms", "Rooms"],
+  ["verify", "Referral Circle: how to verify"],
+  ["verifyLink", "Referral Circle: profile link"],
+  ["referralAreas", "Referral Circle: areas of practice"],
+  ["referralAreasOther", "Referral Circle: areas (other)"],
+  ["referralLanguages", "Referral Circle: languages"],
+  ["referralMode", "Referral Circle: session mode"],
+  ["referralTaking", "Referral Circle: taking referrals"],
+  ["loungeYears", "Lounge: years in practice"],
+  ["loungeInterests", "Lounge: areas of interest"],
+  ["loungeInterestsOther", "Lounge: interests (other)"],
+  ["roundtableTopic", "Roundtable: topic"],
+  ["courtyardEvents", "Courtyard: events"],
+  ["courtyardHost", "Courtyard: open to hosting"],
+  ["earlyYears", "Early Career: years in practice"],
+  ["earlyChallenge", "Early Career: biggest challenge"],
+  ["visibility", "Phone number visible OK"],
+  ["beta", "Practice management beta interest"],
+];
 
 const QUALIFICATIONS = [
   "Diploma / Post-Graduate Diploma in Counselling or Psychology",
@@ -110,7 +136,7 @@ export function HouseJoinForm() {
   const [qualification, setQualification] = useState("");
   const [role, setRole] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [state, setState] = useState<"idle" | "sending" | "done">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "failed">("idle");
 
   const has = (id: string) => rooms.includes(id);
   const toggleRoom = (id: string, on: boolean) =>
@@ -137,8 +163,13 @@ export function HouseJoinForm() {
       return;
     }
     setState("sending");
-    await submit(Object.fromEntries(fd.entries()));
-    setState("done");
+    const data: Record<string, FormValue> = {};
+    for (const [field, title] of COLUMNS) {
+      const all = fd.getAll(field).map((v) => String(v).trim()).filter(Boolean);
+      data[title] = field === "rooms" || all.length > 1 ? all : (all[0] ?? "");
+    }
+    const sent = await sendForm(FORM_NAME, data, text("website"));
+    setState(sent ? "done" : "failed");
   }
 
   if (state === "done")
@@ -147,9 +178,6 @@ export function HouseJoinForm() {
         <h2>Thank you.</h2>
         <p>
           Once we’ve reviewed your application, we’ll send your joining details on WhatsApp.
-        </p>
-        <p className="hf-proto">
-          This is a review prototype: nothing was sent or stored yet.
         </p>
       </div>
     );
@@ -363,6 +391,15 @@ export function HouseJoinForm() {
       <Field id="beta" label="Auradeck practice management beta">
         <Choice type="checkbox" name="beta" value="yes" label="I’d like Auradeck to contact me about its practice management beta." />
       </Field>
+
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hf-hp" />
+
+      {state === "failed" && (
+        <p className="hf-error" role="alert">
+          We couldn’t send your application just now. Your answers are still here: please try again, or write to
+          hello@getauradeck.com.
+        </p>
+      )}
 
       <button type="submit" className="hf-submit" disabled={state === "sending"}>
         {state === "sending" ? "Sending…" : "Send application"}

@@ -18,6 +18,7 @@ import { Route as PracticeManagementRouteImport } from './routes/practice-manage
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ApiFormsRouteImport } from './routes/api.forms'
 import { Route as HouseOfTherapistsJoinRouteImport } from './routes/house-of-therapists_.join'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFormsRoute = ApiFormsRouteImport.update({
+  id: '/api/forms',
+  path: '/api/forms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HouseOfTherapistsJoinRoute = HouseOfTherapistsJoinRouteImport.update({
   id: '/house-of-therapists_/join',
   path: '/house-of-therapists/join',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
+  '/api/forms': typeof ApiFormsRoute
   '/house-of-therapists/join': typeof HouseOfTherapistsJoinRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
+  '/api/forms': typeof ApiFormsRoute
   '/house-of-therapists/join': typeof HouseOfTherapistsJoinRoute
 }
 export interface FileRoutesById {
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
+  '/api/forms': typeof ApiFormsRoute
   '/house-of-therapists_/join': typeof HouseOfTherapistsJoinRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sign-in'
     | '/terms'
+    | '/api/forms'
     | '/house-of-therapists/join'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sign-in'
     | '/terms'
+    | '/api/forms'
     | '/house-of-therapists/join'
   id:
     | '__root__'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sign-in'
     | '/terms'
+    | '/api/forms'
     | '/house-of-therapists_/join'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   SignInRoute: typeof SignInRoute
   TermsRoute: typeof TermsRoute
+  ApiFormsRoute: typeof ApiFormsRoute
   HouseOfTherapistsJoinRoute: typeof HouseOfTherapistsJoinRoute
 }
 
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/forms': {
+      id: '/api/forms'
+      path: '/api/forms'
+      fullPath: '/api/forms'
+      preLoaderRoute: typeof ApiFormsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/house-of-therapists_/join': {
       id: '/house-of-therapists_/join'
       path: '/house-of-therapists/join'
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   SignInRoute: SignInRoute,
   TermsRoute: TermsRoute,
+  ApiFormsRoute: ApiFormsRoute,
   HouseOfTherapistsJoinRoute: HouseOfTherapistsJoinRoute,
 }
 export const routeTree = rootRouteImport

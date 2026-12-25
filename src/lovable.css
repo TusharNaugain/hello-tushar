@@ -3317,3 +3317,6 @@ html .auradeck-page .pm-invite h2 em { color: #E2D3FB; -webkit-text-fill-color: 
 
 /* About: founder's LinkedIn link under the name */
 .abn-founder a { display: inline-block; margin-top: 2px; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+
+/* Spam trap field on the join form: kept off screen, never shown */
+.hf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
